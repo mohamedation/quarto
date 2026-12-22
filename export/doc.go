@@ -1,14 +1,15 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Package export provides a C ABI for the Folio PDF library, enabling
+// Package export provides a C ABI for the Quarto PDF library, enabling
 // use from C, Python, Ruby, Java (JNI), .NET (P/Invoke), and any
 // language with a C FFI.
 //
 // All Go objects are stored in an opaque handle table; C callers
 // receive uint64 handles and never see raw Go pointers. Functions
 // follow a consistent convention: return int32 (0 = success, negative
-// = error code) with detailed messages retrievable via folio_last_error.
+// = error code) with detailed messages retrievable via quarto_last_error.
 //
 // The exported functions are organized by module:
 //

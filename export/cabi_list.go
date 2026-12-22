@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,13 +13,13 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-// folio_list_new creates a new list element using a standard font and returns its handle.
+// quarto_list_new creates a new list element using a standard font and returns its handle.
 //
-//export folio_list_new
-func folio_list_new(fontH C.uint64_t, fontSize C.double) C.uint64_t {
+//export quarto_list_new
+func quarto_list_new(fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	f, errCode := loadStandardFont(fontH)
 	if errCode != errOK {
 		return 0
@@ -26,10 +27,10 @@ func folio_list_new(fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewList(f, float64(fontSize))))
 }
 
-// folio_list_new_embedded creates a new list element using an embedded TrueType font.
+// quarto_list_new_embedded creates a new list element using an embedded TrueType font.
 //
-//export folio_list_new_embedded
-func folio_list_new_embedded(fontH C.uint64_t, fontSize C.double) C.uint64_t {
+//export quarto_list_new_embedded
+func quarto_list_new_embedded(fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	ef, errCode := loadEmbeddedFont(fontH)
 	if errCode != errOK {
 		return 0
@@ -37,10 +38,10 @@ func folio_list_new_embedded(fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewListEmbedded(ef, float64(fontSize))))
 }
 
-// folio_list_set_style sets the list style (bullet, numbered, etc.).
+// quarto_list_set_style sets the list style (bullet, numbered, etc.).
 //
-//export folio_list_set_style
-func folio_list_set_style(listH C.uint64_t, style C.int32_t) C.int32_t {
+//export quarto_list_set_style
+func quarto_list_set_style(listH C.uint64_t, style C.int32_t) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -49,10 +50,10 @@ func folio_list_set_style(listH C.uint64_t, style C.int32_t) C.int32_t {
 	return errOK
 }
 
-// folio_list_set_indent sets the left indentation of list items in points.
+// quarto_list_set_indent sets the left indentation of list items in points.
 //
-//export folio_list_set_indent
-func folio_list_set_indent(listH C.uint64_t, indent C.double) C.int32_t {
+//export quarto_list_set_indent
+func quarto_list_set_indent(listH C.uint64_t, indent C.double) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -61,10 +62,10 @@ func folio_list_set_indent(listH C.uint64_t, indent C.double) C.int32_t {
 	return errOK
 }
 
-// folio_list_add_item appends a text item to the list.
+// quarto_list_add_item appends a text item to the list.
 //
-//export folio_list_add_item
-func folio_list_add_item(listH C.uint64_t, text *C.char) C.int32_t {
+//export quarto_list_add_item
+func quarto_list_add_item(listH C.uint64_t, text *C.char) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -73,14 +74,14 @@ func folio_list_add_item(listH C.uint64_t, text *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_list_free removes a list handle from the handle table.
-// folio_list_set_direction sets the list's direction. Values:
+// quarto_list_free removes a list handle from the handle table.
+// quarto_list_set_direction sets the list's direction. Values:
 // 0 = auto (from first strong character; default),
 // 1 = left-to-right, 2 = right-to-left. RTL lists render markers on
 // the right with text indented from the right edge.
 //
-//export folio_list_set_direction
-func folio_list_set_direction(listH C.uint64_t, dir C.int32_t) C.int32_t {
+//export quarto_list_set_direction
+func quarto_list_set_direction(listH C.uint64_t, dir C.int32_t) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -90,8 +91,8 @@ func folio_list_set_direction(listH C.uint64_t, dir C.int32_t) C.int32_t {
 }
 
 //
-//export folio_list_free
-func folio_list_free(listH C.uint64_t) {
+//export quarto_list_free
+func quarto_list_free(listH C.uint64_t) {
 	ht.delete(uint64(listH))
 }
 

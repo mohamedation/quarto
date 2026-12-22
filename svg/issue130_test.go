@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package svg
@@ -7,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/content"
+	"github.com/mohamedation/quarto/content"
 )
 
 // TestImageElementCallsRegisterImage verifies that an <image> element in an

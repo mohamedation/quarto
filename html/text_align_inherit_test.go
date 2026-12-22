@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html_test
@@ -9,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // textLine is one rendered line of text, reassembled from the individual
@@ -68,7 +69,7 @@ func renderedLines(t *testing.T, r *reader.PdfReader) []textLine {
 // a container reaches the block children that inherit it.
 //
 // text-align is an inherited property, so every browser right-aligns all
-// three children of the div below. Folio right-aligned only the heading:
+// three children of the div below. Quarto right-aligned only the heading:
 // computedStyle.inherit() copied the alignment VALUE to the child but not
 // the TextAlignSet flag that converter_paragraph.go guards on, so each
 // paragraph held the right value behind a false flag and kept the default

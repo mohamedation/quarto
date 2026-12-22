@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package content
@@ -9,7 +10,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // Stream builds a PDF content stream from a sequence of operators.

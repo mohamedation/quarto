@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Command gen-css-docs writes docs/CSS_SUPPORT.md from the
@@ -12,7 +13,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/html"
 )
 
 func main() {

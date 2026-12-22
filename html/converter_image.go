@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -9,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/svg"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/svg"
 
 	"golang.org/x/net/html"
 )
@@ -34,7 +35,7 @@ func (c *converter) convertImage(n *html.Node, style computedStyle) []layout.Ele
 	}
 
 	// Load image: data URI, HTTP URL, or local path.
-	var img *folioimage.Image
+	var img *quartoimage.Image
 	var err error
 
 	// prevent loading if interceptor returned an image or an error
@@ -147,7 +148,7 @@ func (c *converter) altTextFallback(alt string, style computedStyle) []layout.El
 
 // decodeDataURI parses a data: URI and returns the image.
 // Format: data:[<mediatype>][;base64],<data>
-func decodeDataURI(uri string) (*folioimage.Image, error) {
+func decodeDataURI(uri string) (*quartoimage.Image, error) {
 	// Strip "data:" prefix.
 	rest := strings.TrimPrefix(uri, "data:")
 
@@ -173,35 +174,35 @@ func decodeDataURI(uri string) (*folioimage.Image, error) {
 
 	// Detect format from media type.
 	if strings.Contains(meta, "image/jpeg") || strings.Contains(meta, "image/jpg") {
-		return folioimage.NewJPEG(data)
+		return quartoimage.NewJPEG(data)
 	}
 	if strings.Contains(meta, "image/png") {
-		return folioimage.NewPNG(data)
+		return quartoimage.NewPNG(data)
 	}
 	if strings.Contains(meta, "image/webp") {
-		return folioimage.NewWebP(data)
+		return quartoimage.NewWebP(data)
 	}
 	if strings.Contains(meta, "image/gif") {
-		return folioimage.NewGIF(data)
+		return quartoimage.NewGIF(data)
 	}
 
 	// Fallback: content sniffing by magic bytes.
 	if len(data) >= 2 && data[0] == 0xFF && data[1] == 0xD8 {
-		return folioimage.NewJPEG(data)
+		return quartoimage.NewJPEG(data)
 	}
 	if len(data) >= 4 && string(data[:4]) == "\x89PNG" {
-		return folioimage.NewPNG(data)
+		return quartoimage.NewPNG(data)
 	}
 	if len(data) >= 4 && string(data[:4]) == "RIFF" && len(data) >= 12 && string(data[8:12]) == "WEBP" {
-		return folioimage.NewWebP(data)
+		return quartoimage.NewWebP(data)
 	}
 	if len(data) >= 6 && (string(data[:6]) == "GIF87a" || string(data[:6]) == "GIF89a") {
-		return folioimage.NewGIF(data)
+		return quartoimage.NewGIF(data)
 	}
-	if img, err := folioimage.NewJPEG(data); err == nil {
+	if img, err := quartoimage.NewJPEG(data); err == nil {
 		return img, nil
 	}
-	return folioimage.NewPNG(data)
+	return quartoimage.NewPNG(data)
 }
 
 // base64Decode decodes standard base64.
@@ -320,7 +321,7 @@ func isURL(s string) bool {
 // absolute filesystem path with BaseFS nil, or BaseFS-relative path.
 // The image format is detected from the file extension first, then by
 // magic bytes.
-func (c *converter) loadImageAsset(src string) (*folioimage.Image, error) {
+func (c *converter) loadImageAsset(src string) (*quartoimage.Image, error) {
 	data, err := c.resolveLocalAsset("", src, 50<<20)
 	if err != nil {
 		return nil, err
@@ -328,36 +329,36 @@ func (c *converter) loadImageAsset(src string) (*folioimage.Image, error) {
 	return decodeImageBytes(data, filepath.Ext(src))
 }
 
-// decodeImageBytes decodes image bytes to a folio Image. ext is a hint like
+// decodeImageBytes decodes image bytes to a quarto Image. ext is a hint like
 // ".png" / ".jpg"; content sniffing is used when the extension is unknown.
-func decodeImageBytes(data []byte, ext string) (*folioimage.Image, error) {
+func decodeImageBytes(data []byte, ext string) (*quartoimage.Image, error) {
 	switch strings.ToLower(ext) {
 	case ".jpg", ".jpeg":
-		return folioimage.NewJPEG(data)
+		return quartoimage.NewJPEG(data)
 	case ".png":
-		return folioimage.NewPNG(data)
+		return quartoimage.NewPNG(data)
 	case ".tif", ".tiff":
-		return folioimage.NewTIFF(data)
+		return quartoimage.NewTIFF(data)
 	case ".webp":
-		return folioimage.NewWebP(data)
+		return quartoimage.NewWebP(data)
 	case ".gif":
-		return folioimage.NewGIF(data)
+		return quartoimage.NewGIF(data)
 	}
 	// Content sniffing: try formats by magic bytes.
 	if len(data) >= 4 && string(data[:4]) == "RIFF" && len(data) >= 12 && string(data[8:12]) == "WEBP" {
-		return folioimage.NewWebP(data)
+		return quartoimage.NewWebP(data)
 	}
 	if len(data) >= 6 && (string(data[:6]) == "GIF87a" || string(data[:6]) == "GIF89a") {
-		return folioimage.NewGIF(data)
+		return quartoimage.NewGIF(data)
 	}
 	if len(data) >= 2 && data[0] == 0xFF && data[1] == 0xD8 {
-		return folioimage.NewJPEG(data)
+		return quartoimage.NewJPEG(data)
 	}
 	if len(data) >= 4 && string(data[:4]) == "\x89PNG" {
-		return folioimage.NewPNG(data)
+		return quartoimage.NewPNG(data)
 	}
-	if img, err := folioimage.NewJPEG(data); err == nil {
+	if img, err := quartoimage.NewJPEG(data); err == nil {
 		return img, nil
 	}
-	return folioimage.NewPNG(data)
+	return quartoimage.NewPNG(data)
 }

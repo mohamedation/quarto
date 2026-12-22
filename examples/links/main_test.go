@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 var examplePDFBytes = sync.OnceValue(func() []byte {
@@ -49,11 +50,11 @@ func TestLinksExampleTwoPages(t *testing.T) {
 func TestLinksExampleMetadataInInfoDict(t *testing.T) {
 	r := examplePDFReader(t)
 	title, author, _, _, _ := r.Info()
-	if title != "Folio Links Showcase" {
-		t.Errorf("/Info Title = %q, want %q", title, "Folio Links Showcase")
+	if title != "Quarto Links Showcase" {
+		t.Errorf("/Info Title = %q, want %q", title, "Quarto Links Showcase")
 	}
-	if author != "Folio" {
-		t.Errorf("/Info Author = %q, want %q", author, "Folio")
+	if author != "Quarto" {
+		t.Errorf("/Info Author = %q, want %q", author, "Quarto")
 	}
 }
 
@@ -81,7 +82,7 @@ func TestLinksExampleEmitsLinkAnnotations(t *testing.T) {
 func TestLinksExampleHTMLLinkTargetsPreserved(t *testing.T) {
 	pdf := string(examplePDFBytes())
 	for _, want := range []string{
-		"https://github.com/carlos7ags/folio",
+		"https://github.com/mohamedation/quarto",
 		"https://pkg.go.dev",
 	} {
 		if !strings.Contains(pdf, want) {

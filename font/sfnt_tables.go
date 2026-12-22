@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -33,7 +34,7 @@ type parsedFont struct {
 	lsbs     []int16
 
 	// nameTable holds resolved name records keyed by NameID. Only the
-	// IDs Folio actually consults are kept (PostScript, Full).
+	// IDs Quarto actually consults are kept (PostScript, Full).
 	postScriptName string
 	fullName       string
 
@@ -42,8 +43,8 @@ type parsedFont struct {
 }
 
 // parseAllTables parses the table directory and decodes every table
-// Folio's metric path needs from a TrueType / OpenType font's raw
-// bytes. CFF outline tables are not decoded — Folio's subset code
+// Quarto's metric path needs from a TrueType / OpenType font's raw
+// bytes. CFF outline tables are not decoded — Quarto's subset code
 // only handles glyf/loca outlines, so a CFF font's CFF table is left
 // as an opaque blob in rawTables for embedding.
 //

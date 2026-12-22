@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Table-border-collapse demonstrates CSS 2.1 §17.6.2 conflict resolution
@@ -15,9 +16,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -35,14 +36,14 @@ func main() {
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeA4)
 	doc.Info.Title = "Table Border-Collapse Conflict Resolution"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewHeading("Border-collapse conflict resolution", layout.H1))
 	doc.Add(layout.NewParagraph(
 		"CSS 2.1 section 17.6.2 resolves competing borders declared on both "+
 			"sides of a shared cell edge: hidden always wins, otherwise the "+
 			"wider border wins, then higher style priority, then source "+
-			"order. Before this fix, folio's collapse code ignored width and "+
+			"order. Before this fix, quarto's collapse code ignored width and "+
 			"style entirely and always kept whichever cell came later in "+
 			"row/column order — so a narrower or undeclared border could "+
 			"silently beat a wider, explicitly declared one.",
@@ -52,7 +53,7 @@ func buildDocument() *document.Document {
 	doc.Add(layout.NewHeading("Wider border wins", layout.H2))
 	doc.Add(layout.NewParagraph(
 		"The header declares a .25pt bottom border; the body declares an "+
-			"explicit 0pt top border (folio has no distinct representation "+
+			"explicit 0pt top border (quarto has no distinct representation "+
 			"for a declared-but-zero border, so this is simply no border). "+
 			"Old behavior: the body's row came later, so its empty border "+
 			"won and nothing was drawn. Fixed behavior: the header's wider, "+

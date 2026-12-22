@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document_test
@@ -7,11 +8,11 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // TestNamedDestPageIndexOffsetByManualPages verifies that an anchor produced by

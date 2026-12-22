@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -7,7 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/font"
 )
 
 // shapeAndMeasureWord runs the appropriate per-script shaper over a

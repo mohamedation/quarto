@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,13 +14,13 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/forms"
+	"github.com/mohamedation/quarto/forms"
 )
 
 // ── Form field configuration ───────────────────────────────────────
 
-//export folio_form_add_multiline_text_field
-func folio_form_add_multiline_text_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
+//export quarto_form_add_multiline_text_field
+func quarto_form_add_multiline_text_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -29,8 +30,8 @@ func folio_form_add_multiline_text_field(formH C.uint64_t, name *C.char, x1, y1,
 	return errOK
 }
 
-//export folio_form_add_password_field
-func folio_form_add_password_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
+//export quarto_form_add_password_field
+func quarto_form_add_password_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -40,8 +41,8 @@ func folio_form_add_password_field(formH C.uint64_t, name *C.char, x1, y1, x2, y
 	return errOK
 }
 
-//export folio_form_add_listbox
-func folio_form_add_listbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, options **C.char, optCount C.int32_t) C.int32_t {
+//export quarto_form_add_listbox
+func quarto_form_add_listbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, options **C.char, optCount C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -63,8 +64,8 @@ func folio_form_add_listbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.dou
 	return errOK
 }
 
-//export folio_form_add_radio_group
-func folio_form_add_radio_group(formH C.uint64_t, name *C.char,
+//export quarto_form_add_radio_group
+func quarto_form_add_radio_group(formH C.uint64_t, name *C.char,
 	values **C.char, rects *C.double, pageIndices *C.int32_t, count C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
@@ -96,8 +97,8 @@ func folio_form_add_radio_group(formH C.uint64_t, name *C.char,
 	return errOK
 }
 
-//export folio_form_field_set_value
-func folio_form_field_set_value(fieldH C.uint64_t, value *C.char) C.int32_t {
+//export quarto_form_field_set_value
+func quarto_form_field_set_value(fieldH C.uint64_t, value *C.char) C.int32_t {
 	f, errCode := loadField(fieldH)
 	if errCode != errOK {
 		return errCode
@@ -106,8 +107,8 @@ func folio_form_field_set_value(fieldH C.uint64_t, value *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_form_field_set_read_only
-func folio_form_field_set_read_only(fieldH C.uint64_t) C.int32_t {
+//export quarto_form_field_set_read_only
+func quarto_form_field_set_read_only(fieldH C.uint64_t) C.int32_t {
 	f, errCode := loadField(fieldH)
 	if errCode != errOK {
 		return errCode
@@ -116,8 +117,8 @@ func folio_form_field_set_read_only(fieldH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_form_field_set_required
-func folio_form_field_set_required(fieldH C.uint64_t) C.int32_t {
+//export quarto_form_field_set_required
+func quarto_form_field_set_required(fieldH C.uint64_t) C.int32_t {
 	f, errCode := loadField(fieldH)
 	if errCode != errOK {
 		return errCode
@@ -126,8 +127,8 @@ func folio_form_field_set_required(fieldH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_form_field_set_background_color
-func folio_form_field_set_background_color(fieldH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_form_field_set_background_color
+func quarto_form_field_set_background_color(fieldH C.uint64_t, r, g, b C.double) C.int32_t {
 	f, errCode := loadField(fieldH)
 	if errCode != errOK {
 		return errCode
@@ -136,8 +137,8 @@ func folio_form_field_set_background_color(fieldH C.uint64_t, r, g, b C.double) 
 	return errOK
 }
 
-//export folio_form_field_set_border_color
-func folio_form_field_set_border_color(fieldH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_form_field_set_border_color
+func quarto_form_field_set_border_color(fieldH C.uint64_t, r, g, b C.double) C.int32_t {
 	f, errCode := loadField(fieldH)
 	if errCode != errOK {
 		return errCode
@@ -148,22 +149,22 @@ func folio_form_field_set_border_color(fieldH C.uint64_t, r, g, b C.double) C.in
 
 // ── Form field creation returning handles ──────────────────────────
 
-//export folio_form_create_text_field
-func folio_form_create_text_field(name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.uint64_t {
+//export quarto_form_create_text_field
+func quarto_form_create_text_field(name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.uint64_t {
 	rect := [4]float64{float64(x1), float64(y1), float64(x2), float64(y2)}
 	f := forms.NewTextField(C.GoString(name), rect, int(pageIndex))
 	return C.uint64_t(ht.store(f))
 }
 
-//export folio_form_create_checkbox
-func folio_form_create_checkbox(name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, checked C.int32_t) C.uint64_t {
+//export quarto_form_create_checkbox
+func quarto_form_create_checkbox(name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, checked C.int32_t) C.uint64_t {
 	rect := [4]float64{float64(x1), float64(y1), float64(x2), float64(y2)}
 	f := forms.NewCheckbox(C.GoString(name), rect, int(pageIndex), checked != 0)
 	return C.uint64_t(ht.store(f))
 }
 
-//export folio_form_add_field
-func folio_form_add_field(formH C.uint64_t, fieldH C.uint64_t) C.int32_t {
+//export quarto_form_add_field
+func quarto_form_add_field(formH C.uint64_t, fieldH C.uint64_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -176,15 +177,15 @@ func folio_form_add_field(formH C.uint64_t, fieldH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_form_field_free
-func folio_form_field_free(fieldH C.uint64_t) {
+//export quarto_form_field_free
+func quarto_form_field_free(fieldH C.uint64_t) {
 	ht.delete(uint64(fieldH))
 }
 
 // ── Form Filling ───────────────────────────────────────────────────
 
-//export folio_form_filler_new
-func folio_form_filler_new(readerH C.uint64_t) C.uint64_t {
+//export quarto_form_filler_new
+func quarto_form_filler_new(readerH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(readerH)
 	if errCode != errOK {
 		return 0
@@ -193,8 +194,8 @@ func folio_form_filler_new(readerH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(ff))
 }
 
-//export folio_form_filler_field_names
-func folio_form_filler_field_names(ffH C.uint64_t) C.uint64_t {
+//export quarto_form_filler_field_names
+func quarto_form_filler_field_names(ffH C.uint64_t) C.uint64_t {
 	ff, errCode := loadFormFiller(ffH)
 	if errCode != errOK {
 		return 0
@@ -215,8 +216,8 @@ func folio_form_filler_field_names(ffH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(result))))
 }
 
-//export folio_form_filler_get_value
-func folio_form_filler_get_value(ffH C.uint64_t, fieldName *C.char) C.uint64_t {
+//export quarto_form_filler_get_value
+func quarto_form_filler_get_value(ffH C.uint64_t, fieldName *C.char) C.uint64_t {
 	ff, errCode := loadFormFiller(ffH)
 	if errCode != errOK {
 		return 0
@@ -229,8 +230,8 @@ func folio_form_filler_get_value(ffH C.uint64_t, fieldName *C.char) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(val))))
 }
 
-//export folio_form_filler_set_value
-func folio_form_filler_set_value(ffH C.uint64_t, fieldName, value *C.char) C.int32_t {
+//export quarto_form_filler_set_value
+func quarto_form_filler_set_value(ffH C.uint64_t, fieldName, value *C.char) C.int32_t {
 	ff, errCode := loadFormFiller(ffH)
 	if errCode != errOK {
 		return errCode
@@ -241,8 +242,8 @@ func folio_form_filler_set_value(ffH C.uint64_t, fieldName, value *C.char) C.int
 	return errOK
 }
 
-//export folio_form_filler_set_checkbox
-func folio_form_filler_set_checkbox(ffH C.uint64_t, fieldName *C.char, checked C.int32_t) C.int32_t {
+//export quarto_form_filler_set_checkbox
+func quarto_form_filler_set_checkbox(ffH C.uint64_t, fieldName *C.char, checked C.int32_t) C.int32_t {
 	ff, errCode := loadFormFiller(ffH)
 	if errCode != errOK {
 		return errCode
@@ -253,8 +254,8 @@ func folio_form_filler_set_checkbox(ffH C.uint64_t, fieldName *C.char, checked C
 	return errOK
 }
 
-//export folio_form_filler_free
-func folio_form_filler_free(ffH C.uint64_t) {
+//export quarto_form_filler_free
+func quarto_form_filler_free(ffH C.uint64_t) {
 	ht.delete(uint64(ffH))
 }
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -10,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
 )
 
 func makePDF(t *testing.T, title string, pages int) []byte {
@@ -162,7 +163,7 @@ func TestMergeQpdfCheck(t *testing.T) {
 	r2, _ := Parse(pdf2)
 
 	m, _ := Merge(r1, r2)
-	m.SetInfo("Merged PDF", "Folio")
+	m.SetInfo("Merged PDF", "Quarto")
 
 	var buf bytes.Buffer
 	_, _ = m.WriteTo(&buf)

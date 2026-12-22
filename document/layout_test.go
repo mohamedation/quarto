@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -10,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func TestDocumentAddParagraph(t *testing.T) {
@@ -115,7 +116,7 @@ func TestDocumentSetMargins(t *testing.T) {
 func TestDocumentLayoutQpdfCheck(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Layout Engine Test"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewParagraph(
 		"This is the first paragraph using the layout engine. It should wrap nicely within the page margins and produce a valid PDF.",
@@ -359,7 +360,7 @@ func TestDocumentHeaderFooterQpdfCheck(t *testing.T) {
 	doc.Info.Title = "Header/Footer Test"
 
 	doc.SetHeader(func(ctx PageContext, page *Page) {
-		page.AddText("Folio PDF Library", font.HelveticaBold, 10, 72, 760)
+		page.AddText("Quarto PDF Library", font.HelveticaBold, 10, 72, 760)
 	})
 	doc.SetFooter(func(ctx PageContext, page *Page) {
 		text := fmt.Sprintf("Page %d of %d", ctx.PageIndex+1, ctx.TotalPages)

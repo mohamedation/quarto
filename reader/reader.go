@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -7,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // Strictness controls how the reader handles malformed PDFs.
@@ -69,10 +70,10 @@ var ErrUnsupportedEncryption = core.ErrUnsupportedEncryption
 // supplied password matched the user (open) password, or [AccessOwner]
 // if it matched the owner (permissions) password instead. /P permission
 // bits are exposed via the /Encrypt dictionary in [PdfReader.Trailer]
-// but are not enforced — folio is a library, not a viewer. For AES-256
+// but are not enforced — quarto is a library, not a viewer. For AES-256
 // (R=6) documents the /P bits are authenticated against the encrypted
 // /Perms entry at open time (a mismatch fails ParseWithOptions), but
-// folio still does not enforce them: whether to honor print/extract/
+// quarto still does not enforce them: whether to honor print/extract/
 // modify restrictions is the calling application's decision.
 func (r *PdfReader) Access() AccessLevel {
 	return r.access

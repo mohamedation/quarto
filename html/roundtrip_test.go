@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html_test
@@ -11,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // htmlRoundtrip converts HTML to PDF, validates with qpdf, parses back, and
@@ -31,7 +32,7 @@ func htmlRoundtrip(t *testing.T, htmlStr string, pageSize document.PageSize) ([]
 
 	doc := document.NewDocument(pageSize)
 	doc.Info.Title = t.Name()
-	doc.Info.Author = "Folio Roundtrip Test"
+	doc.Info.Author = "Quarto Roundtrip Test"
 	for _, e := range elems {
 		doc.Add(e)
 	}
@@ -134,8 +135,8 @@ func TestRoundtrip_SimpleText(t *testing.T) {
 	if title == "" {
 		t.Error("missing document title")
 	}
-	if author != "Folio Roundtrip Test" {
-		t.Errorf("author = %q, want %q", author, "Folio Roundtrip Test")
+	if author != "Quarto Roundtrip Test" {
+		t.Errorf("author = %q, want %q", author, "Quarto Roundtrip Test")
 	}
 
 	text := extractAllText(t, r)
@@ -301,7 +302,7 @@ func TestRoundtrip_ComplexInvoice(t *testing.T) {
 		</style></head>
 		<body>
 			<h1>INVOICE</h1>
-			<p><strong>From:</strong> Folio Software Inc.</p>
+			<p><strong>From:</strong> Quarto Software Inc.</p>
 			<p><strong>To:</strong> Customer Corp</p>
 			<p><strong>Invoice #:</strong> INV-2026-001</p>
 			<p><strong>Date:</strong> March 16, 2026</p>
@@ -327,7 +328,7 @@ func TestRoundtrip_ComplexInvoice(t *testing.T) {
 				<li>Late payments subject to 1.5% monthly interest</li>
 			</ul>
 
-			<p class="footer">Thank you for choosing Folio Software. Questions? Contact billing@folio.dev</p>
+			<p class="footer">Thank you for choosing Quarto Software. Questions? Contact billing@quarto.dev</p>
 		</body>
 		</html>
 	`, document.PageSizeLetter)
@@ -335,7 +336,7 @@ func TestRoundtrip_ComplexInvoice(t *testing.T) {
 	text := extractAllText(t, r)
 	assertTextContains(t, text,
 		"INVOICE",
-		"Folio Software Inc.",
+		"Quarto Software Inc.",
 		"Customer Corp",
 		"INV-2026-001",
 		"PDF Engine License",
@@ -344,7 +345,7 @@ func TestRoundtrip_ComplexInvoice(t *testing.T) {
 		"$5,000.00",
 		"$9,570.00",
 		"Payment due within 30 days",
-		"billing@folio.dev",
+		"billing@quarto.dev",
 	)
 
 	// A full invoice should fit on a single page.

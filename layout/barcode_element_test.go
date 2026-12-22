@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -7,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/barcode"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/barcode"
+	"github.com/mohamedation/quarto/font"
 )
 
 func TestBarcodeElementCode128(t *testing.T) {

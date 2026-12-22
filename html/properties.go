@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -8,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/internal/csscolor"
-	"github.com/carlos7ags/folio/internal/cssunit"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/internal/csscolor"
+	"github.com/mohamedation/quarto/internal/cssunit"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // parseColor parses a CSS color value into a layout.Color.

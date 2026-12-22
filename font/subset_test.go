@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -12,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 func loadTestFont(t *testing.T) []byte {

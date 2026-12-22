@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -7,7 +8,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // TextSpan is a positioned piece of text extracted from a content stream.

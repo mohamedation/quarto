@@ -1,301 +1,336 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package zugferd
 
 import (
+	"bytes"
 	"encoding/xml"
-	"fmt"
+	"strconv"
+	"strings"
+	"time"
 )
 
-// CII element namespaces (UN/CEFACT Cross-Industry Invoice D16B), as
-// declared on the rsm:CrossIndustryInvoice root element.
 const (
 	nsRSM = "urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
 	nsRAM = "urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
 	nsUDT = "urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100"
+	nsQDT = "urn:un:unece:uncefact:data:standard:QualifiedDataType:100"
+	nsXSI = "http://www.w3.org/2001/XMLSchema-instance"
+
+	guidelineEN16931   = "urn:cen.eu:en16931:2017"
+	guidelineXRechnung = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0"
+	processPeppol      = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0"
 )
 
-// The element tags below spell out their CII namespace prefix
-// ("rsm:", "ram:", "udt:") directly in the Go struct tag's local name.
-// encoding/xml treats an unspaced tag as an opaque local name, so it
-// writes the prefix verbatim without needing to manage a prefix-to-URI
-// binding itself; the xmlns:* declarations are emitted as ordinary
-// attributes on the root element below.
-
-type ciiInvoice struct {
-	XMLName  xml.Name `xml:"rsm:CrossIndustryInvoice"`
-	XMLNSRSM string   `xml:"xmlns:rsm,attr"`
-	XMLNSRAM string   `xml:"xmlns:ram,attr"`
-	XMLNSUDT string   `xml:"xmlns:udt,attr"`
-
-	Context     ciiDocumentContext `xml:"rsm:ExchangedDocumentContext"`
-	Document    ciiDocument        `xml:"rsm:ExchangedDocument"`
-	Transaction ciiTransaction     `xml:"rsm:SupplyChainTradeTransaction"`
-}
-
-type ciiDocumentContext struct {
-	GuidelineID string `xml:"ram:GuidelineSpecifiedDocumentContextParameter>ram:ID"`
-}
-
-type ciiDocument struct {
-	ID            string          `xml:"ram:ID"`
-	TypeCode      string          `xml:"ram:TypeCode"`
-	IssueDateTime ciiIssueDateTag `xml:"ram:IssueDateTime"`
-}
-
-type ciiIssueDateTag struct {
-	DateTimeString ciiFormattedDate `xml:"udt:DateTimeString"`
-}
-
-// ciiFormattedDate is udt:DateTimeString with a format="102" attribute
-// (CII format 102 = YYYYMMDD, ISO 8601 basic date).
-type ciiFormattedDate struct {
-	Format string `xml:"format,attr"`
-	Value  string `xml:",chardata"`
-}
-
-type ciiTransaction struct {
-	LineItems  []ciiLineItem     `xml:"ram:IncludedSupplyChainTradeLineItem,omitempty"`
-	Agreement  ciiAgreement      `xml:"ram:ApplicableHeaderTradeAgreement"`
-	Delivery   ciiHeaderDelivery `xml:"ram:ApplicableHeaderTradeDelivery"`
-	Settlement ciiSettlement     `xml:"ram:ApplicableHeaderTradeSettlement"`
-}
-
-// ciiHeaderDelivery is the header-level ram:ApplicableHeaderTradeDelivery
-// element. The CII schema requires the element itself (minOccurs="1" on
-// ApplicableHeaderTradeDelivery within SupplyChainTradeTransactionType),
-// but every child of HeaderTradeDeliveryType is optional, so an empty
-// element (no known delivery date) is schema-valid. Folio does not
-// currently model a delivery/despatch date, so this is always emitted
-// empty.
-type ciiHeaderDelivery struct{}
-
-type ciiAgreement struct {
-	Seller ciiTradeParty `xml:"ram:SellerTradeParty"`
-	Buyer  ciiTradeParty `xml:"ram:BuyerTradeParty"`
-}
-
-type ciiTradeParty struct {
-	Name            string              `xml:"ram:Name"`
-	TaxRegistration *ciiTaxRegistration `xml:"ram:SpecifiedTaxRegistration,omitempty"`
-}
-
-type ciiTaxRegistration struct {
-	ID ciiSchemedID `xml:"ram:ID"`
-}
-
-// ciiSchemedID is a ram:ID with a schemeID attribute, e.g.
-// <ram:ID schemeID="VA">DE123456789</ram:ID> for a VAT number.
-type ciiSchemedID struct {
-	SchemeID string `xml:"schemeID,attr"`
-	Value    string `xml:",chardata"`
-}
-
-type ciiSettlement struct {
-	InvoiceCurrencyCode string             `xml:"ram:InvoiceCurrencyCode"`
-	ApplicableTradeTax  []ciiHeaderTax     `xml:"ram:ApplicableTradeTax,omitempty"`
-	PaymentTerms        *ciiPaymentTerms   `xml:"ram:SpecifiedTradePaymentTerms,omitempty"`
-	MonetarySummation   ciiMonetarySummary `xml:"ram:SpecifiedTradeSettlementHeaderMonetarySummation"`
-}
-
-type ciiHeaderTax struct {
-	CalculatedAmount      string `xml:"ram:CalculatedAmount"`
-	TypeCode              string `xml:"ram:TypeCode"`
-	BasisAmount           string `xml:"ram:BasisAmount"`
-	CategoryCode          string `xml:"ram:CategoryCode"`
-	RateApplicablePercent string `xml:"ram:RateApplicablePercent"`
-}
-
-type ciiPaymentTerms struct {
-	Description string `xml:"ram:Description"`
-}
-
-type ciiMonetarySummary struct {
-	LineTotalAmount     string            `xml:"ram:LineTotalAmount,omitempty"`
-	TaxBasisTotalAmount string            `xml:"ram:TaxBasisTotalAmount"`
-	TaxTotalAmount      ciiCurrencyAmount `xml:"ram:TaxTotalAmount"`
-	GrandTotalAmount    string            `xml:"ram:GrandTotalAmount"`
-	DuePayableAmount    string            `xml:"ram:DuePayableAmount"`
-}
-
-// ciiCurrencyAmount is an amount with a currencyID attribute, e.g.
-// <ram:TaxTotalAmount currencyID="EUR">64.13</ram:TaxTotalAmount>.
-type ciiCurrencyAmount struct {
-	CurrencyID string `xml:"currencyID,attr"`
-	Value      string `xml:",chardata"`
-}
-
-type ciiLineItem struct {
-	LineDocument ciiLineDocument   `xml:"ram:AssociatedDocumentLineDocument"`
-	Product      ciiTradeProduct   `xml:"ram:SpecifiedTradeProduct"`
-	Agreement    ciiLineAgreement  `xml:"ram:SpecifiedLineTradeAgreement"`
-	Delivery     ciiLineDelivery   `xml:"ram:SpecifiedLineTradeDelivery"`
-	Settlement   ciiLineSettlement `xml:"ram:SpecifiedLineTradeSettlement"`
-}
-
-type ciiLineDocument struct {
-	LineID string `xml:"ram:LineID"`
-}
-
-type ciiTradeProduct struct {
-	Name string `xml:"ram:Name"`
-}
-
-type ciiLineAgreement struct {
-	NetPrice ciiNetPrice `xml:"ram:NetPriceProductTradePrice"`
-}
-
-type ciiNetPrice struct {
-	ChargeAmount string `xml:"ram:ChargeAmount"`
-}
-
-type ciiLineDelivery struct {
-	BilledQuantity ciiQuantity `xml:"ram:BilledQuantity"`
-}
-
-// ciiQuantity is a quantity with a unitCode attribute (UN/ECE
-// Recommendation 20), e.g. <ram:BilledQuantity unitCode="C62">10</ram:BilledQuantity>.
-type ciiQuantity struct {
-	UnitCode string `xml:"unitCode,attr"`
-	Value    string `xml:",chardata"`
-}
-
-type ciiLineSettlement struct {
-	ApplicableTradeTax ciiLineTax             `xml:"ram:ApplicableTradeTax"`
-	MonetarySummation  ciiLineMonetarySummary `xml:"ram:SpecifiedTradeSettlementLineMonetarySummation"`
-}
-
-type ciiLineTax struct {
-	TypeCode              string `xml:"ram:TypeCode"`
-	CategoryCode          string `xml:"ram:CategoryCode"`
-	RateApplicablePercent string `xml:"ram:RateApplicablePercent"`
-}
-
-type ciiLineMonetarySummary struct {
-	LineTotalAmount string `xml:"ram:LineTotalAmount"`
-}
-
-// dateFormat102 renders a date in CII format 102 (YYYYMMDD).
-func dateFormat102(inv *Invoice) string {
-	return inv.IssueDate.Format("20060102")
-}
-
-// XML renders the invoice as EN 16931 CII XML for the given profile.
-// The output is deterministic: field order is fixed by the struct
-// layout and no data is sourced from map iteration or wall-clock time.
+// XML validates the invoice and renders it as UN/CEFACT CII
+// (CrossIndustryInvoice, D16B) in the requested profile.
 func (inv *Invoice) XML(p Profile) ([]byte, error) {
 	if err := inv.Validate(p); err != nil {
 		return nil, err
 	}
+	in := inv.withDefaults()
+	tot := in.CalculateTotals()
+
+	w := &xw{}
+	w.buf.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
+	w.open("rsm:CrossIndustryInvoice",
+		"xmlns:rsm", nsRSM, "xmlns:ram", nsRAM, "xmlns:udt", nsUDT,
+		"xmlns:qdt", nsQDT, "xmlns:xsi", nsXSI)
+
+	// --- Document context (BT-23, BT-24)
+	w.open("rsm:ExchangedDocumentContext")
+	if p == ProfileXRechnung {
+		w.open("ram:BusinessProcessSpecifiedDocumentContextParameter")
+		w.text("ram:ID", processPeppol)
+		w.close()
+	}
+	w.open("ram:GuidelineSpecifiedDocumentContextParameter")
 	guideline, err := p.guidelineURN()
 	if err != nil {
 		return nil, err
 	}
+	w.text("ram:ID", guideline)
+	w.close()
+	w.close()
 
-	doc := ciiInvoice{
-		XMLNSRSM: nsRSM,
-		XMLNSRAM: nsRAM,
-		XMLNSUDT: nsUDT,
-		Context: ciiDocumentContext{
-			GuidelineID: guideline,
-		},
-		Document: ciiDocument{
-			ID:       inv.Number,
-			TypeCode: inv.typeCode(),
-			IssueDateTime: ciiIssueDateTag{
-				DateTimeString: ciiFormattedDate{Format: "102", Value: dateFormat102(inv)},
-			},
-		},
-		Transaction: ciiTransaction{
-			Agreement: ciiAgreement{
-				Seller: tradeParty(inv.Seller),
-				Buyer:  tradeParty(inv.Buyer),
-			},
-			Settlement: ciiSettlement{
-				InvoiceCurrencyCode: inv.Currency,
-				MonetarySummation: ciiMonetarySummary{
-					TaxBasisTotalAmount: inv.Totals.TaxBasisTotal.String(),
-					TaxTotalAmount:      ciiCurrencyAmount{CurrencyID: inv.Currency, Value: inv.Totals.TaxTotal.String()},
-					GrandTotalAmount:    inv.Totals.GrandTotal.String(),
-					DuePayableAmount:    inv.duePayable().String(),
-				},
-			},
-		},
-	}
-
-	if inv.PaymentTerms != "" {
-		doc.Transaction.Settlement.PaymentTerms = &ciiPaymentTerms{Description: inv.PaymentTerms}
-	}
-
-	if p == ProfileBasic {
-		doc.Transaction.Settlement.MonetarySummation.LineTotalAmount = inv.Totals.LineTotal.String()
-
-		for _, tt := range inv.TaxTotals {
-			category := tt.CategoryCode
-			if category == "" {
-				category = "S"
-			}
-			doc.Transaction.Settlement.ApplicableTradeTax = append(doc.Transaction.Settlement.ApplicableTradeTax, ciiHeaderTax{
-				CalculatedAmount:      tt.TaxAmount.String(),
-				TypeCode:              "VAT",
-				BasisAmount:           tt.TaxableAmount.String(),
-				CategoryCode:          category,
-				RateApplicablePercent: tt.RatePercent,
-			})
-		}
-
-		for i, line := range inv.Lines {
-			doc.Transaction.LineItems = append(doc.Transaction.LineItems, lineItemXML(i, line))
+	// --- Document header (BT-1, BT-3, BT-2, BT-22)
+	w.open("rsm:ExchangedDocument")
+	w.text("ram:ID", in.Number)
+	w.text("ram:TypeCode", in.TypeCode)
+	w.dateTime("ram:IssueDateTime", in.IssueDate)
+	for _, n := range in.Notes {
+		if strings.TrimSpace(n) != "" {
+			w.open("ram:IncludedNote")
+			w.text("ram:Content", n)
+			w.close()
 		}
 	}
+	w.close()
 
-	out, err := xml.MarshalIndent(&doc, "", "  ")
-	if err != nil {
-		return nil, fmt.Errorf("zugferd: marshal CII XML: %w", err)
+	w.open("rsm:SupplyChainTradeTransaction")
+
+	// --- Lines
+	for i, l := range in.Lines {
+		id := l.ID
+		if id == "" {
+			id = strconv.Itoa(i + 1)
+		}
+		w.open("ram:IncludedSupplyChainTradeLineItem")
+		w.open("ram:AssociatedDocumentLineDocument")
+		w.text("ram:LineID", id)
+		w.close()
+
+		w.open("ram:SpecifiedTradeProduct")
+		w.textIf("ram:SellerAssignedID", l.SellerItemID)
+		w.textIf("ram:BuyerAssignedID", l.BuyerItemID)
+		w.text("ram:Name", l.Name)
+		w.textIf("ram:Description", l.Description)
+		w.close()
+
+		w.open("ram:SpecifiedLineTradeAgreement")
+		w.open("ram:NetPriceProductTradePrice")
+		w.text("ram:ChargeAmount", l.UnitPrice.fixedTrim(2, 4))
+		w.close()
+		w.close()
+
+		w.open("ram:SpecifiedLineTradeDelivery")
+		w.text("ram:BilledQuantity", l.Quantity.fixedTrim(0, 4), "unitCode", l.UnitCode)
+		w.close()
+
+		w.open("ram:SpecifiedLineTradeSettlement")
+		w.open("ram:ApplicableTradeTax")
+		w.text("ram:TypeCode", "VAT")
+		w.text("ram:CategoryCode", string(l.VATCategory))
+		if l.VATCategory != VATNotSubject {
+			w.text("ram:RateApplicablePercent", l.VATRate.Fixed(2))
+		}
+		w.close()
+		w.open("ram:SpecifiedTradeSettlementLineMonetarySummation")
+		w.text("ram:LineTotalAmount", l.LineNet().Fixed(2))
+		w.close()
+		w.close()
+
+		w.close() // line item
 	}
-	return append([]byte(xml.Header), out...), nil
+
+	// --- Header trade agreement (parties, references)
+	w.open("ram:ApplicableHeaderTradeAgreement")
+	w.textIf("ram:BuyerReference", in.BuyerReference)
+	writeParty(w, "ram:SellerTradeParty", in.Seller, true)
+	writeParty(w, "ram:BuyerTradeParty", in.Buyer, false)
+	if in.OrderReference != "" {
+		w.open("ram:BuyerOrderReferencedDocument")
+		w.text("ram:IssuerAssignedID", in.OrderReference)
+		w.close()
+	}
+	if in.ContractReference != "" {
+		w.open("ram:ContractReferencedDocument")
+		w.text("ram:IssuerAssignedID", in.ContractReference)
+		w.close()
+	}
+	w.close()
+
+	// --- Delivery
+	if in.DeliveryDate.IsZero() {
+		w.empty("ram:ApplicableHeaderTradeDelivery")
+	} else {
+		w.open("ram:ApplicableHeaderTradeDelivery")
+		w.open("ram:ActualDeliverySupplyChainEvent")
+		w.dateTime("ram:OccurrenceDateTime", in.DeliveryDate)
+		w.close()
+		w.close()
+	}
+
+	// --- Settlement
+	w.open("ram:ApplicableHeaderTradeSettlement")
+	w.textIf("ram:PaymentReference", in.Payment.Reference)
+	w.text("ram:InvoiceCurrencyCode", in.Currency)
+
+	if pm := in.Payment; pm.MeansCode != "" {
+		w.open("ram:SpecifiedTradeSettlementPaymentMeans")
+		w.text("ram:TypeCode", pm.MeansCode)
+		if pm.IBAN != "" {
+			w.open("ram:PayeePartyCreditorFinancialAccount")
+			w.text("ram:IBANID", normalizeIBAN(pm.IBAN))
+			w.textIf("ram:AccountName", pm.AccountName)
+			w.close()
+		}
+		if pm.BIC != "" {
+			w.open("ram:PayeeSpecifiedCreditorFinancialInstitution")
+			w.text("ram:BICID", strings.ToUpper(strings.ReplaceAll(pm.BIC, " ", "")))
+			w.close()
+		}
+		w.close()
+	}
+
+	for _, b := range tot.VATBreakdown {
+		w.open("ram:ApplicableTradeTax")
+		w.text("ram:CalculatedAmount", b.Tax.Fixed(2))
+		w.text("ram:TypeCode", "VAT")
+		w.textIf("ram:ExemptionReason", b.ExemptionReason)
+		w.text("ram:BasisAmount", b.Basis.Fixed(2))
+		w.text("ram:CategoryCode", string(b.Category))
+		w.textIf("ram:ExemptionReasonCode", b.ExemptionReasonCode)
+		if b.Category != VATNotSubject {
+			w.text("ram:RateApplicablePercent", b.Rate.Fixed(2))
+		}
+		w.close()
+	}
+
+	if !in.ServicePeriodStart.IsZero() {
+		w.open("ram:BillingSpecifiedPeriod")
+		w.dateTime("ram:StartDateTime", in.ServicePeriodStart)
+		w.dateTime("ram:EndDateTime", in.ServicePeriodEnd)
+		w.close()
+	}
+
+	if in.Payment.Terms != "" || !in.Payment.DueDate.IsZero() {
+		w.open("ram:SpecifiedTradePaymentTerms")
+		w.textIf("ram:Description", in.Payment.Terms)
+		if !in.Payment.DueDate.IsZero() {
+			w.dateTime("ram:DueDateDateTime", in.Payment.DueDate)
+		}
+		w.close()
+	}
+
+	w.open("ram:SpecifiedTradeSettlementHeaderMonetarySummation")
+	w.text("ram:LineTotalAmount", tot.LineTotal.Fixed(2))
+	w.text("ram:TaxBasisTotalAmount", tot.TaxBasis.Fixed(2))
+	w.text("ram:TaxTotalAmount", tot.TaxTotal.Fixed(2), "currencyID", in.Currency)
+	w.text("ram:GrandTotalAmount", tot.GrandTotal.Fixed(2))
+	if !tot.Prepaid.IsZero() {
+		w.text("ram:TotalPrepaidAmount", tot.Prepaid.Fixed(2))
+	}
+	w.text("ram:DuePayableAmount", tot.DuePayable.Fixed(2))
+	w.close()
+
+	w.close() // ApplicableHeaderTradeSettlement
+	w.close() // SupplyChainTradeTransaction
+	w.close() // CrossIndustryInvoice
+	return w.buf.Bytes(), nil
 }
 
-func tradeParty(party Party) ciiTradeParty {
-	tp := ciiTradeParty{Name: party.Name}
-	if party.VATID != "" {
-		tp.TaxRegistration = &ciiTaxRegistration{ID: ciiSchemedID{SchemeID: "VA", Value: party.VATID}}
+func writeParty(w *xw, tag string, pt Party, seller bool) {
+	w.open(tag)
+	w.textIf("ram:ID", pt.ID)
+	w.text("ram:Name", pt.Name)
+	if pt.LegalID != "" {
+		w.open("ram:SpecifiedLegalOrganization")
+		if pt.LegalIDScheme != "" {
+			w.text("ram:ID", pt.LegalID, "schemeID", pt.LegalIDScheme)
+		} else {
+			w.text("ram:ID", pt.LegalID)
+		}
+		w.close()
 	}
-	return tp
+	c := pt.Contact
+	if c.Name != "" || c.Phone != "" || c.Email != "" {
+		w.open("ram:DefinedTradeContact")
+		w.textIf("ram:PersonName", c.Name)
+		if c.Phone != "" {
+			w.open("ram:TelephoneUniversalCommunication")
+			w.text("ram:CompleteNumber", c.Phone)
+			w.close()
+		}
+		if c.Email != "" {
+			w.open("ram:EmailURIUniversalCommunication")
+			w.text("ram:URIID", c.Email)
+			w.close()
+		}
+		w.close()
+	}
+	w.open("ram:PostalTradeAddress")
+	w.textIf("ram:PostcodeCode", pt.PostCode)
+	w.textIf("ram:LineOne", pt.Street)
+	w.textIf("ram:LineTwo", pt.Street2)
+	w.text("ram:CityName", pt.City)
+	w.text("ram:CountryID", pt.CountryCode)
+	w.close()
+	if pt.ElectronicAddress != "" {
+		scheme := pt.ElectronicAddressScheme
+		if scheme == "" {
+			scheme = "EM"
+		}
+		w.open("ram:URIUniversalCommunication")
+		w.text("ram:URIID", pt.ElectronicAddress, "schemeID", scheme)
+		w.close()
+	}
+	if pt.VATID != "" {
+		w.open("ram:SpecifiedTaxRegistration")
+		w.text("ram:ID", strings.ReplaceAll(pt.VATID, " ", ""), "schemeID", "VA")
+		w.close()
+	}
+	if seller && pt.TaxNumber != "" {
+		w.open("ram:SpecifiedTaxRegistration")
+		w.text("ram:ID", pt.TaxNumber, "schemeID", "FC")
+		w.close()
+	}
+	w.close()
 }
 
-func lineItemXML(index int, line LineItem) ciiLineItem {
-	id := line.ID
-	if id == "" {
-		id = fmt.Sprintf("%d", index+1)
+// ---- tiny indenting XML writer (keeps namespace prefixes and element order under control)
+
+type xw struct {
+	buf   bytes.Buffer
+	stack []string
+}
+
+func (w *xw) indent() {
+	for range w.stack {
+		w.buf.WriteString("  ")
 	}
-	unitCode := line.UnitCode
-	if unitCode == "" {
-		unitCode = "C62"
+}
+
+func (w *xw) attrs(kv []string) {
+	for i := 0; i+1 < len(kv); i += 2 {
+		w.buf.WriteString(" " + kv[i] + `="` + esc(kv[i+1]) + `"`)
 	}
-	category := line.TaxCategoryCode
-	if category == "" {
-		category = "S"
+}
+
+func (w *xw) open(name string, attrs ...string) {
+	w.indent()
+	w.buf.WriteString("<" + name)
+	w.attrs(attrs)
+	w.buf.WriteString(">\n")
+	w.stack = append(w.stack, name)
+}
+
+func (w *xw) close() {
+	name := w.stack[len(w.stack)-1]
+	w.stack = w.stack[:len(w.stack)-1]
+	w.indent()
+	w.buf.WriteString("</" + name + ">\n")
+}
+
+func (w *xw) empty(name string) {
+	w.indent()
+	w.buf.WriteString("<" + name + "/>\n")
+}
+
+func (w *xw) text(name, val string, attrs ...string) {
+	w.indent()
+	w.buf.WriteString("<" + name)
+	w.attrs(attrs)
+	w.buf.WriteString(">" + esc(val) + "</" + name + ">\n")
+}
+
+func (w *xw) textIf(name, val string, attrs ...string) {
+	if strings.TrimSpace(val) != "" {
+		w.text(name, val, attrs...)
 	}
-	return ciiLineItem{
-		LineDocument: ciiLineDocument{LineID: id},
-		Product:      ciiTradeProduct{Name: line.Description},
-		Agreement: ciiLineAgreement{
-			NetPrice: ciiNetPrice{ChargeAmount: line.UnitPrice.String()},
-		},
-		Delivery: ciiLineDelivery{
-			BilledQuantity: ciiQuantity{UnitCode: unitCode, Value: line.Quantity},
-		},
-		Settlement: ciiLineSettlement{
-			ApplicableTradeTax: ciiLineTax{
-				TypeCode:              "VAT",
-				CategoryCode:          category,
-				RateApplicablePercent: line.TaxRatePercent,
-			},
-			MonetarySummation: ciiLineMonetarySummary{
-				LineTotalAmount: line.LineTotal.String(),
-			},
-		},
-	}
+}
+
+// dateTime writes <tag><udt:DateTimeString format="102">YYYYMMDD</...></tag>.
+func (w *xw) dateTime(tag string, t time.Time) {
+	w.open(tag)
+	w.text("udt:DateTimeString", t.Format("20060102"), "format", "102")
+	w.close()
+}
+
+func esc(s string) string {
+	var b bytes.Buffer
+	_ = xml.EscapeText(&b, []byte(s))
+	return b.String()
 }

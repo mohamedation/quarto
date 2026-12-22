@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package document is the top-level API for building PDF files.
@@ -15,6 +16,6 @@
 //	doc.WriteTo(writer)
 //
 // For HTML-to-PDF conversion, use [Document.AddHTML] which delegates
-// to the [github.com/carlos7ags/folio/html] converter and feeds the
+// to the [github.com/mohamedation/quarto/html] converter and feeds the
 // resulting layout elements into the document.
 package document

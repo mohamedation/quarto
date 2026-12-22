@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -6,12 +7,12 @@ package layout
 import (
 	"fmt"
 
-	folioimage "github.com/carlos7ags/folio/image"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // ImageElement is a layout element that places an image in the document flow.
 type ImageElement struct {
-	img            *folioimage.Image
+	img            *quartoimage.Image
 	width          float64 // explicit width (0 = auto)
 	height         float64 // explicit height (0 = auto)
 	cssMaxWidth    float64 // CSS max-width upper bound (0 = unbounded)
@@ -27,7 +28,7 @@ type ImageElement struct {
 // NewImageElement creates a layout element from an Image.
 // By default, the image scales to fit the available width
 // while preserving aspect ratio.
-func NewImageElement(img *folioimage.Image) *ImageElement {
+func NewImageElement(img *quartoimage.Image) *ImageElement {
 	return &ImageElement{
 		img:   img,
 		align: AlignLeft,
@@ -250,7 +251,7 @@ func (ie *ImageElement) applyMaxMinClamps(w, h, ar float64) (float64, float64) {
 
 // imageLayoutRef holds data for the renderer to emit an image.
 type imageLayoutRef struct {
-	img    *folioimage.Image
+	img    *quartoimage.Image
 	width  float64
 	height float64
 }

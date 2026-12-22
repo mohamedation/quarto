@@ -1,7 +1,8 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Links demonstrates all link-related features in Folio:
+// Links demonstrates all link-related features in Quarto:
 //
 //   - External hyperlinks (<a href="https://...">)
 //   - Inline links within paragraphs (mixed text and links)
@@ -22,10 +23,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -43,8 +44,8 @@ func main() {
 // in-memory buffer instead of disk.
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeLetter)
-	doc.Info.Title = "Folio Links Showcase"
-	doc.Info.Author = "Folio"
+	doc.Info.Title = "Quarto Links Showcase"
+	doc.Info.Author = "Quarto"
 
 	// ---------------------------------------------------------------
 	// Page 1: HTML-generated links
@@ -59,14 +60,14 @@ a { color: #2563eb; }
 hr { margin: 6px 0; }
 </style></head><body>
 
-<h1>Folio Links Showcase</h1>
-<p>This PDF demonstrates link features supported by the Folio library.</p>
+<h1>Quarto Links Showcase</h1>
+<p>This PDF demonstrates link features supported by the Quarto library.</p>
 
 <hr/>
 
 <h2>External Hyperlinks</h2>
-<p><a href="https://github.com/carlos7ags/folio">Folio on GitHub</a></p>
-<p><a href="https://pkg.go.dev/github.com/carlos7ags/folio">Go Package Documentation (pkg.go.dev)</a></p>
+<p><a href="https://github.com/mohamedation/quarto">Quarto on GitHub</a></p>
+<p><a href="https://pkg.go.dev/github.com/mohamedation/quarto">Go Package Documentation (pkg.go.dev)</a></p>
 <p><a href="https://www.example.com">Example.com</a></p>
 
 <h2>Inline Links in Paragraphs</h2>
@@ -125,8 +126,8 @@ hr { margin: 6px 0; }
 	doc.Add(spacer(4))
 	doc.Add(sectionHeading("External Links"))
 	doc.Add(layout.NewLink(
-		"Folio on GitHub",
-		"https://github.com/carlos7ags/folio",
+		"Quarto on GitHub",
+		"https://github.com/mohamedation/quarto",
 		font.Helvetica, 11,
 	).SetColor(layout.RGB(0.15, 0.39, 0.92)).SetUnderline())
 	doc.Add(spacer(2))
@@ -187,10 +188,10 @@ hr { margin: 6px 0; }
 	doc.Add(sectionHeading("Linked List Items"))
 	list := layout.NewList(font.Helvetica, 10)
 	list.AddItemRuns([]layout.TextRun{
-		layout.NewRun("Folio repository", font.Helvetica, 10).
+		layout.NewRun("Quarto repository", font.Helvetica, 10).
 			WithColor(layout.RGB(0.15, 0.39, 0.92)).
 			WithDecoration(layout.DecorationUnderline).
-			WithLinkURI("https://github.com/carlos7ags/folio"),
+			WithLinkURI("https://github.com/mohamedation/quarto"),
 	})
 	list.AddItemRuns([]layout.TextRun{
 		layout.NewRun("See the ", font.Helvetica, 10),

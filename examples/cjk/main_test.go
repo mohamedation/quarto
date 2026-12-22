@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -11,9 +12,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	folioFont "github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	quartoFont "github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/html"
 )
 
 // TestCJKExampleProducesValidPDF runs the example's HTML build → convert
@@ -43,7 +44,7 @@ func TestCJKExampleProducesValidPDF(t *testing.T) {
 	// the example should embed. Without this, a regression where the
 	// example silently falls back to a system font (which also embeds
 	// /BaseFont) would slip past a /BaseFont-presence-only assertion.
-	wantFace, err := folioFont.LoadFont(ttcPath)
+	wantFace, err := quartoFont.LoadFont(ttcPath)
 	if err != nil {
 		t.Fatalf("synthetic TTC failed to parse: %v", err)
 	}
@@ -62,8 +63,8 @@ func TestCJKExampleProducesValidPDF(t *testing.T) {
 	}
 
 	doc := document.NewDocument(document.PageSizeLetter)
-	doc.Info.Title = "Folio CJK Text Layout"
-	doc.Info.Author = "Folio"
+	doc.Info.Title = "Quarto CJK Text Layout"
+	doc.Info.Author = "Quarto"
 	for _, e := range result.Elements {
 		doc.Add(e)
 	}

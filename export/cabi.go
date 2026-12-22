@@ -1,14 +1,15 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
 
-// Package export provides a C ABI for the Folio PDF library.
+// Package export provides a C ABI for the Quarto PDF library.
 // Every Go object exposed to C is stored in an opaque handle table.
 // C callers receive uint64 handle IDs and never see raw Go pointers.
 //
 // Error convention: all functions return int32 (0 = success, negative = error).
-// Call folio_last_error() to retrieve the error message string.
+// Call quarto_last_error() to retrieve the error message string.
 package main
 
 /*
@@ -29,7 +30,7 @@ import (
 // Falls back to "dev" for local development builds.
 var version = "dev"
 
-// versionCStr is a persistent C string for folio_version().
+// versionCStr is a persistent C string for quarto_version().
 // Allocated once, never freed — avoids per-call memory leaks.
 var versionCStr *C.char
 
@@ -97,14 +98,14 @@ func (t *handleTable) count() int {
 	return len(t.handles)
 }
 
-// lastError stores the most recent error message. folio_last_error returns
+// lastError stores the most recent error message. quarto_last_error returns
 // a fresh caller-owned copy, so no C pointer is retained here.
 var (
 	lastErrorMu  sync.Mutex
 	lastErrorMsg string
 )
 
-// setLastError stores an error message retrievable via folio_last_error.
+// setLastError stores an error message retrievable via quarto_last_error.
 func setLastError(msg string) {
 	lastErrorMu.Lock()
 	defer lastErrorMu.Unlock()
@@ -144,18 +145,18 @@ func checkCArray(ptr unsafe.Pointer, n int) bool {
 	return true
 }
 
-// folio_version returns the library version as a C string.
+// quarto_version returns the library version as a C string.
 //
-//export folio_version
-func folio_version() *C.char {
+//export quarto_version
+func quarto_version() *C.char {
 	return versionCStr
 }
 
-// folio_last_error returns the most recent error message as a fresh copy the
-// caller must release with folio_string_free, or nil if no error is set.
+// quarto_last_error returns the most recent error message as a fresh copy the
+// caller must release with quarto_string_free, or nil if no error is set.
 //
-//export folio_last_error
-func folio_last_error() *C.char {
+//export quarto_last_error
+func quarto_last_error() *C.char {
 	lastErrorMu.Lock()
 	defer lastErrorMu.Unlock()
 	if lastErrorMsg == "" {
@@ -164,11 +165,11 @@ func folio_last_error() *C.char {
 	return C.CString(lastErrorMsg)
 }
 
-// folio_string_free releases a string returned by folio_last_error.
-// Passing NULL is a no-op. Do NOT pass folio_version's return value.
+// quarto_string_free releases a string returned by quarto_last_error.
+// Passing NULL is a no-op. Do NOT pass quarto_version's return value.
 //
-//export folio_string_free
-func folio_string_free(s *C.char) {
+//export quarto_string_free
+func quarto_string_free(s *C.char) {
 	if s != nil {
 		C.free(unsafe.Pointer(s))
 	}

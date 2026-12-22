@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package svg
@@ -7,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/internal/cssunit"
+	"github.com/mohamedation/quarto/internal/cssunit"
 )
 
 // BBox is an axis-aligned bounding box in SVG local user-space coordinates.

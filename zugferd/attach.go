@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package zugferd
@@ -6,7 +7,7 @@ package zugferd
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto/document"
 )
 
 // factur-x.xml is the fixed attachment filename Factur-X validators
@@ -23,6 +24,11 @@ const facturXNamespaceURI = "urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0
 // schema and calls [document.Document.AttachFile] with the resulting
 // XML, keeping the three Factur-X consistency rules (attachment
 // filename, AFRelationship, and XMP conformance level) in one place.
+//
+// For a hybrid PDF that must qualify as a German E-Rechnung, pass
+// [ProfileEN16931]. [ProfileXRechnung] is intended as standalone XML;
+// attaching it is supported, but XRechnung is normally delivered
+// without a PDF.
 //
 // Attach always calls SetPdfA with PdfA3B, which replaces any PDF/A
 // configuration doc already had — Attach owns PDF/A conformance for

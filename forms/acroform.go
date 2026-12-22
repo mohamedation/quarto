@@ -1,10 +1,11 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package forms
 
 import (
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // AcroForm manages the interactive form fields for a PDF document.

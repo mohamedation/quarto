@@ -1,20 +1,21 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Command folio is a CLI tool for PDF operations.
+// Command quarto is a CLI tool for PDF operations.
 //
 // Usage:
 //
-//	folio merge -o output.pdf input1.pdf input2.pdf [input3.pdf ...]
-//	folio info file.pdf
-//	folio pages file.pdf
-//	folio text file.pdf [page_number]
-//	folio extract file.pdf [-page N] [-strategy simple|location]
-//	folio sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf
-//	folio create -o output.pdf [-title "Title"] [-text "Content"]
-//	folio blank -o output.pdf [-size letter|a4] [-pages N]
-//	folio version
-//	folio help
+//	quarto merge -o output.pdf input1.pdf input2.pdf [input3.pdf ...]
+//	quarto info file.pdf
+//	quarto pages file.pdf
+//	quarto text file.pdf [page_number]
+//	quarto extract file.pdf [-page N] [-strategy simple|location]
+//	quarto sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf
+//	quarto create -o output.pdf [-title "Title"] [-text "Content"]
+//	quarto blank -o output.pdf [-size letter|a4] [-pages N]
+//	quarto version
+//	quarto help
 package main
 
 import (
@@ -26,11 +27,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
-	"github.com/carlos7ags/folio/sign"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
+	"github.com/mohamedation/quarto/sign"
 )
 
 func main() {
@@ -61,7 +62,7 @@ func main() {
 	case "sign":
 		err = cmdSign(args)
 	case "version":
-		fmt.Println("folio 0.1.1")
+		fmt.Println("quarto 0.1.1")
 	case "help", "-h", "--help":
 		printUsage()
 	default:
@@ -78,18 +79,18 @@ func main() {
 
 // printUsage writes the CLI help text to standard output.
 func printUsage() {
-	fmt.Print(`folio — A modern PDF toolkit
+	fmt.Print(`quarto — A modern PDF toolkit
 
 Usage:
-  folio merge -o output.pdf input1.pdf input2.pdf ...
-  folio info file.pdf
-  folio pages file.pdf
-  folio text file.pdf [page_number]
-  folio extract file.pdf [-page N] [-strategy simple|location]
-  folio sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf
-  folio create -o output.pdf [-title "Title"] [-text "Content"]
-  folio blank -o output.pdf [-size letter|a4] [-pages N]
-  folio version
+  quarto merge -o output.pdf input1.pdf input2.pdf ...
+  quarto info file.pdf
+  quarto pages file.pdf
+  quarto text file.pdf [page_number]
+  quarto extract file.pdf [-page N] [-strategy simple|location]
+  quarto sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf
+  quarto create -o output.pdf [-title "Title"] [-text "Content"]
+  quarto blank -o output.pdf [-size letter|a4] [-pages N]
+  quarto version
 
 Commands:
   merge    Concatenate multiple PDFs into one
@@ -100,7 +101,7 @@ Commands:
   sign     Digitally sign a PDF with PAdES
   create   Create a simple PDF with text content
   blank    Create a blank PDF with N pages
-  version  Show folio version
+  version  Show quarto version
 `)
 }
 
@@ -108,7 +109,7 @@ Commands:
 func cmdMerge(args []string) error {
 	output, inputs := parseMergeArgs(args)
 	if output == "" || len(inputs) < 1 {
-		return fmt.Errorf("usage: folio merge -o output.pdf input1.pdf input2.pdf")
+		return fmt.Errorf("usage: quarto merge -o output.pdf input1.pdf input2.pdf")
 	}
 
 	var readers []*reader.PdfReader
@@ -153,7 +154,7 @@ func parseMergeArgs(args []string) (output string, inputs []string) {
 // cmdInfo displays PDF metadata including title, author, version, and page count.
 func cmdInfo(args []string) error {
 	if len(args) < 1 {
-		return fmt.Errorf("usage: folio info file.pdf")
+		return fmt.Errorf("usage: quarto info file.pdf")
 	}
 
 	r, err := reader.Load(args[0])
@@ -188,7 +189,7 @@ func cmdInfo(args []string) error {
 // cmdPages lists the dimensions and rotation of each page in the PDF.
 func cmdPages(args []string) error {
 	if len(args) < 1 {
-		return fmt.Errorf("usage: folio pages file.pdf")
+		return fmt.Errorf("usage: quarto pages file.pdf")
 	}
 
 	r, err := reader.Load(args[0])
@@ -214,7 +215,7 @@ func cmdPages(args []string) error {
 // cmdText extracts text from all pages or a specific page using simple extraction.
 func cmdText(args []string) error {
 	if len(args) < 1 {
-		return fmt.Errorf("usage: folio text file.pdf [page_number]")
+		return fmt.Errorf("usage: quarto text file.pdf [page_number]")
 	}
 
 	r, err := reader.Load(args[0])
@@ -281,7 +282,7 @@ func cmdCreate(args []string) error {
 	}
 
 	if output == "" {
-		return fmt.Errorf("usage: folio create -o output.pdf [-title \"Title\"] [-text \"Content\"]")
+		return fmt.Errorf("usage: quarto create -o output.pdf [-title \"Title\"] [-text \"Content\"]")
 	}
 
 	doc := document.NewDocument(document.PageSizeLetter)
@@ -331,7 +332,7 @@ func cmdBlank(args []string) error {
 	}
 
 	if output == "" {
-		return fmt.Errorf("usage: folio blank -o output.pdf [-size letter|a4] [-pages N]")
+		return fmt.Errorf("usage: quarto blank -o output.pdf [-size letter|a4] [-pages N]")
 	}
 
 	pageSize := document.PageSizeLetter
@@ -362,7 +363,7 @@ func cmdBlank(args []string) error {
 // cmdExtract extracts text from a PDF using a specified strategy (simple or location).
 func cmdExtract(args []string) error {
 	if len(args) < 1 {
-		return fmt.Errorf("usage: folio extract file.pdf [-page N] [-strategy simple|location]")
+		return fmt.Errorf("usage: quarto extract file.pdf [-page N] [-strategy simple|location]")
 	}
 
 	file := ""
@@ -389,7 +390,7 @@ func cmdExtract(args []string) error {
 	}
 
 	if file == "" {
-		return fmt.Errorf("usage: folio extract file.pdf [-page N] [-strategy simple|location]")
+		return fmt.Errorf("usage: quarto extract file.pdf [-page N] [-strategy simple|location]")
 	}
 
 	r, err := reader.Load(file)
@@ -477,7 +478,7 @@ func cmdSign(args []string) error {
 	}
 
 	if input == "" || certFile == "" || keyFile == "" {
-		return fmt.Errorf("usage: folio sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf")
+		return fmt.Errorf("usage: quarto sign -cert cert.pem -key key.pem [-o signed.pdf] input.pdf")
 	}
 
 	if output == "" {

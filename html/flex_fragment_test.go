@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html_test
@@ -8,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto/document"
 )
 
 // TestFlexRowTallColumnFragmentsAcrossPages is the end-to-end regression for
@@ -72,7 +73,7 @@ func TestFlexRowFixedHeightBoxesFragment(t *testing.T) {
 func rowWrapperDoc(fillPt float64, rows int, wrap string) (htmlStr string, tokens []string) {
 	var b strings.Builder
 	b.WriteString("<html><body>")
-	// px -> pt is a 0.75 scale in folio; the filler carries no text of its own.
+	// px -> pt is a 0.75 scale in quarto; the filler carries no text of its own.
 	fmt.Fprintf(&b, `<div style="height:%.0fpx"></div>`, fillPt/0.75)
 	for r := 0; r < rows; r++ {
 		switch wrap {

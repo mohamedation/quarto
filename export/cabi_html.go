@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,15 +13,15 @@ import "C"
 import (
 	"bytes"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
-// folio_html_to_pdf converts an HTML string to a PDF file at the given output path.
+// quarto_html_to_pdf converts an HTML string to a PDF file at the given output path.
 //
-//export folio_html_to_pdf
-func folio_html_to_pdf(htmlStr *C.char, outputPath *C.char) C.int32_t {
+//export quarto_html_to_pdf
+func quarto_html_to_pdf(htmlStr *C.char, outputPath *C.char) C.int32_t {
 	doc, err := htmlToDocument(C.GoString(htmlStr), 0, 0)
 	if err != errOK {
 		return err
@@ -31,10 +32,10 @@ func folio_html_to_pdf(htmlStr *C.char, outputPath *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_html_to_buffer converts an HTML string to an in-memory PDF buffer with optional page dimensions.
+// quarto_html_to_buffer converts an HTML string to an in-memory PDF buffer with optional page dimensions.
 //
-//export folio_html_to_buffer
-func folio_html_to_buffer(htmlStr *C.char, pageWidth, pageHeight C.double) C.uint64_t {
+//export quarto_html_to_buffer
+func quarto_html_to_buffer(htmlStr *C.char, pageWidth, pageHeight C.double) C.uint64_t {
 	doc, err := htmlToDocument(C.GoString(htmlStr), float64(pageWidth), float64(pageHeight))
 	if err != errOK {
 		return 0
@@ -47,10 +48,10 @@ func folio_html_to_buffer(htmlStr *C.char, pageWidth, pageHeight C.double) C.uin
 	return C.uint64_t(ht.store(newCBuffer(buf.Bytes())))
 }
 
-// folio_html_convert converts an HTML string to a document handle for further manipulation.
+// quarto_html_convert converts an HTML string to a document handle for further manipulation.
 //
-//export folio_html_convert
-func folio_html_convert(htmlStr *C.char, pageWidth, pageHeight C.double) C.uint64_t {
+//export quarto_html_convert
+func quarto_html_convert(htmlStr *C.char, pageWidth, pageHeight C.double) C.uint64_t {
 	doc, err := htmlToDocument(C.GoString(htmlStr), float64(pageWidth), float64(pageHeight))
 	if err != errOK {
 		return 0

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -375,7 +376,7 @@ func loggerOrDiscard(l *slog.Logger) *slog.Logger {
 // for grep-ability without needing structured-tree traversal.
 func (c *converter) reportAssetError(category string, err error, attrs ...any) {
 	logArgs := append(attrs, "error", err)
-	c.logger.Warn("folio/html: "+category+" load failed", logArgs...)
+	c.logger.Warn("quarto/html: "+category+" load failed", logArgs...)
 	if c.opts.StrictAssets && !errors.Is(err, ErrURLPolicyDenied) {
 		c.strictErrs = append(c.strictErrs, formatAssetError(category, err, attrs))
 	}

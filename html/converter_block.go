@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -6,7 +7,7 @@ package html
 import (
 	"strings"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -600,7 +601,7 @@ func (c *converter) buildMulticolSegments(n *html.Node, style computedStyle) []l
 // Children flow sequentially into column 0 and are redistributed at layout
 // time via the balanced-fill algorithm so that column heights are equalized
 // while preserving document order (CSS Multi-column §3.4, column-fill:
-// balance). See https://github.com/carlos7ags/folio/issues/145.
+// balance).
 func (c *converter) buildColumnsSegment(children []layout.Element, style computedStyle) layout.Element {
 	cols := layout.NewColumns(style.ColumnCount).SetBalanced(true)
 	if style.ColumnGap > 0 {
@@ -645,7 +646,7 @@ func buildCellBorders(style computedStyle) layout.CellBorders {
 // and color, with side awareness for the CSS Backgrounds L3 §4.1 3D
 // border styles (groove / ridge / inset / outset). Those styles
 // modulate the border color per-side to simulate a beveled or carved
-// edge — top/left vs bottom/right get opposite modulation. Folio
+// edge — top/left vs bottom/right get opposite modulation. Quarto
 // approximates each as a single solid stroke in the modulated color
 // (rather than the spec's strict two-half-width split-line bevel) —
 // this matches what most PDF and browser-print pipelines do, and is

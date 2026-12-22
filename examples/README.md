@@ -27,7 +27,7 @@ examples/
 ├── report/         # multi-page report with layout API (tables, lists, columns)
 ├── table-rowspan/  # table cells spanning multiple rows and columns
 ├── sign/           # PAdES digital signature with self-signed certificate
-├── zugferd/        # PDF/A-3B invoice with Factur-X XML attachment
+├── zugferd/        # PDF/A-3B EN 16931 invoice with Factur-X XML attachment
 └── README.md
 ```
 

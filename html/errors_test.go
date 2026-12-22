@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -26,7 +27,7 @@ func TestParseErrorTypeContract(t *testing.T) {
 	if !errors.Is(err, cause) {
 		t.Error("errors.Is should find the wrapped cause")
 	}
-	if pe.Error() != "folio/html: parse: boom" {
+	if pe.Error() != "quarto/html: parse: boom" {
 		t.Errorf("unexpected message: %q", pe.Error())
 	}
 }

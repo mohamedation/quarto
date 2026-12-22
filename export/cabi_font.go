@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,11 +14,11 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/font"
 )
 
 // standardFontHandles maps standard font names to pre-registered handles.
-// Populated on first call to folio_font_standard.
+// Populated on first call to quarto_font_standard.
 var standardFontHandles map[string]uint64
 
 func init() {
@@ -34,10 +35,10 @@ func init() {
 	}
 }
 
-// folio_font_standard returns a handle for a PDF standard font looked up by name.
+// quarto_font_standard returns a handle for a PDF standard font looked up by name.
 //
-//export folio_font_standard
-func folio_font_standard(name *C.char) C.uint64_t {
+//export quarto_font_standard
+func quarto_font_standard(name *C.char) C.uint64_t {
 	goName := C.GoString(name)
 	id, ok := standardFontHandles[goName]
 	if !ok {
@@ -47,108 +48,108 @@ func folio_font_standard(name *C.char) C.uint64_t {
 	return C.uint64_t(id)
 }
 
-// folio_font_helvetica returns the handle for the Helvetica standard font.
+// quarto_font_helvetica returns the handle for the Helvetica standard font.
 //
-//export folio_font_helvetica
-func folio_font_helvetica() C.uint64_t {
+//export quarto_font_helvetica
+func quarto_font_helvetica() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.Helvetica.Name()])
 }
 
-// folio_font_helvetica_bold returns the handle for the Helvetica-Bold standard font.
+// quarto_font_helvetica_bold returns the handle for the Helvetica-Bold standard font.
 //
-//export folio_font_helvetica_bold
-func folio_font_helvetica_bold() C.uint64_t {
+//export quarto_font_helvetica_bold
+func quarto_font_helvetica_bold() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.HelveticaBold.Name()])
 }
 
-// folio_font_times_roman returns the handle for the Times-Roman standard font.
+// quarto_font_times_roman returns the handle for the Times-Roman standard font.
 //
-//export folio_font_times_roman
-func folio_font_times_roman() C.uint64_t {
+//export quarto_font_times_roman
+func quarto_font_times_roman() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.TimesRoman.Name()])
 }
 
-// folio_font_times_bold returns the handle for the Times-Bold standard font.
+// quarto_font_times_bold returns the handle for the Times-Bold standard font.
 //
-//export folio_font_times_bold
-func folio_font_times_bold() C.uint64_t {
+//export quarto_font_times_bold
+func quarto_font_times_bold() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.TimesBold.Name()])
 }
 
-// folio_font_courier returns the handle for the Courier standard font.
+// quarto_font_courier returns the handle for the Courier standard font.
 //
-//export folio_font_courier
-func folio_font_courier() C.uint64_t {
+//export quarto_font_courier
+func quarto_font_courier() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.Courier.Name()])
 }
 
-// folio_font_helvetica_oblique returns the handle for the Helvetica-Oblique standard font.
+// quarto_font_helvetica_oblique returns the handle for the Helvetica-Oblique standard font.
 //
-//export folio_font_helvetica_oblique
-func folio_font_helvetica_oblique() C.uint64_t {
+//export quarto_font_helvetica_oblique
+func quarto_font_helvetica_oblique() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.HelveticaOblique.Name()])
 }
 
-// folio_font_helvetica_bold_oblique returns the handle for the Helvetica-BoldOblique standard font.
+// quarto_font_helvetica_bold_oblique returns the handle for the Helvetica-BoldOblique standard font.
 //
-//export folio_font_helvetica_bold_oblique
-func folio_font_helvetica_bold_oblique() C.uint64_t {
+//export quarto_font_helvetica_bold_oblique
+func quarto_font_helvetica_bold_oblique() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.HelveticaBoldOblique.Name()])
 }
 
-// folio_font_times_italic returns the handle for the Times-Italic standard font.
+// quarto_font_times_italic returns the handle for the Times-Italic standard font.
 //
-//export folio_font_times_italic
-func folio_font_times_italic() C.uint64_t {
+//export quarto_font_times_italic
+func quarto_font_times_italic() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.TimesItalic.Name()])
 }
 
-// folio_font_times_bold_italic returns the handle for the Times-BoldItalic standard font.
+// quarto_font_times_bold_italic returns the handle for the Times-BoldItalic standard font.
 //
-//export folio_font_times_bold_italic
-func folio_font_times_bold_italic() C.uint64_t {
+//export quarto_font_times_bold_italic
+func quarto_font_times_bold_italic() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.TimesBoldItalic.Name()])
 }
 
-// folio_font_courier_bold returns the handle for the Courier-Bold standard font.
+// quarto_font_courier_bold returns the handle for the Courier-Bold standard font.
 //
-//export folio_font_courier_bold
-func folio_font_courier_bold() C.uint64_t {
+//export quarto_font_courier_bold
+func quarto_font_courier_bold() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.CourierBold.Name()])
 }
 
-// folio_font_courier_oblique returns the handle for the Courier-Oblique standard font.
+// quarto_font_courier_oblique returns the handle for the Courier-Oblique standard font.
 //
-//export folio_font_courier_oblique
-func folio_font_courier_oblique() C.uint64_t {
+//export quarto_font_courier_oblique
+func quarto_font_courier_oblique() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.CourierOblique.Name()])
 }
 
-// folio_font_courier_bold_oblique returns the handle for the Courier-BoldOblique standard font.
+// quarto_font_courier_bold_oblique returns the handle for the Courier-BoldOblique standard font.
 //
-//export folio_font_courier_bold_oblique
-func folio_font_courier_bold_oblique() C.uint64_t {
+//export quarto_font_courier_bold_oblique
+func quarto_font_courier_bold_oblique() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.CourierBoldOblique.Name()])
 }
 
-// folio_font_symbol returns the handle for the Symbol standard font.
+// quarto_font_symbol returns the handle for the Symbol standard font.
 //
-//export folio_font_symbol
-func folio_font_symbol() C.uint64_t {
+//export quarto_font_symbol
+func quarto_font_symbol() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.Symbol.Name()])
 }
 
-// folio_font_zapf_dingbats returns the handle for the ZapfDingbats standard font.
+// quarto_font_zapf_dingbats returns the handle for the ZapfDingbats standard font.
 //
-//export folio_font_zapf_dingbats
-func folio_font_zapf_dingbats() C.uint64_t {
+//export quarto_font_zapf_dingbats
+func quarto_font_zapf_dingbats() C.uint64_t {
 	return C.uint64_t(standardFontHandles[font.ZapfDingbats.Name()])
 }
 
-// folio_font_load_ttf loads a TrueType font from a file path and returns its handle.
+// quarto_font_load_ttf loads a TrueType font from a file path and returns its handle.
 //
-//export folio_font_load_ttf
-func folio_font_load_ttf(path *C.char) C.uint64_t {
+//export quarto_font_load_ttf
+func quarto_font_load_ttf(path *C.char) C.uint64_t {
 	face, err := font.LoadTTF(C.GoString(path))
 	if err != nil {
 		setLastError(err.Error())
@@ -158,10 +159,10 @@ func folio_font_load_ttf(path *C.char) C.uint64_t {
 	return C.uint64_t(ht.store(ef))
 }
 
-// folio_font_parse_ttf parses a TrueType font from in-memory bytes and returns its handle.
+// quarto_font_parse_ttf parses a TrueType font from in-memory bytes and returns its handle.
 //
-//export folio_font_parse_ttf
-func folio_font_parse_ttf(data unsafe.Pointer, length C.int32_t) C.uint64_t {
+//export quarto_font_parse_ttf
+func quarto_font_parse_ttf(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	if data == nil || length <= 0 {
 		setLastError("invalid font data")
 		return 0
@@ -176,16 +177,16 @@ func folio_font_parse_ttf(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(ef))
 }
 
-// folio_font_parse_for_language parses a font (TTF or TTC) from
+// quarto_font_parse_for_language parses a font (TTF or TTC) from
 // in-memory bytes and selects a face by BCP-47 language tag. For TTC
 // inputs, picks the face whose family name best matches the requested
 // language: "zh-CN"/"zh-Hans" → SC, "zh-TW"/"zh-Hant" → TC, "ja" → JP,
 // "ko" → KR. Empty or unrecognised lang falls back to face 0
-// (matching folio_font_parse_ttf). For non-TTC fonts the lang argument
+// (matching quarto_font_parse_ttf). For non-TTC fonts the lang argument
 // is ignored.
 //
-//export folio_font_parse_for_language
-func folio_font_parse_for_language(data unsafe.Pointer, length C.int32_t, lang *C.char) C.uint64_t {
+//export quarto_font_parse_for_language
+func quarto_font_parse_for_language(data unsafe.Pointer, length C.int32_t, lang *C.char) C.uint64_t {
 	if data == nil || length <= 0 {
 		setLastError("invalid font data")
 		return 0
@@ -204,10 +205,10 @@ func folio_font_parse_for_language(data unsafe.Pointer, length C.int32_t, lang *
 	return C.uint64_t(ht.store(ef))
 }
 
-// folio_font_free releases an embedded font handle. Standard fonts are singletons and are not freed.
+// quarto_font_free releases an embedded font handle. Standard fonts are singletons and are not freed.
 //
-//export folio_font_free
-func folio_font_free(fontH C.uint64_t) {
+//export quarto_font_free
+func quarto_font_free(fontH C.uint64_t) {
 	// Standard fonts are singletons — don't delete them.
 	v := ht.load(uint64(fontH))
 	if v == nil {

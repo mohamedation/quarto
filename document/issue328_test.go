@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -10,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	foliohtml "github.com/carlos7ags/folio/html"
+	quartohtml "github.com/mohamedation/quarto/html"
 )
 
 // TestIssue328MarginBoxPdfAUsesEmbeddedFont reproduces issue #328: a document
@@ -39,7 +40,7 @@ body { font-family: 'CJK'; font-size: 14px; }
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Issue 328"
 	doc.SetPdfA(PdfAConfig{Level: PdfA3B})
-	if err := doc.AddHTML(htmlStr, &foliohtml.Options{AllowAbsolutePaths: true, StrictAssets: true}); err != nil {
+	if err := doc.AddHTML(htmlStr, &quartohtml.Options{AllowAbsolutePaths: true, StrictAssets: true}); err != nil {
 		t.Fatalf("AddHTML: %v", err)
 	}
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -15,7 +16,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // --- @font-face escalation ---
@@ -441,7 +442,7 @@ func TestFormatAssetErrorEmptyAttrs(t *testing.T) {
 	cause := errors.New("boom")
 	err := formatAssetError("stylesheet", cause, nil)
 	got := err.Error()
-	want := "folio/html: stylesheet load failed: boom"
+	want := "quarto/html: stylesheet load failed: boom"
 	if got != want {
 		t.Errorf("formatAssetError empty attrs:\n  got:  %q\n  want: %q", got, want)
 	}

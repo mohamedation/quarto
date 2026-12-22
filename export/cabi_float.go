@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,11 +13,11 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-//export folio_float_new
-func folio_float_new(side C.int32_t, elemH C.uint64_t) C.uint64_t {
+//export quarto_float_new
+func quarto_float_new(side C.int32_t, elemH C.uint64_t) C.uint64_t {
 	v := ht.load(uint64(elemH))
 	if v == nil {
 		setLastError("invalid element handle")
@@ -31,8 +32,8 @@ func folio_float_new(side C.int32_t, elemH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(f))
 }
 
-//export folio_float_set_margin
-func folio_float_set_margin(floatH C.uint64_t, margin C.double) C.int32_t {
+//export quarto_float_set_margin
+func quarto_float_set_margin(floatH C.uint64_t, margin C.double) C.int32_t {
 	f, errCode := loadFloat(floatH)
 	if errCode != errOK {
 		return errCode
@@ -41,8 +42,8 @@ func folio_float_set_margin(floatH C.uint64_t, margin C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_float_free
-func folio_float_free(floatH C.uint64_t) {
+//export quarto_float_free
+func quarto_float_free(floatH C.uint64_t) {
 	ht.delete(uint64(floatH))
 }
 

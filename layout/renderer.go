@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -7,9 +8,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // Margins defines the page margins in PDF points.
@@ -69,7 +70,7 @@ type LinkArea struct {
 // ImageEntry is an image registered on a rendered page.
 type ImageEntry struct {
 	Name  string
-	Image *folioimage.Image
+	Image *quartoimage.Image
 }
 
 // FontEntry is a font registered on a rendered page.

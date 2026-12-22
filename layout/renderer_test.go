@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -11,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 func TestRendererSingleParagraph(t *testing.T) {
@@ -271,16 +272,16 @@ func TestRendererFontReuse(t *testing.T) {
 	}
 }
 
-func rendererTestImage(t *testing.T) *folioimage.Image {
+func rendererTestImage(t *testing.T) *quartoimage.Image {
 	t.Helper()
 	img := goimage.NewRGBA(goimage.Rect(0, 0, 200, 100))
 	var buf bytes.Buffer
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatalf("failed to encode test JPEG: %v", err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
-		t.Fatalf("failed to create folio Image: %v", err)
+		t.Fatalf("failed to create quarto Image: %v", err)
 	}
 	return fimg
 }

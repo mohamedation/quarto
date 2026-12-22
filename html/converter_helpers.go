@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -9,9 +10,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -831,7 +832,7 @@ func (c *converter) resolveBackgroundImage(style computedStyle) *layout.Backgrou
 	}
 
 	kind, inner := parseBackgroundImage(style.BackgroundImage)
-	var img *folioimage.Image
+	var img *quartoimage.Image
 
 	switch kind {
 	case "url":
@@ -851,7 +852,7 @@ func (c *converter) resolveBackgroundImage(style computedStyle) *layout.Backgrou
 		// Render at a reasonable resolution.
 		w, h := 200, 200
 		rgba := layout.RenderLinearGradient(w, h, angle, stops)
-		img = folioimage.NewFromGoImage(rgba)
+		img = quartoimage.NewFromGoImage(rgba)
 
 	case "radial-gradient":
 		stops := parseRadialGradient(inner)
@@ -860,7 +861,7 @@ func (c *converter) resolveBackgroundImage(style computedStyle) *layout.Backgrou
 		}
 		w, h := 200, 200
 		rgba := layout.RenderRadialGradient(w, h, stops)
-		img = folioimage.NewFromGoImage(rgba)
+		img = quartoimage.NewFromGoImage(rgba)
 
 	default:
 		return nil

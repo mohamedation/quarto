@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -9,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/html"
 )
 
 // ---------------------------------------------------------------------------
@@ -56,7 +57,7 @@ td { padding: 8px 12px; font-size: 9pt; border-bottom: 1px solid #e5e7eb; }
 <div class="grid2">
   <div class="card card-from">
     <p style="font-size:7pt; color:#6366f1; text-transform:uppercase; font-weight:bold">From</p>
-    <p style="font-weight:bold; color:#4338ca">FolioPDF Inc.</p>
+    <p style="font-weight:bold; color:#4338ca">QuartoPDF Inc.</p>
     <p style="font-size:7pt; color:#6b7280">123 Document Lane<br>San Francisco, CA 94107</p>
   </div>
   <div class="card">

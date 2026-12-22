@@ -3,7 +3,7 @@ package html
 import (
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // TestIssue130_Gap3_InlineSVGInParagraph asserts that an inline <svg> placed

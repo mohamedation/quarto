@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -10,9 +11,9 @@ import (
 	"testing"
 )
 
-// TestParseQpdfEncrypted checks that folio's reader decrypts PDFs
+// TestParseQpdfEncrypted checks that quarto's reader decrypts PDFs
 // produced by qpdf — an independent, third-party implementation of
-// ISO 32000 §7.6 — not just PDFs produced by folio's own writer. See
+// ISO 32000 §7.6 — not just PDFs produced by quarto's own writer. See
 // reader/testdata/encrypted/README.md for how the fixtures were
 // generated.
 func TestParseQpdfEncrypted(t *testing.T) {

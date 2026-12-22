@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -8,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func TestPdfA2bBasic(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "PDF/A Test Document"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	// PDF/A requires embedded fonts — use the layout engine with embedded font
 	// or add content via manual page (which uses standard fonts — will fail validation).

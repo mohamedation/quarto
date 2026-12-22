@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // exampleSignedPDF runs the example's certificate + sign pipeline
@@ -80,7 +81,7 @@ func TestSignExampleHasSignatureDictAndByteRange(t *testing.T) {
 // visible text elsewhere in the PDF.
 func TestSignExampleSignerNameInDictionary(t *testing.T) {
 	pdf := string(exampleSignedPDF())
-	if !strings.Contains(pdf, "Folio Example Signer") {
-		t.Error("certificate CommonName \"Folio Example Signer\" not found in signed PDF; sign.Options.Name may not be wired through")
+	if !strings.Contains(pdf, "Quarto Example Signer") {
+		t.Error("certificate CommonName \"Quarto Example Signer\" not found in signed PDF; sign.Options.Name may not be wired through")
 	}
 }

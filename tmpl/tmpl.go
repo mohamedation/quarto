@@ -1,14 +1,15 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Package tmpl provides Go html/template integration for Folio.
+// Package tmpl provides Go html/template integration for Quarto.
 //
-// It bridges Go's standard html/template engine with Folio's HTML-to-PDF
+// It bridges Go's standard html/template engine with Quarto's HTML-to-PDF
 // converter, letting you define PDF templates as HTML files with Go
 // template directives ({{.Field}}, {{range}}, {{if}}, etc.) and render
 // them to layout elements or complete PDF documents with a single call.
 //
-// This is the "third input mode" alongside Folio's Go layout API and
+// This is the "third input mode" alongside Quarto's Go layout API and
 // raw HTML string input: templates live in separate files, designers
 // can preview them in a browser, and the rendering pipeline is
 // html/template → html.ConvertFull → layout.Element[].
@@ -40,9 +41,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/carlos7ags/folio/document"
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // Options configures template rendering. All fields are optional.
@@ -71,7 +72,7 @@ type Options struct {
 	// page dimensions, default font size, BaseFS for assets, etc.
 	// RenderFile clones this before defaulting BaseFS to the template's
 	// directory, so the caller's original value is never mutated.
-	ConvertOpts *foliohtml.Options
+	ConvertOpts *quartohtml.Options
 
 	// PageSize sets the page size for RenderFile / RenderDocument.
 	// Defaults to US Letter (612x792 pt). Ignored by Render, which
@@ -94,7 +95,7 @@ func (o *Options) funcs() htmltpl.FuncMap {
 	return nil
 }
 
-func (o *Options) convertOpts() *foliohtml.Options {
+func (o *Options) convertOpts() *quartohtml.Options {
 	if o != nil && o.ConvertOpts != nil {
 		return o.ConvertOpts
 	}
@@ -125,16 +126,16 @@ func (o *Options) baseTemplate() *htmltpl.Template {
 // cloneConvertOpts returns a shallow copy of the Options' ConvertOpts
 // (or a fresh instance if nil). This prevents RenderFile from mutating
 // the caller's original Options when defaulting BaseFS.
-func (o *Options) cloneConvertOpts() *foliohtml.Options {
+func (o *Options) cloneConvertOpts() *quartohtml.Options {
 	if o == nil || o.ConvertOpts == nil {
-		return &foliohtml.Options{}
+		return &quartohtml.Options{}
 	}
 	cp := *o.ConvertOpts
 	return &cp
 }
 
 // Render executes a Go html/template string with the given data and
-// converts the resulting HTML to Folio layout elements. This is the
+// converts the resulting HTML to Quarto layout elements. This is the
 // lowest-level entry point — use RenderDocument or RenderFile if you
 // want a complete PDF.
 func Render(templateStr string, data any, opts *Options) ([]layout.Element, error) {
@@ -142,7 +143,7 @@ func Render(templateStr string, data any, opts *Options) ([]layout.Element, erro
 	if err != nil {
 		return nil, err
 	}
-	result, err := foliohtml.ConvertFull(htmlStr, opts.convertOpts())
+	result, err := quartohtml.ConvertFull(htmlStr, opts.convertOpts())
 	if err != nil {
 		return nil, fmt.Errorf("tmpl: html conversion failed: %w", err)
 	}
@@ -160,7 +161,7 @@ func RenderDocument(templateStr string, data any, opts *Options) (*document.Docu
 	if err != nil {
 		return nil, err
 	}
-	result, err := foliohtml.ConvertFull(htmlStr, opts.convertOpts())
+	result, err := quartohtml.ConvertFull(htmlStr, opts.convertOpts())
 	if err != nil {
 		return nil, fmt.Errorf("tmpl: html conversion failed: %w", err)
 	}
@@ -191,7 +192,7 @@ func RenderFile(templatePath string, data any, opts *Options, outPath string) er
 		return err
 	}
 
-	result, err := foliohtml.ConvertFull(htmlStr, convOpts)
+	result, err := quartohtml.ConvertFull(htmlStr, convOpts)
 	if err != nil {
 		return fmt.Errorf("tmpl: html conversion failed: %w", err)
 	}
@@ -239,7 +240,7 @@ func RenderFileTo(w io.Writer, templatePath string, data any, opts *Options) err
 		return err
 	}
 
-	result, err := foliohtml.ConvertFull(htmlStr, convOpts)
+	result, err := quartohtml.ConvertFull(htmlStr, convOpts)
 	if err != nil {
 		return fmt.Errorf("tmpl: html conversion failed: %w", err)
 	}
@@ -258,7 +259,7 @@ func RenderFileTo(w io.Writer, templatePath string, data any, opts *Options) err
 // available. The original BaseTemplate is never modified.
 func execute(templateStr, name string, data any, opts *Options) (string, error) {
 	if name == "" {
-		name = "folio"
+		name = "quarto"
 	}
 
 	var t *htmltpl.Template
@@ -299,7 +300,7 @@ func execute(templateStr, name string, data any, opts *Options) (string, error) 
 
 // buildDocumentFromResult creates a Document from a ConvertResult,
 // applying @page config (size, margins, margin boxes) when present.
-func buildDocumentFromResult(result *foliohtml.ConvertResult, opts *Options) *document.Document {
+func buildDocumentFromResult(result *quartohtml.ConvertResult, opts *Options) *document.Document {
 	ps := opts.pageSize()
 	margins := opts.margins()
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -11,7 +12,7 @@ import (
 	"sync"
 )
 
-// sfntFace is the Face implementation backed by Folio's in-tree
+// sfntFace is the Face implementation backed by Quarto's in-tree
 // TrueType / OpenType table parsers. Lazy caches (gsubResult,
 // gidToUnicodeMap, kernPairs) are each guarded by their own sync.Once,
 // so a single sfntFace may be shared and read concurrently across
@@ -58,7 +59,7 @@ type sfntFace struct {
 // Returns a Face that can be used for PDF embedding.
 //
 // The metric tables (head, hhea, maxp, hmtx, OS/2, name, cmap) are
-// decoded eagerly via Folio's in-tree parsers; opaque tables (glyf,
+// decoded eagerly via Quarto's in-tree parsers; opaque tables (glyf,
 // loca, post, kern, GSUB, GPOS, CFF) are kept as raw byte slices and
 // decoded on first use by their respective callers.
 func ParseTTF(data []byte) (Face, error) {
@@ -337,7 +338,7 @@ func (f *sfntFace) IsCFF() bool {
 }
 
 // IsCFF2 reports whether this face uses CFF2 outlines (a `CFF2` table,
-// CFF variable-font extension). Folio does not yet have a CFF2 embed
+// CFF variable-font extension). Quarto does not yet have a CFF2 embed
 // path; the dispatcher uses this only to keep CFF2 fonts off the v1
 // path so they fall back to the legacy embed semantics.
 func (f *sfntFace) IsCFF2() bool {

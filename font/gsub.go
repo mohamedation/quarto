@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -1314,7 +1315,7 @@ func (g *GSUBSubstitutions) applyChainContextAt(gids []uint16, i int, table map[
 		// OpenType does not specify a post-match advance for the outer
 		// loop; the existing behavior advances by 1 regardless of the
 		// input sequence length, which matches both the spec's silence
-		// and the historic Folio behavior. We keep that to avoid
+		// and the historic Quarto behavior. We keep that to avoid
 		// changing the dispatch shape for Single-only rules.
 		return gids
 	}

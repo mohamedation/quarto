@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // List-styling demonstrates rich <li> content and styled list-item
@@ -21,8 +22,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	fhtml "github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	fhtml "github.com/mohamedation/quarto/html"
 )
 
 const listHTML = `<!DOCTYPE html>
@@ -111,7 +112,7 @@ func main() {
 func buildDocument() (*document.Document, error) {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "List styling"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 	if err := doc.AddHTML(listHTML, &fhtml.Options{}); err != nil {
 		return nil, fmt.Errorf("AddHTML: %w", err)
 	}

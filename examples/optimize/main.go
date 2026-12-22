@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Optimize compares the default writer with the optimized writer
@@ -8,7 +9,7 @@
 // document shapes and reports the byte-size delta for each.
 //
 // The compression ratio depends heavily on what the document contains:
-// content streams produced by Folio's writer are already at
+// content streams produced by Quarto's writer are already at
 // zlib.BestCompression and cannot benefit from re-deflate, so layout-
 // built documents see most of their gains from object-stream packing
 // and the orphan sweep. Imported documents (built by parsing a source
@@ -25,10 +26,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // fixture is one row of the comparison table.

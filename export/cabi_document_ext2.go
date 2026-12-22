@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,15 +14,15 @@ import (
 	"os"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/document"
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // ── File attachments ───────────────────────────────────────────────
 
-//export folio_document_attach_file
-func folio_document_attach_file(docH C.uint64_t, data unsafe.Pointer, length C.int32_t,
+//export quarto_document_attach_file
+func quarto_document_attach_file(docH C.uint64_t, data unsafe.Pointer, length C.int32_t,
 	fileName, mimeType, description, afRelationship *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
@@ -44,8 +45,8 @@ func folio_document_attach_file(docH C.uint64_t, data unsafe.Pointer, length C.i
 
 // ── Inline HTML ────────────────────────────────────────────────────
 
-//export folio_document_add_html
-func folio_document_add_html(docH C.uint64_t, htmlStr *C.char) C.int32_t {
+//export quarto_document_add_html
+func quarto_document_add_html(docH C.uint64_t, htmlStr *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -56,15 +57,15 @@ func folio_document_add_html(docH C.uint64_t, htmlStr *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_document_add_html_with_options
-func folio_document_add_html_with_options(docH C.uint64_t, htmlStr *C.char,
+//export quarto_document_add_html_with_options
+func quarto_document_add_html_with_options(docH C.uint64_t, htmlStr *C.char,
 	defaultFontSize, pageWidth, pageHeight C.double,
 	basePath, fallbackFontPath *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
 	}
-	opts := &foliohtml.Options{
+	opts := &quartohtml.Options{
 		DefaultFontSize:  float64(defaultFontSize),
 		PageWidth:        float64(pageWidth),
 		PageHeight:       float64(pageHeight),
@@ -85,8 +86,8 @@ func folio_document_add_html_with_options(docH C.uint64_t, htmlStr *C.char,
 
 // ── Page-specific margins ──────────────────────────────────────────
 
-//export folio_document_set_first_margins
-func folio_document_set_first_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_document_set_first_margins
+func quarto_document_set_first_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -98,8 +99,8 @@ func folio_document_set_first_margins(docH C.uint64_t, top, right, bottom, left 
 	return errOK
 }
 
-//export folio_document_set_left_margins
-func folio_document_set_left_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_document_set_left_margins
+func quarto_document_set_left_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -111,8 +112,8 @@ func folio_document_set_left_margins(docH C.uint64_t, top, right, bottom, left C
 	return errOK
 }
 
-//export folio_document_set_right_margins
-func folio_document_set_right_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_document_set_right_margins
+func quarto_document_set_right_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -124,14 +125,14 @@ func folio_document_set_right_margins(docH C.uint64_t, top, right, bottom, left 
 	return errOK
 }
 
-// folio_document_set_actual_text controls whether the writer wraps
+// quarto_document_set_actual_text controls whether the writer wraps
 // shaped Arabic words in /Span /ActualText marked-content sequences
 // (ISO 32000-2 §14.9.4). Enabled by default. Disabling shaves a few
 // dozen bytes per shaped Arabic word at the cost of copy/paste
 // fidelity in PDF readers.
 //
-//export folio_document_set_actual_text
-func folio_document_set_actual_text(docH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_document_set_actual_text
+func quarto_document_set_actual_text(docH C.uint64_t, enabled C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode

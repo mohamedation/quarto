@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -9,8 +10,8 @@ import (
 	"fmt"
 	"html/template"
 
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // AddHTML parses an HTML string and adds the resulting layout elements to the
@@ -23,7 +24,7 @@ import (
 //
 // opts may be nil for default settings. It is equivalent to
 // AddHTMLWithContext with a background context.
-func (d *Document) AddHTML(htmlStr string, opts *foliohtml.Options) error {
+func (d *Document) AddHTML(htmlStr string, opts *quartohtml.Options) error {
 	return d.AddHTMLWithContext(context.Background(), htmlStr, opts)
 }
 
@@ -31,8 +32,8 @@ func (d *Document) AddHTML(htmlStr string, opts *foliohtml.Options) error {
 // through the HTML conversion, checking it at element boundaries during the
 // tree walk and returning ctx.Err() if the context is done, so a runaway
 // conversion can be bounded by a deadline.
-func (d *Document) AddHTMLWithContext(ctx context.Context, htmlStr string, opts *foliohtml.Options) error {
-	result, err := foliohtml.ConvertFullWithContext(ctx, htmlStr, opts)
+func (d *Document) AddHTMLWithContext(ctx context.Context, htmlStr string, opts *quartohtml.Options) error {
+	result, err := quartohtml.ConvertFullWithContext(ctx, htmlStr, opts)
 	if err != nil {
 		return err
 	}
@@ -45,7 +46,7 @@ func (d *Document) AddHTMLWithContext(ctx context.Context, htmlStr string, opts 
 // followed by AddConvertResult; call this directly only to inspect or modify
 // the result first. Adding result.Elements by hand instead drops
 // result.Absolutes and the @page configuration.
-func (d *Document) AddConvertResult(result *foliohtml.ConvertResult) error {
+func (d *Document) AddConvertResult(result *quartohtml.ConvertResult) error {
 	if result == nil {
 		return fmt.Errorf("document: AddConvertResult: nil result")
 	}
@@ -176,8 +177,8 @@ func (d *Document) AddConvertResult(result *foliohtml.ConvertResult) error {
 //	    {{end}}
 //	  </table>
 //	`, invoiceData, nil)
-func (d *Document) AddHTMLTemplate(tmplStr string, data any, opts *foliohtml.Options) error {
-	t, err := template.New("folio").Parse(tmplStr)
+func (d *Document) AddHTMLTemplate(tmplStr string, data any, opts *quartohtml.Options) error {
+	t, err := template.New("quarto").Parse(tmplStr)
 	if err != nil {
 		return fmt.Errorf("document: parse template: %w", err)
 	}
@@ -190,8 +191,8 @@ func (d *Document) AddHTMLTemplate(tmplStr string, data any, opts *foliohtml.Opt
 
 // AddHTMLTemplateFuncs is like [AddHTMLTemplate] but accepts custom
 // template functions via a [template.FuncMap].
-func (d *Document) AddHTMLTemplateFuncs(tmplStr string, funcs template.FuncMap, data any, opts *foliohtml.Options) error {
-	t, err := template.New("folio").Funcs(funcs).Parse(tmplStr)
+func (d *Document) AddHTMLTemplateFuncs(tmplStr string, funcs template.FuncMap, data any, opts *quartohtml.Options) error {
+	t, err := template.New("quarto").Funcs(funcs).Parse(tmplStr)
 	if err != nil {
 		return fmt.Errorf("document: parse template: %w", err)
 	}

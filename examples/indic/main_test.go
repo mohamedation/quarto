@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -8,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // examplePDFBytes runs the example's shaping pipeline once per test
@@ -53,8 +54,8 @@ func TestIndicExampleMetadataInInfoDict(t *testing.T) {
 	if title != "Indic Text Shaping" {
 		t.Errorf("/Info Title = %q, want %q", title, "Indic Text Shaping")
 	}
-	if author != "Folio" {
-		t.Errorf("/Info Author = %q, want %q", author, "Folio")
+	if author != "Quarto" {
+		t.Errorf("/Info Author = %q, want %q", author, "Quarto")
 	}
 }
 

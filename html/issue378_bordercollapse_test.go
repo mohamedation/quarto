@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -7,7 +8,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // TestIssue378ThreadTbodyBorderConflictResolved reproduces issue #378's

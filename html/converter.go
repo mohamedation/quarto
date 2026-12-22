@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -11,8 +12,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -519,7 +520,7 @@ func ConvertFullWithContext(ctx context.Context, htmlStr string, opts *Options) 
 	logger := loggerOrDiscard(o.Logger)
 	var stylesheetErrs []error
 	logStylesheetErr := func(href string, err error) {
-		logger.Warn("folio/html: stylesheet load failed", "href", href, "error", err)
+		logger.Warn("quarto/html: stylesheet load failed", "href", href, "error", err)
 		if o.StrictAssets {
 			stylesheetErrs = append(stylesheetErrs, formatAssetError("stylesheet", err, []any{"href", href}))
 		}
@@ -616,7 +617,7 @@ func ConvertWithContext(ctx context.Context, htmlStr string, opts *Options) ([]l
 	logger := loggerOrDiscard(o.Logger)
 	var stylesheetErrs []error
 	logStylesheetErr := func(href string, err error) {
-		logger.Warn("folio/html: stylesheet load failed", "href", href, "error", err)
+		logger.Warn("quarto/html: stylesheet load failed", "href", href, "error", err)
 		if o.StrictAssets {
 			stylesheetErrs = append(stylesheetErrs, formatAssetError("stylesheet", err, []any{"href", href}))
 		}

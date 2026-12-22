@@ -1,9 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
 
-import folioimage "github.com/carlos7ags/folio/image"
+import quartoimage "github.com/mohamedation/quarto/image"
 
 // ResolvableLength is a length that resolves lazily against a container
 // dimension at draw time. Defined in layout (rather than imported from
@@ -21,7 +22,7 @@ type ResolvableLength interface {
 
 // BackgroundImage describes a background image for a Div container.
 type BackgroundImage struct {
-	Image    *folioimage.Image   // the image to draw
+	Image    *quartoimage.Image  // the image to draw
 	Size     string              // "auto", "cover", "contain"
 	SizeW    float64             // explicit width (0 = auto)
 	SizeH    float64             // explicit height (0 = auto)

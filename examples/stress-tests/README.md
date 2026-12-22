@@ -1,8 +1,7 @@
 # Stress Tests
 
 Layout and rendering stress tests contributed by
-[David Richardson (@enquora)](https://github.com/enquora) in
-[#126](https://github.com/carlos7ags/folio/issues/126). Each file
+[David Richardson (@enquora)](https://github.com/enquora). Each file
 renders faithfully in Gecko, Blink, and WebKit and exercises a specific
 CSS layout mode end-to-end.
 
@@ -17,7 +16,7 @@ CSS layout mode end-to-end.
 
 ## Running
 
-Render with the Folio CLI or the example harness:
+Render with the Quarto CLI or the example harness:
 
 ```sh
 go run ./examples/html-to-pdf examples/stress-tests/columns.html
@@ -38,6 +37,6 @@ Compare the output PDFs against browser renderings to spot gaps.
 All rendering issues identified in the original #126 audit have been
 fixed (#127, #128, #129, #130) except for one behavioral divergence:
 
-- **Column fill order** (#145): Folio distributes children round-robin
+- **Column fill order** (#145): Quarto distributes children round-robin
   across columns instead of filling sequentially. This affects
   `columns.html` test 6.

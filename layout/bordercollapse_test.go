@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -6,7 +7,7 @@ package layout
 import (
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/font"
 )
 
 func TestBorderCollapseRemovesDuplicates(t *testing.T) {
@@ -182,7 +183,7 @@ func TestBorderConflictWiderWins(t *testing.T) {
 
 // TestBorderConflictRowAxis reproduces issue #378's exact reduction: a
 // thead cell declares border-bottom: .25pt solid, the tbody cell below it
-// declares an explicit border-top: 0pt (folio has no distinct
+// declares an explicit border-top: 0pt (quarto has no distinct
 // representation for a declared-but-zero border, so this is Border{}).
 // Per CSS2.1 §17.6.2 the wider, nonzero border must win.
 func TestBorderConflictRowAxis(t *testing.T) {

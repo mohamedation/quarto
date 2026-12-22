@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -70,7 +71,7 @@ func TestAddHTMLProducesPDF(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 
 	err := doc.AddHTML(`<html>
-<head><title>Test PDF</title><meta name="author" content="Folio"></head>
+<head><title>Test PDF</title><meta name="author" content="Quarto"></head>
 <body>
   <h1>Hello World</h1>
   <p>This PDF was generated from HTML with automatic metadata.</p>

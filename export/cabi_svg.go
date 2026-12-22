@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,12 +14,12 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/svg"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/svg"
 )
 
-//export folio_svg_parse
-func folio_svg_parse(svgXML *C.char) C.uint64_t {
+//export quarto_svg_parse
+func quarto_svg_parse(svgXML *C.char) C.uint64_t {
 	s, err := svg.Parse(C.GoString(svgXML))
 	if err != nil {
 		setLastError(err.Error())
@@ -27,8 +28,8 @@ func folio_svg_parse(svgXML *C.char) C.uint64_t {
 	return C.uint64_t(ht.store(s))
 }
 
-//export folio_svg_parse_bytes
-func folio_svg_parse_bytes(data unsafe.Pointer, length C.int32_t) C.uint64_t {
+//export quarto_svg_parse_bytes
+func quarto_svg_parse_bytes(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	if data == nil || length <= 0 {
 		setLastError("invalid SVG data")
 		return 0
@@ -42,8 +43,8 @@ func folio_svg_parse_bytes(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(s))
 }
 
-//export folio_svg_width
-func folio_svg_width(svgH C.uint64_t) C.double {
+//export quarto_svg_width
+func quarto_svg_width(svgH C.uint64_t) C.double {
 	s, errCode := loadSVG(svgH)
 	if errCode != errOK {
 		return 0
@@ -51,8 +52,8 @@ func folio_svg_width(svgH C.uint64_t) C.double {
 	return C.double(s.Width())
 }
 
-//export folio_svg_height
-func folio_svg_height(svgH C.uint64_t) C.double {
+//export quarto_svg_height
+func quarto_svg_height(svgH C.uint64_t) C.double {
 	s, errCode := loadSVG(svgH)
 	if errCode != errOK {
 		return 0
@@ -60,8 +61,8 @@ func folio_svg_height(svgH C.uint64_t) C.double {
 	return C.double(s.Height())
 }
 
-//export folio_svg_element_new
-func folio_svg_element_new(svgH C.uint64_t) C.uint64_t {
+//export quarto_svg_element_new
+func quarto_svg_element_new(svgH C.uint64_t) C.uint64_t {
 	s, errCode := loadSVG(svgH)
 	if errCode != errOK {
 		return 0
@@ -70,8 +71,8 @@ func folio_svg_element_new(svgH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(se))
 }
 
-//export folio_svg_element_set_size
-func folio_svg_element_set_size(seH C.uint64_t, w, h C.double) C.int32_t {
+//export quarto_svg_element_set_size
+func quarto_svg_element_set_size(seH C.uint64_t, w, h C.double) C.int32_t {
 	se, errCode := loadSVGElement(seH)
 	if errCode != errOK {
 		return errCode
@@ -80,8 +81,8 @@ func folio_svg_element_set_size(seH C.uint64_t, w, h C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_svg_element_set_align
-func folio_svg_element_set_align(seH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_svg_element_set_align
+func quarto_svg_element_set_align(seH C.uint64_t, align C.int32_t) C.int32_t {
 	se, errCode := loadSVGElement(seH)
 	if errCode != errOK {
 		return errCode
@@ -90,13 +91,13 @@ func folio_svg_element_set_align(seH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_svg_free
-func folio_svg_free(svgH C.uint64_t) {
+//export quarto_svg_free
+func quarto_svg_free(svgH C.uint64_t) {
 	ht.delete(uint64(svgH))
 }
 
-//export folio_svg_element_free
-func folio_svg_element_free(seH C.uint64_t) {
+//export quarto_svg_element_free
+func quarto_svg_element_free(seH C.uint64_t) {
 	ht.delete(uint64(seH))
 }
 

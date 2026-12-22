@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html_test
@@ -7,8 +8,8 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
 )
 
 // TestEndToEndHTMLToPDF verifies the full pipeline:
@@ -54,7 +55,7 @@ func TestEndToEndHTMLToPDF(t *testing.T) {
 
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Invoice #1042"
-	doc.Info.Author = "Folio HTML Test"
+	doc.Info.Author = "Quarto HTML Test"
 
 	for _, e := range elems {
 		doc.Add(e)

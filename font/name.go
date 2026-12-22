@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -9,14 +10,14 @@ import (
 	"unicode/utf16"
 )
 
-// Name IDs Folio cares about. The full list lives in §5.2.5; we
+// Name IDs Quarto cares about. The full list lives in §5.2.5; we
 // surface only the two needed for PDF /BaseFont selection.
 const (
 	nameIDFull       = 4
 	nameIDPostScript = 6
 )
 
-// nameRecords holds the resolved name strings Folio reads from the
+// nameRecords holds the resolved name strings Quarto reads from the
 // `name` table. Empty strings indicate the corresponding NameID was
 // absent or no supported encoding was available.
 type nameRecords struct {
@@ -25,9 +26,9 @@ type nameRecords struct {
 }
 
 // parseName decodes the `name` table from raw bytes and returns the
-// name strings Folio needs. Format-1 tables (with language-tag
+// name strings Quarto needs. Format-1 tables (with language-tag
 // records appended after the name records) are accepted; the trailing
-// language-tag block is ignored because Folio does not consult
+// language-tag block is ignored because Quarto does not consult
 // language-specific names.
 //
 // Spec: ISO/IEC 14496-22 §5.2.5 — Naming Table layout.

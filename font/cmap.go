@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -170,7 +171,7 @@ func scoreSubtable(platformID, encodingID, format uint16) int {
 			// uses PUA-style codepoints (0xF020..0xF0FF) per the
 			// OpenType spec; callers that target these fonts know to
 			// use the PUA codepoints. HarfBuzz, go-text, and pdf.js
-			// all accept this fallback. Without it Folio rejects the
+			// all accept this fallback. Without it Quarto rejects the
 			// entire font with "no supported Unicode subtable".
 			return 20
 		}

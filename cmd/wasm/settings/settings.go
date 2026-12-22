@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package settings parses the renderSettings JSON accepted by the wasm
@@ -16,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
 )
 
 // Margins holds page margins in PDF points. It unmarshals from either a
@@ -46,7 +47,7 @@ func (m *Margins) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Settings is the renderSettings JSON accepted by folioRender.
+// Settings is the renderSettings JSON accepted by quartoRender.
 type Settings struct {
 	PageSize    string   `json:"pageSize"`    // named size, e.g. "a4", "letter" (default letter)
 	Orientation string   `json:"orientation"` // "portrait" (default) or "landscape"
@@ -119,7 +120,7 @@ func (s Settings) ResolvePageSize() document.PageSize {
 
 // fallbackFontName is the synthetic BaseFS path used when the fallback font
 // is supplied inline via fallbackFontData.
-const fallbackFontName = "__folio_fallback_font__"
+const fallbackFontName = "__quarto_fallback_font__"
 
 // ApplyOptions wires the asset-resolution settings into html.Options:
 // baseDir becomes BaseFS (via os.DirFS), allowAbsolutePaths is passed

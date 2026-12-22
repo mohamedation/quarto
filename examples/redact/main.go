@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Redact demonstrates permanently removing sensitive content from PDFs.
@@ -27,10 +28,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // buildRedactedPDF runs the example's full redaction pipeline and

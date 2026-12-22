@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Fonts demonstrates PDF generation with multiple fonts: the 14 standard
@@ -20,8 +21,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
 )
 
 func main() {
@@ -69,8 +70,8 @@ p { margin-bottom: 6px; font-size: 12px; }
 hr { margin: 12px 0; }
 </style></head><body>
 
-<h1 class="helvetica">Folio Font Showcase</h1>
-<p class="helvetica">This PDF demonstrates standard and custom fonts rendered by the Folio library.</p>
+<h1 class="helvetica">Quarto Font Showcase</h1>
+<p class="helvetica">This PDF demonstrates standard and custom fonts rendered by the Quarto library.</p>
 
 <hr/>
 <h2 class="helvetica">Standard PDF Fonts</h2>
@@ -107,8 +108,8 @@ hr { margin: 12px 0; }
 	}
 
 	doc := document.NewDocument(document.PageSizeLetter)
-	doc.Info.Title = "Folio Font Showcase"
-	doc.Info.Author = "Folio"
+	doc.Info.Title = "Quarto Font Showcase"
+	doc.Info.Author = "Quarto"
 
 	for _, e := range result.Elements {
 		doc.Add(e)

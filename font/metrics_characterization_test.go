@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -8,7 +9,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/carlos7ags/folio/unicode/grapheme"
+	"github.com/mohamedation/quarto/unicode/grapheme"
 )
 
 // referenceMeasureStandard is a verbatim copy of the pre-optimization

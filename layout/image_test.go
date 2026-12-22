@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -10,10 +11,10 @@ import (
 	"math"
 	"testing"
 
-	folioimage "github.com/carlos7ags/folio/image"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
-func createTestImage(t *testing.T) *folioimage.Image {
+func createTestImage(t *testing.T) *quartoimage.Image {
 	t.Helper()
 	// create a small JPEG in memory (200x100 pixels, aspect ratio 2.0)
 	img := goimage.NewRGBA(goimage.Rect(0, 0, 200, 100))
@@ -21,9 +22,9 @@ func createTestImage(t *testing.T) *folioimage.Image {
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatalf("failed to encode test JPEG: %v", err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
-		t.Fatalf("failed to create folio Image: %v", err)
+		t.Fatalf("failed to create quarto Image: %v", err)
 	}
 	return fimg
 }
@@ -149,7 +150,7 @@ func TestImageResName(t *testing.T) {
 func TestImageElementZeroSizeImage(t *testing.T) {
 	// Create a zero-size Go image and convert it.
 	zeroImg := goimage.NewRGBA(goimage.Rect(0, 0, 0, 0))
-	fimg := folioimage.NewFromGoImage(zeroImg)
+	fimg := quartoimage.NewFromGoImage(zeroImg)
 	if fimg != nil {
 		t.Fatal("expected nil for zero-size image")
 	}
@@ -157,7 +158,7 @@ func TestImageElementZeroSizeImage(t *testing.T) {
 
 func TestImageElementNilImage(t *testing.T) {
 	// NewFromGoImage with nil should return nil.
-	fimg := folioimage.NewFromGoImage(nil)
+	fimg := quartoimage.NewFromGoImage(nil)
 	if fimg != nil {
 		t.Fatal("expected nil for nil input")
 	}
@@ -171,9 +172,9 @@ func TestImageElementZeroSizeInLayout(t *testing.T) {
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatalf("failed to encode test JPEG: %v", err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
-		t.Fatalf("failed to create folio Image: %v", err)
+		t.Fatalf("failed to create quarto Image: %v", err)
 	}
 	ie := NewImageElement(fimg).SetSize(0, 0)
 	lines := ie.Layout(400)

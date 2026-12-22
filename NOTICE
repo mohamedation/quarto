@@ -1,7 +1,13 @@
-Folio
+Quarto
+
+Quarto is an independent continuation of Folio
+(https://github.com/carlos7ags/folio), forked and maintained by mohamedation.
+
 Copyright 2026 Carlos Munoz and the Folio Authors
+Copyright 2026 mohamedation
 
 Dependencies:
 
 - golang.org/x/image (BSD-3-Clause)
 - golang.org/x/net (BSD-3-Clause)
+- golang.org/x/text (BSD-3-Clause)

@@ -1,10 +1,11 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
 
 import (
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // recompressStreams walks every registered indirect object and, for
@@ -47,7 +48,7 @@ func (w *Writer) recompressStreams() {
 func recompressOne(stream *core.PdfStream) {
 	if stream.WillCompress() {
 		// Stream is already marked for FlateDecode at WriteTo time
-		// (via NewPdfStreamCompressed / SetCompress(true)). Folio's
+		// (via NewPdfStreamCompressed / SetCompress(true)). Quarto's
 		// writer always uses BestCompression for those, so re-running
 		// here would just duplicate work for identical output. Skip.
 		return

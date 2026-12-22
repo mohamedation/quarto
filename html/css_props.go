@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -7,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // approxLineHeight resolves s.LineHeight to a point value for callers (like
@@ -43,7 +44,7 @@ type cssProperty struct {
 	Apply    func(s *computedStyle, value string) // mutate s based on value; silently ignore invalid input
 }
 
-// cssProperties is the registry of all CSS properties Folio's HTML
+// cssProperties is the registry of all CSS properties Quarto's HTML
 // converter knows about. To add a new property, append a cssProperty
 // here and the parser will dispatch to it automatically. The order in
 // this slice does not affect parsing; docs are sorted at generation
@@ -801,7 +802,7 @@ var cssProperties = []cssProperty{
 	{
 		Name: "bookmark-level", Category: "PDF",
 		Values: []string{"<integer 1..6>", "none"},
-		Notes:  "Per CSS GCPM. Levels are clamped to Folio's H1-H6 range.",
+		Notes:  "Per CSS GCPM. Levels are clamped to Quarto's H1-H6 range.",
 		Apply: func(s *computedStyle, value string) {
 			v := strings.TrimSpace(strings.ToLower(value))
 			if v == "none" {

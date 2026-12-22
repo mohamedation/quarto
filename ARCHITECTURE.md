@@ -1,7 +1,7 @@
 # Architecture
 
 This document captures the design principles, package contracts, and
-ground rules for the Folio PDF library. Use it to evaluate whether a
+ground rules for the Quarto PDF library. Use it to evaluate whether a
 proposed change (issue, PR, feature request) fits the project's
 direction or would introduce a deviation that makes the library harder
 to maintain.
@@ -71,8 +71,8 @@ check that it respects these boundaries.
 | `svg` | SVG parsing and rendering to content stream operators | SVG creation/generation, raster export |
 | `document` | Top-level document assembly: pages, fonts, images, outlines, metadata, PDF/A, tagged PDF | Low-level PDF object wiring (that's `core`) |
 | `export` | C ABI for FFI consumers | Business logic — it delegates everything to other packages |
-| `cmd/folio` | CLI tool for merge, info, text extraction, signing | Library API (it's a thin consumer) |
-| `cmd/wasm` | WebAssembly entry point — exposes `folioRender` for browser use | Library API (thin consumer) |
+| `cmd/quarto` | CLI tool for merge, info, text extraction, signing | Library API (it's a thin consumer) |
+| `cmd/wasm` | WebAssembly entry point — exposes `quartoRender` for browser use | Library API (thin consumer) |
 | `cmd/gen-metrics` | Code generator — parses AFM files, emits Go width/kern tables | Runtime logic (build-time only tool) |
 | `integration` | Cross-package integration tests (header/footer, import, running headers) | Production code — test-only package |
 
@@ -156,7 +156,7 @@ for paths and `Parse*` / `New*` for bytes. Value-type constructors
 These are things the library intentionally does not do. PRs that
 introduce these should be redirected or declined.
 
-- **PDF rendering / rasterization.** Folio creates and reads PDFs; it
+- **PDF rendering / rasterization.** Quarto creates and reads PDFs; it
   does not render them to pixels. Use a viewer or a tool like
   `mupdf`/`poppler` for that.
 - **JavaScript / actions.** PDF supports embedded JavaScript. We don't
@@ -179,7 +179,7 @@ introduce these should be redirected or declined.
 
 | Dependency | Justification | Replacement plan |
 |---|---|---|
-| `golang.org/x/image/font/sfnt` | Retained only for tests (cross-checking parse output). Production metric reads now go through Folio's in-tree parsers (`font/{head,hhea,maxp,hmtx,os2,name,cmap}.go`); see #260 for the migration. | None planned; remove from `go.mod` once tests stop importing it. |
+| `golang.org/x/image/font/sfnt` | Retained only for tests (cross-checking parse output). Production metric reads now go through Quarto's in-tree parsers (`font/{head,hhea,maxp,hmtx,os2,name,cmap}.go`); see #260 for the migration. | None planned; remove from `go.mod` once tests stop importing it. |
 | `golang.org/x/image/tiff` | TIFF decoding. Rarely used but required for completeness. | Could drop if TIFF support is removed. |
 | `golang.org/x/net/html` | HTML tokenization and tree construction. Correct HTML parsing is hard and well-solved. | No replacement planned. |
 | `golang.org/x/text/unicode/bidi` | Unicode Bidirectional Algorithm (UAX #9) for RTL text support. The bidi algorithm is complex (100+ pages of spec) and the Go team's implementation is well-tested against Unicode conformance vectors. | No replacement planned. `layout.resolveLineBidi` wraps the library; if we ever need a custom implementation, the wrapper isolates calling code. |
@@ -229,7 +229,7 @@ input.
 
 ## Concurrency
 
-Individual Folio objects (documents, readers, layout elements) are
+Individual Quarto objects (documents, readers, layout elements) are
 **not safe for concurrent use** from multiple goroutines. This matches
 the standard Go convention: callers synchronize access if needed.
 

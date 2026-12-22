@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -14,14 +15,14 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
-// folio_reader_merge merges multiple PDF reader handles into a single modifiable document.
+// quarto_reader_merge merges multiple PDF reader handles into a single modifiable document.
 // readers is an array of uint64_t reader handles, count is the number of handles.
 //
-//export folio_reader_merge
-func folio_reader_merge(readers *C.uint64_t, count C.int32_t) C.uint64_t {
+//export quarto_reader_merge
+func quarto_reader_merge(readers *C.uint64_t, count C.int32_t) C.uint64_t {
 	n := int(count)
 	if n <= 0 || readers == nil {
 		setLastError("merge requires at least one reader")
@@ -47,11 +48,11 @@ func folio_reader_merge(readers *C.uint64_t, count C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(m))
 }
 
-// folio_merge_files merges PDF files by path into a single modifiable document.
+// quarto_merge_files merges PDF files by path into a single modifiable document.
 // paths is an array of C strings, count is the number of paths.
 //
-//export folio_merge_files
-func folio_merge_files(paths **C.char, count C.int32_t) C.uint64_t {
+//export quarto_merge_files
+func quarto_merge_files(paths **C.char, count C.int32_t) C.uint64_t {
 	n := int(count)
 	if n <= 0 || paths == nil {
 		setLastError("merge requires at least one path")
@@ -73,10 +74,10 @@ func folio_merge_files(paths **C.char, count C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(m))
 }
 
-// folio_merge_set_info sets the title and author metadata on a merged document.
+// quarto_merge_set_info sets the title and author metadata on a merged document.
 //
-//export folio_merge_set_info
-func folio_merge_set_info(mergedH C.uint64_t, title, author *C.char) C.int32_t {
+//export quarto_merge_set_info
+func quarto_merge_set_info(mergedH C.uint64_t, title, author *C.char) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -85,10 +86,10 @@ func folio_merge_set_info(mergedH C.uint64_t, title, author *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_merge_add_blank_page adds a blank page with the given dimensions.
+// quarto_merge_add_blank_page adds a blank page with the given dimensions.
 //
-//export folio_merge_add_blank_page
-func folio_merge_add_blank_page(mergedH C.uint64_t, width, height C.double) C.int32_t {
+//export quarto_merge_add_blank_page
+func quarto_merge_add_blank_page(mergedH C.uint64_t, width, height C.double) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -97,10 +98,10 @@ func folio_merge_add_blank_page(mergedH C.uint64_t, width, height C.double) C.in
 	return errOK
 }
 
-// folio_merge_add_page_with_text adds a page with simple text content.
+// quarto_merge_add_page_with_text adds a page with simple text content.
 //
-//export folio_merge_add_page_with_text
-func folio_merge_add_page_with_text(mergedH C.uint64_t, width, height C.double,
+//export quarto_merge_add_page_with_text
+func quarto_merge_add_page_with_text(mergedH C.uint64_t, width, height C.double,
 	text *C.char, fontH C.uint64_t, fontSize, x, y C.double) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
@@ -114,10 +115,10 @@ func folio_merge_add_page_with_text(mergedH C.uint64_t, width, height C.double,
 	return errOK
 }
 
-// folio_merge_save writes the merged document to a file.
+// quarto_merge_save writes the merged document to a file.
 //
-//export folio_merge_save
-func folio_merge_save(mergedH C.uint64_t, path *C.char) C.int32_t {
+//export quarto_merge_save
+func quarto_merge_save(mergedH C.uint64_t, path *C.char) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -128,10 +129,10 @@ func folio_merge_save(mergedH C.uint64_t, path *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_merge_write_to_buffer writes the merged document to an in-memory buffer.
+// quarto_merge_write_to_buffer writes the merged document to an in-memory buffer.
 //
-//export folio_merge_write_to_buffer
-func folio_merge_write_to_buffer(mergedH C.uint64_t) C.uint64_t {
+//export quarto_merge_write_to_buffer
+func quarto_merge_write_to_buffer(mergedH C.uint64_t) C.uint64_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return 0
@@ -144,11 +145,11 @@ func folio_merge_write_to_buffer(mergedH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(buf.Bytes())))
 }
 
-// folio_merge_flatten_forms renders form field appearances into page content
+// quarto_merge_flatten_forms renders form field appearances into page content
 // and removes the interactive AcroForm.
 //
-//export folio_merge_flatten_forms
-func folio_merge_flatten_forms(mergedH C.uint64_t) C.int32_t {
+//export quarto_merge_flatten_forms
+func quarto_merge_flatten_forms(mergedH C.uint64_t) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -159,10 +160,10 @@ func folio_merge_flatten_forms(mergedH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_merge_page_count returns the number of pages in the merged document.
+// quarto_merge_page_count returns the number of pages in the merged document.
 //
-//export folio_merge_page_count
-func folio_merge_page_count(mergedH C.uint64_t) C.int32_t {
+//export quarto_merge_page_count
+func quarto_merge_page_count(mergedH C.uint64_t) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return 0
@@ -170,10 +171,10 @@ func folio_merge_page_count(mergedH C.uint64_t) C.int32_t {
 	return C.int32_t(m.PageCount())
 }
 
-// folio_merge_remove_page removes the page at the given index.
+// quarto_merge_remove_page removes the page at the given index.
 //
-//export folio_merge_remove_page
-func folio_merge_remove_page(mergedH C.uint64_t, index C.int32_t) C.int32_t {
+//export quarto_merge_remove_page
+func quarto_merge_remove_page(mergedH C.uint64_t, index C.int32_t) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -184,10 +185,10 @@ func folio_merge_remove_page(mergedH C.uint64_t, index C.int32_t) C.int32_t {
 	return errOK
 }
 
-// folio_merge_rotate_page sets the rotation of a page (must be multiple of 90).
+// quarto_merge_rotate_page sets the rotation of a page (must be multiple of 90).
 //
-//export folio_merge_rotate_page
-func folio_merge_rotate_page(mergedH C.uint64_t, index, degrees C.int32_t) C.int32_t {
+//export quarto_merge_rotate_page
+func quarto_merge_rotate_page(mergedH C.uint64_t, index, degrees C.int32_t) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -198,10 +199,10 @@ func folio_merge_rotate_page(mergedH C.uint64_t, index, degrees C.int32_t) C.int
 	return errOK
 }
 
-// folio_merge_reorder_pages rearranges pages according to the given order array.
+// quarto_merge_reorder_pages rearranges pages according to the given order array.
 //
-//export folio_merge_reorder_pages
-func folio_merge_reorder_pages(mergedH C.uint64_t, order *C.int32_t, count C.int32_t) C.int32_t {
+//export quarto_merge_reorder_pages
+func quarto_merge_reorder_pages(mergedH C.uint64_t, order *C.int32_t, count C.int32_t) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -221,10 +222,10 @@ func folio_merge_reorder_pages(mergedH C.uint64_t, order *C.int32_t, count C.int
 	return errOK
 }
 
-// folio_merge_crop_page sets the CropBox on a page.
+// quarto_merge_crop_page sets the CropBox on a page.
 //
-//export folio_merge_crop_page
-func folio_merge_crop_page(mergedH C.uint64_t, index C.int32_t, x1, y1, x2, y2 C.double) C.int32_t {
+//export quarto_merge_crop_page
+func quarto_merge_crop_page(mergedH C.uint64_t, index C.int32_t, x1, y1, x2, y2 C.double) C.int32_t {
 	m, errCode := loadModifier(mergedH)
 	if errCode != errOK {
 		return errCode
@@ -235,10 +236,10 @@ func folio_merge_crop_page(mergedH C.uint64_t, index C.int32_t, x1, y1, x2, y2 C
 	return errOK
 }
 
-// folio_merge_free removes a merged document handle from the handle table.
+// quarto_merge_free removes a merged document handle from the handle table.
 //
-//export folio_merge_free
-func folio_merge_free(mergedH C.uint64_t) {
+//export quarto_merge_free
+func quarto_merge_free(mergedH C.uint64_t) {
 	ht.delete(uint64(mergedH))
 }
 

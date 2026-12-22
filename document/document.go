@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -14,10 +15,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // PageContext provides page information to header/footer decorators.
@@ -607,7 +608,7 @@ func (d *Document) buildAllPages(ctx context.Context) (all []*Page, structTags [
 // child of the nearest preceding entry whose level is strictly lower.
 //
 // CSS GCPM does not specify the behavior when a level is skipped (e.g.
-// h1 → h3 with no h2 between). Folio's choice: the deeper entry nests
+// h1 → h3 with no h2 between). Quarto's choice: the deeper entry nests
 // under the nearest preceding lower-level entry — matching common
 // engine behavior (Prince) and aligning with what most templates
 // expect when a heading hierarchy is non-strict. Documented here so
@@ -789,7 +790,7 @@ func (d *Document) WriteToWithContext(ctx context.Context, w io.Writer, opts Wri
 	// the font program is embedded exactly once per document.
 	embeddedFontRefs := make(map[*font.EmbeddedFont]*core.PdfIndirectReference)
 	standardFontRefs := make(map[*font.Standard]*core.PdfIndirectReference)
-	imageXObjectRefs := map[*folioimage.Image]*core.PdfIndirectReference{}
+	imageXObjectRefs := map[*quartoimage.Image]*core.PdfIndirectReference{}
 
 	// First pass: build page objects.
 	for pageIdx, page := range allPages {

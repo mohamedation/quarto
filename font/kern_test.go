@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -207,7 +208,7 @@ func TestParseKernV0CrossStreamBitSkipped(t *testing.T) {
 }
 
 func TestParseKernV0MinimumBitSkipped(t *testing.T) {
-	// Minimum values rather than adjustments: not supported by folio's
+	// Minimum values rather than adjustments: not supported by quarto's
 	// cumulative-adjust kerning model and must be ignored.
 	body := format0Body(kernPair{1, 2, -40})
 	sub := v0Subtable(0x0003, body) // horizontal | minimum

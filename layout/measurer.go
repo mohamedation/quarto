@@ -1,9 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
 
-import "github.com/carlos7ags/folio/font"
+import "github.com/mohamedation/quarto/font"
 
 // resolveMeasurer returns the text measurer for an embedded/standard font
 // pair: embedded wins, else the standard font, else fallback.

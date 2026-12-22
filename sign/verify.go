@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -18,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // ChainStatus reports the result of validating a signer certificate chain
@@ -531,7 +532,7 @@ func pdfStringField(d *core.PdfDictionary, key string) string {
 // bytes passed to Verify, and reader.Parse trims any garbage prefix before
 // the %PDF- header (reader/reader.go), which would silently shift those
 // offsets. The scan mirrors locatePlaceholders in sign.go, which finds
-// these same markers in output folio itself just wrote.
+// these same markers in output quarto itself just wrote.
 func locateSignatures(pdf []byte) ([]sigLocation, error) {
 	const dictMarker = "<< /Type /Sig"
 	var locs []sigLocation

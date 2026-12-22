@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Forms demonstrates creating a PDF with interactive AcroForm fields:
@@ -24,9 +25,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/forms"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/forms"
 )
 
 func main() {
@@ -44,14 +45,14 @@ func main() {
 // against an in-memory buffer instead of disk.
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeLetter)
-	doc.Info.Title = "Folio Forms Showcase"
-	doc.Info.Author = "Folio"
+	doc.Info.Title = "Quarto Forms Showcase"
+	doc.Info.Author = "Quarto"
 
 	// Page 1 handles the form fields.
 	p := doc.AddPage()
 
 	// --- Title ---
-	p.AddText("Folio Forms Showcase", font.HelveticaBold, 20, 72, 740)
+	p.AddText("Quarto Forms Showcase", font.HelveticaBold, 20, 72, 740)
 	p.AddText("Interactive AcroForm fields — open in Adobe Acrobat to edit.", font.Helvetica, 10, 72, 722)
 
 	// --- Text Fields ---

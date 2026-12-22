@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Standalone CSS value parsers extracted from converter_style.go.
@@ -12,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func parseTransform(val string) []layout.TransformOp {
@@ -272,7 +273,7 @@ func resolveAngleCalc(s string) float64 {
 // Recognised suffixes: turn, grad, rad, deg. A bare number is treated
 // as degrees. Suffix order matters — grad must be checked before rad
 // because "100grad" ends in "rad", and turn before either because some
-// CSS extensions (Folio doesn't ship them) use "turnxxx" suffixes.
+// CSS extensions (Quarto doesn't ship them) use "turnxxx" suffixes.
 func parseAngleLeaf(s string) float64 {
 	s = strings.TrimSpace(strings.ToLower(s))
 	if strings.HasSuffix(s, "turn") {

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -95,7 +96,7 @@ func TestBgPositionSingleAxisLength(t *testing.T) {
 	}
 }
 
-// TestBgPositionUnitlessNumberAsPx pins the folio convention from
+// TestBgPositionUnitlessNumberAsPx pins the quarto convention from
 // parsePlainLength: a bare number with no unit is tagged with Unit
 // "px". Resolution applies the px-to-pt 0.75 factor. The single-axis
 // fallback applies as above: y defaults to bgPosHalf.

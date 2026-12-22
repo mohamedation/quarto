@@ -1,6 +1,6 @@
 # Design: reading encrypted PDFs
 
-This document describes the read-side counterpart to folio's existing
+This document describes the read-side counterpart to quarto's existing
 Standard security handler write support (`document.SetEncryption`,
 `core.Encryptor`). It covers the API shape, password semantics, which
 security-handler configurations are supported, the decrypt-on-resolve
@@ -71,10 +71,10 @@ everything.
 
 | Revision | `/V` | `/R` | Algorithm | Status |
 |---|---|---|---|---|
-| RC4-128 | 2 | 3 | RC4, symmetric | **Supported (read-only legacy)**. Spec-required for older files; folio never offers RC4 as a write-side choice for new documents beyond the existing deprecated option. |
+| RC4-128 | 2 | 3 | RC4, symmetric | **Supported (read-only legacy)**. Spec-required for older files; quarto never offers RC4 as a write-side choice for new documents beyond the existing deprecated option. |
 | AES-128 | 4 | 4 | AES-128-CBC, `/CF /StdCF /CFM /AESV2` | **Supported**. Requires `/StmF` and `/StrF` to both select `/StdCF`; any other crypt-filter configuration is rejected (see below). |
 | AES-256 | 5 | 6 | AES-256-CBC, `/CF /StdCF /CFM /AESV3` | **Supported**. Same `/StdCF`-only requirement. |
-| RC4-40 | 1 | 2 | RC4 with a default 40-bit key | Open question (§6). Rare in practice; folio's write side never produced it. |
+| RC4-40 | 1 | 2 | RC4 with a default 40-bit key | Open question (§6). Rare in practice; quarto's write side never produced it. |
 | AES-256 (deprecated) | 5 | 5 | Pre-ISO-32000-2 draft R5 hashing | Open question (§6). Superseded by R6 before publication; essentially unseen in the wild. |
 | Public-key (certificate) handler | any | any | RSA/PKI-based | **Permanent clean error.** `/Filter` other than `/Standard` returns `core.ErrUnsupportedEncryption` naming the filter. Out of scope — see §6. |
 | Non-standard crypt filters (`Identity`, per-filter overrides, `/CFM V2` under `/V 4`) | 4 | 4 | — | Clean error naming the crypt filter. Partial encryption (e.g. strings encrypted, streams not) is not modeled. |
@@ -156,7 +156,7 @@ than convenient here (see open question in §6).
 
 ## 6. Security posture
 
-folio's role is limited to key derivation and content decryption: given
+quarto's role is limited to key derivation and content decryption: given
 a correct password, the caller gets full object access — the same
 trust model every general-purpose PDF library uses (there is no
 enforcement layer between "decrypted the file" and "can read every
@@ -199,7 +199,7 @@ has to be independently safe.
 4. **Re-encryption on write**: should `reader.Merge` or redaction of a
    decrypted file offer a "preserve original encryption" option, or is
    explicit caller re-encryption (§5) sufficient indefinitely? This
-   matters more once folio grows an in-place edit/save path rather than
+   matters more once quarto grows an in-place edit/save path rather than
    read-then-rebuild.
 5. **Public-key (certificate) security handler**: permanently out of
    scope, or a future direction? It requires X.509/PKCS#7 handling well

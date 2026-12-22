@@ -16,26 +16,26 @@ jobs:
           - os: ubuntu-latest
             goos: linux
             goarch: amd64
-            artifact: libfolio-linux-x86_64.so
+            artifact: libquarto-linux-x86_64.so
             cc: gcc
           - os: ubuntu-latest
             goos: linux
             goarch: arm64
-            artifact: libfolio-linux-aarch64.so
+            artifact: libquarto-linux-aarch64.so
             cc: aarch64-linux-gnu-gcc
             packages: gcc-aarch64-linux-gnu
           - os: macos-latest
             goos: darwin
             goarch: arm64
-            artifact: libfolio-macos-aarch64.dylib
+            artifact: libquarto-macos-aarch64.dylib
           - os: macos-latest
             goos: darwin
             goarch: amd64
-            artifact: libfolio-macos-x86_64.dylib
+            artifact: libquarto-macos-x86_64.dylib
           - os: ubuntu-latest
             goos: windows
             goarch: amd64
-            artifact: folio-windows-x86_64.dll
+            artifact: quarto-windows-x86_64.dll
             cc: x86_64-w64-mingw32-gcc
             packages: gcc-mingw-w64-x86-64
 
@@ -83,7 +83,7 @@ jobs:
           cache: true
 
       - name: Build WASM
-        run: GOOS=js GOARCH=wasm go build -o folio.wasm ./cmd/wasm/
+        run: GOOS=js GOARCH=wasm go build -o quarto.wasm ./cmd/wasm/
 
       - name: Download all native artifacts
         uses: actions/download-artifact@v8
@@ -93,8 +93,8 @@ jobs:
       - name: Collect release artifacts
         run: |
           mkdir -p release
-          cp folio.wasm release/
-          cp export/folio.h release/
+          cp quarto.wasm release/
+          cp export/quarto.h release/
           find dist -type f \( -name '*.so' -o -name '*.dylib' -o -name '*.dll' \) -exec cp {} release/ \;
           ls -lh release/
 

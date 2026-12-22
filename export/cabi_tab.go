@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,15 +14,15 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-// folio_tabbed_line_new creates a tabbed line with tab stops.
+// quarto_tabbed_line_new creates a tabbed line with tab stops.
 // positions, aligns, leaders are parallel arrays of length count.
 // aligns: 0=left, 1=right, 2=center. leaders: rune value (0=none, '.'=dot).
 //
-//export folio_tabbed_line_new
-func folio_tabbed_line_new(fontH C.uint64_t, fontSize C.double,
+//export quarto_tabbed_line_new
+func quarto_tabbed_line_new(fontH C.uint64_t, fontSize C.double,
 	positions *C.double, aligns *C.int32_t, leaders *C.int32_t, count C.int32_t) C.uint64_t {
 	f, errCode := loadStandardFont(fontH)
 	if errCode != errOK {
@@ -38,8 +39,8 @@ func folio_tabbed_line_new(fontH C.uint64_t, fontSize C.double,
 	return C.uint64_t(ht.store(tl))
 }
 
-//export folio_tabbed_line_new_embedded
-func folio_tabbed_line_new_embedded(fontH C.uint64_t, fontSize C.double,
+//export quarto_tabbed_line_new_embedded
+func quarto_tabbed_line_new_embedded(fontH C.uint64_t, fontSize C.double,
 	positions *C.double, aligns *C.int32_t, leaders *C.int32_t, count C.int32_t) C.uint64_t {
 	ef, errCode := loadEmbeddedFont(fontH)
 	if errCode != errOK {
@@ -56,11 +57,11 @@ func folio_tabbed_line_new_embedded(fontH C.uint64_t, fontSize C.double,
 	return C.uint64_t(ht.store(tl))
 }
 
-// folio_tabbed_line_set_segments sets the text segments.
+// quarto_tabbed_line_set_segments sets the text segments.
 // segments is an array of C strings of length count.
 //
-//export folio_tabbed_line_set_segments
-func folio_tabbed_line_set_segments(tlH C.uint64_t, segments **C.char, count C.int32_t) C.int32_t {
+//export quarto_tabbed_line_set_segments
+func quarto_tabbed_line_set_segments(tlH C.uint64_t, segments **C.char, count C.int32_t) C.int32_t {
 	tl, errCode := loadTabbedLine(tlH)
 	if errCode != errOK {
 		return errCode
@@ -81,8 +82,8 @@ func folio_tabbed_line_set_segments(tlH C.uint64_t, segments **C.char, count C.i
 	return errOK
 }
 
-//export folio_tabbed_line_set_color
-func folio_tabbed_line_set_color(tlH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_tabbed_line_set_color
+func quarto_tabbed_line_set_color(tlH C.uint64_t, r, g, b C.double) C.int32_t {
 	tl, errCode := loadTabbedLine(tlH)
 	if errCode != errOK {
 		return errCode
@@ -91,8 +92,8 @@ func folio_tabbed_line_set_color(tlH C.uint64_t, r, g, b C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_tabbed_line_set_leading
-func folio_tabbed_line_set_leading(tlH C.uint64_t, leading C.double) C.int32_t {
+//export quarto_tabbed_line_set_leading
+func quarto_tabbed_line_set_leading(tlH C.uint64_t, leading C.double) C.int32_t {
 	tl, errCode := loadTabbedLine(tlH)
 	if errCode != errOK {
 		return errCode
@@ -101,8 +102,8 @@ func folio_tabbed_line_set_leading(tlH C.uint64_t, leading C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_tabbed_line_free
-func folio_tabbed_line_free(tlH C.uint64_t) {
+//export quarto_tabbed_line_free
+func quarto_tabbed_line_free(tlH C.uint64_t) {
 	ht.delete(uint64(tlH))
 }
 

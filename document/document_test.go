@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -10,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // testFontPath returns a TTF font path available on this system.
@@ -545,10 +546,10 @@ func TestAddImageNegativeDimensionsPanics(t *testing.T) {
 	p.AddImage(img, 72, 600, -100, 100)
 }
 
-func createTestImageForValidation(t *testing.T) *folioimage.Image {
+func createTestImageForValidation(t *testing.T) *quartoimage.Image {
 	t.Helper()
 	data := createTestJPEG(t, 10, 10)
-	img, err := folioimage.NewJPEG(data)
+	img, err := quartoimage.NewJPEG(data)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}

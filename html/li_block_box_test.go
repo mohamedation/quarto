@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -8,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // distinctContentYs returns the number of distinct y-positions of leaf content

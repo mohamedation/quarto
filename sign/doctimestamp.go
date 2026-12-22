@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -9,8 +10,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // docTimestampDict is a signature dictionary for document timestamps.

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package tmpl
@@ -17,9 +18,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/carlos7ags/folio/document"
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // executeHTML is a test helper that runs the template engine and returns
@@ -300,8 +301,8 @@ func TestRenderFileLoadsAssetFromTemplateDir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	convertOpts := &foliohtml.Options{BaseFS: os.DirFS(filepath.Dir(tmplPath))}
-	elems, err := foliohtml.Convert(string(tplBytes), convertOpts)
+	convertOpts := &quartohtml.Options{BaseFS: os.DirFS(filepath.Dir(tmplPath))}
+	elems, err := quartohtml.Convert(string(tplBytes), convertOpts)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -340,7 +341,7 @@ func TestRenderFilePreservesExplicitBaseFS(t *testing.T) {
 	}
 
 	customFS := fstest.MapFS{}
-	opts := &Options{ConvertOpts: &foliohtml.Options{BaseFS: customFS}}
+	opts := &Options{ConvertOpts: &quartohtml.Options{BaseFS: customFS}}
 	if err := RenderFile(tmplPath, map[string]string{}, opts, outPath); err != nil {
 		t.Fatal(err)
 	}
@@ -447,7 +448,7 @@ func TestRenderHTMLEscaping(t *testing.T) {
 func TestRenderBothFuncsAndConvertOpts(t *testing.T) {
 	opts := &Options{
 		Funcs:       htmltpl.FuncMap{"shout": strings.ToUpper},
-		ConvertOpts: &foliohtml.Options{DefaultFontSize: 16},
+		ConvertOpts: &quartohtml.Options{DefaultFontSize: 16},
 	}
 	elems, err := Render(`<p>{{shout .X}}</p>`, map[string]string{"X": "hello"}, opts)
 	if err != nil {
@@ -634,7 +635,7 @@ func TestRenderDocumentNilMarginsUsesDefaults(t *testing.T) {
 func TestBuildDocumentRoutesThroughResolve(t *testing.T) {
 	tpl := `<html><head><style>@page { size: a4; margin: 10%; }</style></head>` +
 		`<body><p>x</p></body></html>`
-	result, err := foliohtml.ConvertFull(tpl, nil)
+	result, err := quartohtml.ConvertFull(tpl, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -673,7 +674,7 @@ func TestBuildDocumentRoutesThroughResolve(t *testing.T) {
 func TestBuildDocumentOrientationOnly(t *testing.T) {
 	tpl := `<html><head><style>@page { size: landscape; }</style></head>` +
 		`<body><p>x</p></body></html>`
-	result, err := foliohtml.ConvertFull(tpl, nil)
+	result, err := quartohtml.ConvertFull(tpl, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

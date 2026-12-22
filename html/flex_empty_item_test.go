@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html_test
@@ -7,7 +8,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto/document"
 )
 
 // flexBoxTextLine renders src and returns the rendered line holding the
@@ -41,7 +42,7 @@ func flexEmptyItemDoc(containerCSS, first string) string {
 // §4). With `justify-content: space-between`, an empty first item and a
 // sized second item, every browser pushes the second item to the end of
 // the line — a common "right-align via an empty spacer" pattern (issue
-// #447). Folio dropped the empty <div> because it converted to no layout
+// #447). Quarto dropped the empty <div> because it converted to no layout
 // element, leaving a single item that space-between puts at the start.
 //
 // Positions are compared against the same box placed with flex-start and

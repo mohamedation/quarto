@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // RTL demonstrates Right-To-Left text support: Hebrew bidi, Arabic
@@ -42,9 +43,9 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -63,7 +64,7 @@ func main() {
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Right-To-Left Text"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewHeading("Right-To-Left Text Support", layout.H1))
 
@@ -103,7 +104,7 @@ func buildDocument() *document.Document {
 
 		// Mixed Hebrew + English
 		p2 := layout.NewStyledParagraph(
-			layout.NewRunEmbedded("Folio ", hebrewEF, 12),
+			layout.NewRunEmbedded("Quarto ", hebrewEF, 12),
 			layout.NewRunEmbedded("\u05EA\u05D5\u05DE\u05DA \u05D1\u05E2\u05D1\u05E8\u05D9\u05EA", hebrewEF, 12), // תומך בעברית
 			layout.NewRunEmbedded(" and ", hebrewEF, 12),
 			layout.NewRunEmbedded("\u05E2\u05E8\u05D1\u05D9\u05EA", hebrewEF, 12), // ערבית
@@ -118,7 +119,7 @@ func buildDocument() *document.Document {
 	doc.Add(makeParagraph(
 		"Arabic letters have four positional forms (isolated, initial, "+
 			"medial, final) that are selected based on each letter's neighbors. "+
-			"Folio applies Presentation Forms-B substitution automatically.",
+			"Quarto applies Presentation Forms-B substitution automatically.",
 		nil, font.Helvetica, 11,
 	))
 
@@ -145,7 +146,7 @@ func buildDocument() *document.Document {
 	doc.Add(makeParagraph(
 		"The lam-alef ligature is a required ligature in Arabic: whenever "+
 			"lam is followed by alef, the pair composes into a single glyph. "+
-			"Folio applies the rlig GSUB feature automatically after positional "+
+			"Quarto applies the rlig GSUB feature automatically after positional "+
 			"shaping.",
 		nil, font.Helvetica, 11,
 	))
@@ -185,7 +186,7 @@ func buildDocument() *document.Document {
 	doc.Add(layout.NewHeading("2c. Kashida Justification", layout.H2))
 
 	doc.Add(makeParagraph(
-		"When Arabic text is justified, Folio inserts tatweel (U+0640, "+
+		"When Arabic text is justified, Quarto inserts tatweel (U+0640, "+
 			"also called kashida) between dual-joining letters to elongate "+
 			"the connector instead of stretching whitespace. Watch the "+
 			"connectors lengthen in the paragraph below.",

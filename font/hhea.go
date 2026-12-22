@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -9,7 +10,7 @@ import (
 )
 
 // hhea is the parsed contents of the TrueType / OpenType `hhea` table,
-// limited to the fields Folio's metric path consults.
+// limited to the fields Quarto's metric path consults.
 //
 // Spec: ISO/IEC 14496-22 §5.2.3 — Horizontal Header table layout.
 type hhea struct {

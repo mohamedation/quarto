@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Invoice example — generates a professional invoice PDF from HTML+CSS.
@@ -23,10 +24,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 var useTailwind = flag.Bool("tailwind", false, "fetch Tailwind CSS v2 from CDN (2.9MB, slower)")
@@ -98,8 +99,8 @@ const invoiceBody = `
 <div class="grid2">
   <div class="card card-from">
     <p class="card-label">From</p>
-    <p class="card-name" style="color:#4338ca">FolioPDF Inc.</p>
-    <p class="card-addr">123 Document Lane<br>San Francisco, CA 94107<br>billing@foliopdf.dev</p>
+    <p class="card-name" style="color:#4338ca">QuartoPDF Inc.</p>
+    <p class="card-addr">123 Document Lane<br>San Francisco, CA 94107<br>billing@example.com</p>
   </div>
   <div class="card card-to">
     <p class="card-label">Bill To</p>
@@ -164,7 +165,7 @@ const invoiceBody = `
 
 <p class="footer-note">
   Please include invoice number <strong>INV-2026-0042</strong> in your payment reference.
-  Late payments may incur a 1.5% monthly fee. Questions? Contact <span class="link">billing@foliopdf.dev</span>.
+  Late payments may incur a 1.5% monthly fee. Questions? Contact <span class="link">billing@example.com</span>.
 </p>
 `
 
@@ -220,7 +221,7 @@ func buildDocument(useTailwind bool) (*document.Document, error) {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.SetMargins(layout.Margins{Top: 24, Right: 30, Bottom: 24, Left: 30})
 	doc.Info.Title = "Invoice INV-2026-0042"
-	doc.Info.Author = "FolioPDF Inc."
+	doc.Info.Author = "QuartoPDF Inc."
 
 	// Convert HTML and add to document.
 	if err := doc.AddHTML(htmlStr, &html.Options{

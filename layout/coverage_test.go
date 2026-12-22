@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -11,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // --- Helpers ---
@@ -36,14 +37,14 @@ func loadTestTTF(t *testing.T) *font.EmbeddedFont {
 	return nil
 }
 
-func testJPEG(t *testing.T) *folioimage.Image {
+func testJPEG(t *testing.T) *quartoimage.Image {
 	t.Helper()
 	img := goimage.NewRGBA(goimage.Rect(0, 0, 100, 80))
 	var buf bytes.Buffer
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatal(err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
 		t.Fatal(err)
 	}

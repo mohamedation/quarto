@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -7,19 +8,19 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
 )
 
-// TestParseFolioXRefStreamWriter is the round-trip check for the
+// TestParseQuartoXRefStreamWriter is the round-trip check for the
 // xref-stream writer mode added in phase 1 of the optimizer. The
 // reader already supports parsing /Type /XRef streams (§7.5.8) for
-// real-world inputs; this test pins the contract that folio's own
-// writer output is consumable by folio's own reader.
+// real-world inputs; this test pins the contract that quarto's own
+// writer output is consumable by quarto's own reader.
 //
 // It lives in the reader package to break the document → reader cycle
 // that prevents document tests from importing reader.
-func TestParseFolioXRefStreamWriter(t *testing.T) {
+func TestParseQuartoXRefStreamWriter(t *testing.T) {
 	w := document.NewWriter("1.7")
 
 	catalog := core.NewPdfDictionary()
@@ -64,11 +65,11 @@ func TestParseFolioXRefStreamWriter(t *testing.T) {
 	}
 }
 
-func TestParseFolioObjectStreamWriter(t *testing.T) {
-	// Round-trip the object-stream writer mode through folio's own
+func TestParseQuartoObjectStreamWriter(t *testing.T) {
+	// Round-trip the object-stream writer mode through quarto's own
 	// reader. The reader handles /Type /ObjStm via resolver.go; this
-	// test pins the contract that folio's writer output is consumable
-	// by folio's reader for the full {xref stream + object streams}
+	// test pins the contract that quarto's writer output is consumable
+	// by quarto's reader for the full {xref stream + object streams}
 	// combination.
 	w := document.NewWriter("1.7")
 	catalog := core.NewPdfDictionary()
@@ -121,7 +122,7 @@ func TestParseFolioObjectStreamWriter(t *testing.T) {
 	}
 }
 
-func TestParseFolioXRefStreamWriterMultiObject(t *testing.T) {
+func TestParseQuartoXRefStreamWriterMultiObject(t *testing.T) {
 	// Exercise the dense-subsection path with enough objects to push
 	// field 2 width past one byte (offsets > 255).
 	w := document.NewWriter("1.7")

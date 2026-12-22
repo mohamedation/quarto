@@ -1,21 +1,22 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-package folio_test
+package quarto_test
 
 import (
 	"bytes"
 	"testing"
 
-	"github.com/carlos7ags/folio"
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto"
+	"github.com/mohamedation/quarto/document"
 )
 
 // TestFacadeRoundTrip exercises the façade end to end: construct via the
 // root package, then write a PDF.
 func TestFacadeRoundTrip(t *testing.T) {
-	doc := folio.NewDocument(folio.PageSizeA4)
-	doc.Info = folio.Info{Title: "Façade Test"}
+	doc := quarto.NewDocument(quarto.PageSizeA4)
+	doc.Info = quarto.Info{Title: "Façade Test"}
 
 	var buf bytes.Buffer
 	n, err := doc.WriteTo(&buf)
@@ -35,15 +36,15 @@ func TestFacadeRoundTrip(t *testing.T) {
 // cross-package function calls below compile only if each pair of names
 // denotes the same type.
 func TestFacadeAliasesAreIdentical(t *testing.T) {
-	// A *document.Document satisfies a *folio.Document parameter with no
-	// conversion, and a folio.PageSize satisfies a document.PageSize one.
-	acceptFolioDoc := func(*folio.Document) {}
-	acceptFolioDoc(document.NewDocument(document.PageSizeLetter))
+	// A *document.Document satisfies a *quarto.Document parameter with no
+	// conversion, and a quarto.PageSize satisfies a document.PageSize one.
+	acceptQuartoDoc := func(*quarto.Document) {}
+	acceptQuartoDoc(document.NewDocument(document.PageSizeLetter))
 
 	acceptDocPageSize := func(document.PageSize) {}
-	acceptDocPageSize(folio.PageSizeLegal)
+	acceptDocPageSize(quarto.PageSizeLegal)
 
-	if folio.PageSizeA4 != document.PageSizeA4 {
+	if quarto.PageSizeA4 != document.PageSizeA4 {
 		t.Error("PageSizeA4 re-export diverged from document.PageSizeA4")
 	}
 }

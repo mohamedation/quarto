@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // examplePDFBytes runs the example's default (no --tailwind) pipeline
@@ -63,7 +64,7 @@ func TestInvoiceExampleOnePage(t *testing.T) {
 }
 
 // TestInvoiceExampleMetadataFromDocument reads /Info directly rather
-// than grepping serialized bytes, since "FolioPDF Inc." also appears
+// than grepping serialized bytes, since "QuartoPDF Inc." also appears
 // in the rendered "From" card body text — a dropped /Info /Author
 // would slip past a substring-only check.
 func TestInvoiceExampleMetadataFromDocument(t *testing.T) {
@@ -72,8 +73,8 @@ func TestInvoiceExampleMetadataFromDocument(t *testing.T) {
 	if title != "Invoice INV-2026-0042" {
 		t.Errorf("/Info Title = %q, want %q", title, "Invoice INV-2026-0042")
 	}
-	if author != "FolioPDF Inc." {
-		t.Errorf("/Info Author = %q, want %q", author, "FolioPDF Inc.")
+	if author != "QuartoPDF Inc." {
+		t.Errorf("/Info Author = %q, want %q", author, "QuartoPDF Inc.")
 	}
 }
 

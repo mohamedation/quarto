@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in Folio
+about: Report a bug in Quarto
 labels: bug
 ---
 
@@ -16,7 +16,7 @@ What you expected to happen.
 **Environment**
 - Go version:
 - OS:
-- Folio version/commit:
+- Quarto version/commit:
 
 **Additional context**
 Any other details, error messages, or sample PDF files.

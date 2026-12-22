@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build ignore
@@ -7,7 +8,7 @@
 // font/testdata/synthetic_metrics_typo.ttf — two tiny, purpose-built
 // TrueType fonts whose vertical metrics are chosen so tests can assert
 // exact CSS `line-height: normal` values and which metric table
-// (hhea vs OS/2 typo) Folio consults. They replace third-party font
+// (hhea vs OS/2 typo) Quarto consults. They replace third-party font
 // binaries, so the fixtures carry no license obligations.
 //
 // Run from the repository root:

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -13,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // TestCSSPropertyRegistryWiring verifies that the registry contains
@@ -1154,11 +1155,11 @@ func TestAtRulesDocCoverage(t *testing.T) {
 // support; the test asserts (a) each name appears as a code-fenced
 // reference in the rendered doc and (b) for every category, at least
 // one representative form is actually recognized by the relevant
-// parser. Adding a new function value to a Folio parser without
+// parser. Adding a new function value to a Quarto parser without
 // updating the doc requires also updating this list — that's the
 // forcing function.
 //
-// Function-call dispatch in Folio is spread across half a dozen files
+// Function-call dispatch in Quarto is spread across half a dozen files
 // (properties.go for color/math, converter_style_parsers.go for
 // transform, css_props.go for gradients, page.go for page-counter,
 // converter_style.go for var/counter), so a single AST walk like

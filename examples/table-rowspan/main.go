@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Table-rowspan creates a multi-page PDF demonstrating cells that span
@@ -14,9 +15,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -35,7 +36,7 @@ func main() {
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeA4)
 	doc.Info.Title = "Table Rowspan"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewHeading("Rowspan", layout.H1))
 	doc.Add(layout.NewParagraph(

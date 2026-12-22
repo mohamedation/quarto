@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 var examplePDFBytes = sync.OnceValue(func() []byte {
@@ -52,8 +53,8 @@ func TestBarcodesExampleMetadata(t *testing.T) {
 	if title != "Barcodes" {
 		t.Errorf("/Info Title = %q, want %q", title, "Barcodes")
 	}
-	if author != "Folio" {
-		t.Errorf("/Info Author = %q, want %q", author, "Folio")
+	if author != "Quarto" {
+		t.Errorf("/Info Author = %q, want %q", author, "Quarto")
 	}
 }
 

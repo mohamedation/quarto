@@ -1,9 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
 
-import "github.com/carlos7ags/folio/layout"
+import "github.com/mohamedation/quarto/layout"
 
 // computedStyle holds the resolved CSS properties for a single HTML node.
 type computedStyle struct {

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,8 +13,8 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // runList accumulates TextRuns for passing to SetRuns / AddItemRuns.
@@ -21,17 +22,17 @@ type runList struct {
 	runs []layout.TextRun
 }
 
-// folio_run_list_new creates a new empty run list for building styled text.
+// quarto_run_list_new creates a new empty run list for building styled text.
 //
-//export folio_run_list_new
-func folio_run_list_new() C.uint64_t {
+//export quarto_run_list_new
+func quarto_run_list_new() C.uint64_t {
 	return C.uint64_t(ht.store(&runList{}))
 }
 
-// folio_run_list_add adds a text run with a standard font to the list.
+// quarto_run_list_add adds a text run with a standard font to the list.
 //
-//export folio_run_list_add
-func folio_run_list_add(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
+//export quarto_run_list_add
+func quarto_run_list_add(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
 	r, g, b C.double) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
@@ -50,10 +51,10 @@ func folio_run_list_add(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize
 	return errOK
 }
 
-// folio_run_list_add_embedded adds a text run with an embedded font to the list.
+// quarto_run_list_add_embedded adds a text run with an embedded font to the list.
 //
-//export folio_run_list_add_embedded
-func folio_run_list_add_embedded(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
+//export quarto_run_list_add_embedded
+func quarto_run_list_add_embedded(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
 	r, g, b C.double) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
@@ -72,10 +73,10 @@ func folio_run_list_add_embedded(rlH C.uint64_t, text *C.char, fontH C.uint64_t,
 	return errOK
 }
 
-// folio_run_list_add_link adds a text run that is a hyperlink.
+// quarto_run_list_add_link adds a text run that is a hyperlink.
 //
-//export folio_run_list_add_link
-func folio_run_list_add_link(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
+//export quarto_run_list_add_link
+func quarto_run_list_add_link(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fontSize C.double,
 	r, g, b C.double, uri *C.char, underline C.int32_t) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
@@ -109,10 +110,10 @@ func folio_run_list_add_link(rlH C.uint64_t, text *C.char, fontH C.uint64_t, fon
 	return errOK
 }
 
-// folio_run_list_last_set_underline sets underline decoration on the last added run.
+// quarto_run_list_last_set_underline sets underline decoration on the last added run.
 //
-//export folio_run_list_last_set_underline
-func folio_run_list_last_set_underline(rlH C.uint64_t) C.int32_t {
+//export quarto_run_list_last_set_underline
+func quarto_run_list_last_set_underline(rlH C.uint64_t) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
 		return errCode
@@ -125,10 +126,10 @@ func folio_run_list_last_set_underline(rlH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_run_list_last_set_strikethrough sets strikethrough decoration on the last added run.
+// quarto_run_list_last_set_strikethrough sets strikethrough decoration on the last added run.
 //
-//export folio_run_list_last_set_strikethrough
-func folio_run_list_last_set_strikethrough(rlH C.uint64_t) C.int32_t {
+//export quarto_run_list_last_set_strikethrough
+func quarto_run_list_last_set_strikethrough(rlH C.uint64_t) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
 		return errCode
@@ -141,10 +142,10 @@ func folio_run_list_last_set_strikethrough(rlH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_run_list_last_set_letter_spacing sets letter-spacing on the last added run.
+// quarto_run_list_last_set_letter_spacing sets letter-spacing on the last added run.
 //
-//export folio_run_list_last_set_letter_spacing
-func folio_run_list_last_set_letter_spacing(rlH C.uint64_t, spacing C.double) C.int32_t {
+//export quarto_run_list_last_set_letter_spacing
+func quarto_run_list_last_set_letter_spacing(rlH C.uint64_t, spacing C.double) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
 		return errCode
@@ -157,19 +158,19 @@ func folio_run_list_last_set_letter_spacing(rlH C.uint64_t, spacing C.double) C.
 	return errOK
 }
 
-// folio_run_list_free removes a run list handle.
+// quarto_run_list_free removes a run list handle.
 //
-//export folio_run_list_free
-func folio_run_list_free(rlH C.uint64_t) {
+//export quarto_run_list_free
+func quarto_run_list_free(rlH C.uint64_t) {
 	ht.delete(uint64(rlH))
 }
 
 // ── Apply run list to elements ─────────────────────────────────────
 
-// folio_heading_set_runs replaces the heading's text with the given run list.
+// quarto_heading_set_runs replaces the heading's text with the given run list.
 //
-//export folio_heading_set_runs
-func folio_heading_set_runs(hH C.uint64_t, rlH C.uint64_t) C.int32_t {
+//export quarto_heading_set_runs
+func quarto_heading_set_runs(hH C.uint64_t, rlH C.uint64_t) C.int32_t {
 	h, errCode := loadHeading(hH)
 	if errCode != errOK {
 		return errCode
@@ -182,10 +183,10 @@ func folio_heading_set_runs(hH C.uint64_t, rlH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_list_add_item_runs adds a list item with styled text runs.
+// quarto_list_add_item_runs adds a list item with styled text runs.
 //
-//export folio_list_add_item_runs
-func folio_list_add_item_runs(listH C.uint64_t, rlH C.uint64_t) C.int32_t {
+//export quarto_list_add_item_runs
+func quarto_list_add_item_runs(listH C.uint64_t, rlH C.uint64_t) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -198,10 +199,10 @@ func folio_list_add_item_runs(listH C.uint64_t, rlH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_list_add_item_runs_with_sublist adds a list item with styled runs and returns a nested sub-list.
+// quarto_list_add_item_runs_with_sublist adds a list item with styled runs and returns a nested sub-list.
 //
-//export folio_list_add_item_runs_with_sublist
-func folio_list_add_item_runs_with_sublist(listH C.uint64_t, rlH C.uint64_t) C.uint64_t {
+//export quarto_list_add_item_runs_with_sublist
+func quarto_list_add_item_runs_with_sublist(listH C.uint64_t, rlH C.uint64_t) C.uint64_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return 0

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -1037,7 +1038,7 @@ func splitSupportsOperator(s, op string) []string {
 	return parts
 }
 
-// isSupportedCSSProperty returns true if Folio handles the given CSS property.
+// isSupportedCSSProperty returns true if Quarto handles the given CSS property.
 func isSupportedCSSProperty(prop string) bool {
 	switch strings.ToLower(strings.TrimSpace(prop)) {
 	case "display", "color", "background-color", "background", "background-image",

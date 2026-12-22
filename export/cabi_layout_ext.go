@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,14 +13,14 @@ import "C"
 import (
 	"fmt"
 
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // ── Paragraph extensions ───────────────────────────────────────────
 
-//export folio_paragraph_set_orphans
-func folio_paragraph_set_orphans(pH C.uint64_t, n C.int32_t) C.int32_t {
+//export quarto_paragraph_set_orphans
+func quarto_paragraph_set_orphans(pH C.uint64_t, n C.int32_t) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -28,8 +29,8 @@ func folio_paragraph_set_orphans(pH C.uint64_t, n C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_paragraph_set_widows
-func folio_paragraph_set_widows(pH C.uint64_t, n C.int32_t) C.int32_t {
+//export quarto_paragraph_set_widows
+func quarto_paragraph_set_widows(pH C.uint64_t, n C.int32_t) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -38,8 +39,8 @@ func folio_paragraph_set_widows(pH C.uint64_t, n C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_paragraph_set_ellipsis
-func folio_paragraph_set_ellipsis(pH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_paragraph_set_ellipsis
+func quarto_paragraph_set_ellipsis(pH C.uint64_t, enabled C.int32_t) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -48,8 +49,8 @@ func folio_paragraph_set_ellipsis(pH C.uint64_t, enabled C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_paragraph_set_word_break
-func folio_paragraph_set_word_break(pH C.uint64_t, wb *C.char) C.int32_t {
+//export quarto_paragraph_set_word_break
+func quarto_paragraph_set_word_break(pH C.uint64_t, wb *C.char) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -58,8 +59,8 @@ func folio_paragraph_set_word_break(pH C.uint64_t, wb *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_paragraph_set_hyphens
-func folio_paragraph_set_hyphens(pH C.uint64_t, h *C.char) C.int32_t {
+//export quarto_paragraph_set_hyphens
+func quarto_paragraph_set_hyphens(pH C.uint64_t, h *C.char) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -70,8 +71,8 @@ func folio_paragraph_set_hyphens(pH C.uint64_t, h *C.char) C.int32_t {
 
 // ── Table extensions ───────────────────────────────────────────────
 
-//export folio_table_add_footer_row
-func folio_table_add_footer_row(tH C.uint64_t) C.uint64_t {
+//export quarto_table_add_footer_row
+func quarto_table_add_footer_row(tH C.uint64_t) C.uint64_t {
 	t, errCode := loadTable(tH)
 	if errCode != errOK {
 		return 0
@@ -79,8 +80,8 @@ func folio_table_add_footer_row(tH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(t.AddFooterRow()))
 }
 
-//export folio_table_set_cell_spacing
-func folio_table_set_cell_spacing(tH C.uint64_t, h, v C.double) C.int32_t {
+//export quarto_table_set_cell_spacing
+func quarto_table_set_cell_spacing(tH C.uint64_t, h, v C.double) C.int32_t {
 	t, errCode := loadTable(tH)
 	if errCode != errOK {
 		return errCode
@@ -89,8 +90,8 @@ func folio_table_set_cell_spacing(tH C.uint64_t, h, v C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_table_set_auto_column_widths
-func folio_table_set_auto_column_widths(tH C.uint64_t) C.int32_t {
+//export quarto_table_set_auto_column_widths
+func quarto_table_set_auto_column_widths(tH C.uint64_t) C.int32_t {
 	t, errCode := loadTable(tH)
 	if errCode != errOK {
 		return errCode
@@ -99,8 +100,8 @@ func folio_table_set_auto_column_widths(tH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_table_set_min_width
-func folio_table_set_min_width(tH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_table_set_min_width
+func quarto_table_set_min_width(tH C.uint64_t, pts C.double) C.int32_t {
 	t, errCode := loadTable(tH)
 	if errCode != errOK {
 		return errCode
@@ -111,8 +112,8 @@ func folio_table_set_min_width(tH C.uint64_t, pts C.double) C.int32_t {
 
 // ── Cell extensions ────────────────────────────────────────────────
 
-//export folio_cell_set_padding_sides
-func folio_cell_set_padding_sides(cH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_cell_set_padding_sides
+func quarto_cell_set_padding_sides(cH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	cell, errCode := loadCell(cH)
 	if errCode != errOK {
 		return errCode
@@ -124,8 +125,8 @@ func folio_cell_set_padding_sides(cH C.uint64_t, top, right, bottom, left C.doub
 	return errOK
 }
 
-//export folio_cell_set_valign
-func folio_cell_set_valign(cH C.uint64_t, valign C.int32_t) C.int32_t {
+//export quarto_cell_set_valign
+func quarto_cell_set_valign(cH C.uint64_t, valign C.int32_t) C.int32_t {
 	cell, errCode := loadCell(cH)
 	if errCode != errOK {
 		return errCode
@@ -134,8 +135,8 @@ func folio_cell_set_valign(cH C.uint64_t, valign C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_cell_set_borders
-func folio_cell_set_borders(cH C.uint64_t,
+//export quarto_cell_set_borders
+func quarto_cell_set_borders(cH C.uint64_t,
 	topW, topR, topG, topB C.double,
 	rightW, rightR, rightG, rightB C.double,
 	bottomW, bottomR, bottomG, bottomB C.double,
@@ -153,8 +154,8 @@ func folio_cell_set_borders(cH C.uint64_t,
 	return errOK
 }
 
-//export folio_cell_set_border
-func folio_cell_set_border(cH C.uint64_t, width, r, g, b C.double) C.int32_t {
+//export quarto_cell_set_border
+func quarto_cell_set_border(cH C.uint64_t, width, r, g, b C.double) C.int32_t {
 	cell, errCode := loadCell(cH)
 	if errCode != errOK {
 		return errCode
@@ -164,8 +165,8 @@ func folio_cell_set_border(cH C.uint64_t, width, r, g, b C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_cell_set_width_hint
-func folio_cell_set_width_hint(cH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_cell_set_width_hint
+func quarto_cell_set_width_hint(cH C.uint64_t, pts C.double) C.int32_t {
 	cell, errCode := loadCell(cH)
 	if errCode != errOK {
 		return errCode
@@ -176,8 +177,8 @@ func folio_cell_set_width_hint(cH C.uint64_t, pts C.double) C.int32_t {
 
 // ── Div extensions ─────────────────────────────────────────────────
 
-//export folio_div_set_border_radius
-func folio_div_set_border_radius(divH C.uint64_t, r C.double) C.int32_t {
+//export quarto_div_set_border_radius
+func quarto_div_set_border_radius(divH C.uint64_t, r C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -186,8 +187,8 @@ func folio_div_set_border_radius(divH C.uint64_t, r C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_opacity
-func folio_div_set_opacity(divH C.uint64_t, opacity C.double) C.int32_t {
+//export quarto_div_set_opacity
+func quarto_div_set_opacity(divH C.uint64_t, opacity C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -196,8 +197,8 @@ func folio_div_set_opacity(divH C.uint64_t, opacity C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_overflow
-func folio_div_set_overflow(divH C.uint64_t, overflow *C.char) C.int32_t {
+//export quarto_div_set_overflow
+func quarto_div_set_overflow(divH C.uint64_t, overflow *C.char) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -206,8 +207,8 @@ func folio_div_set_overflow(divH C.uint64_t, overflow *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_max_width
-func folio_div_set_max_width(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_max_width
+func quarto_div_set_max_width(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -216,8 +217,8 @@ func folio_div_set_max_width(divH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_min_width
-func folio_div_set_min_width(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_min_width
+func quarto_div_set_min_width(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -228,8 +229,8 @@ func folio_div_set_min_width(divH C.uint64_t, pts C.double) C.int32_t {
 
 // ── List extensions ────────────────────────────────────────────────
 
-//export folio_list_set_leading
-func folio_list_set_leading(listH C.uint64_t, leading C.double) C.int32_t {
+//export quarto_list_set_leading
+func quarto_list_set_leading(listH C.uint64_t, leading C.double) C.int32_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return errCode
@@ -238,8 +239,8 @@ func folio_list_set_leading(listH C.uint64_t, leading C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_list_add_nested_item
-func folio_list_add_nested_item(listH C.uint64_t, text *C.char) C.uint64_t {
+//export quarto_list_add_nested_item
+func quarto_list_add_nested_item(listH C.uint64_t, text *C.char) C.uint64_t {
 	l, errCode := loadList(listH)
 	if errCode != errOK {
 		return 0
@@ -249,8 +250,8 @@ func folio_list_add_nested_item(listH C.uint64_t, text *C.char) C.uint64_t {
 
 // ── Image element extensions ───────────────────────────────────────
 
-//export folio_image_element_set_align
-func folio_image_element_set_align(ieH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_image_element_set_align
+func quarto_image_element_set_align(ieH C.uint64_t, align C.int32_t) C.int32_t {
 	v := ht.load(uint64(ieH))
 	if v == nil {
 		setLastError("invalid image element handle")
@@ -267,8 +268,8 @@ func folio_image_element_set_align(ieH C.uint64_t, align C.int32_t) C.int32_t {
 
 // ── Flex extensions ────────────────────────────────────────────────
 
-//export folio_flex_set_row_gap
-func folio_flex_set_row_gap(flexH C.uint64_t, gap C.double) C.int32_t {
+//export quarto_flex_set_row_gap
+func quarto_flex_set_row_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -277,8 +278,8 @@ func folio_flex_set_row_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_column_gap
-func folio_flex_set_column_gap(flexH C.uint64_t, gap C.double) C.int32_t {
+//export quarto_flex_set_column_gap
+func quarto_flex_set_column_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -287,8 +288,8 @@ func folio_flex_set_column_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_padding_all
-func folio_flex_set_padding_all(flexH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_flex_set_padding_all
+func quarto_flex_set_padding_all(flexH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -300,8 +301,8 @@ func folio_flex_set_padding_all(flexH C.uint64_t, top, right, bottom, left C.dou
 	return errOK
 }
 
-//export folio_flex_set_border
-func folio_flex_set_border(flexH C.uint64_t, width, r, g, b C.double) C.int32_t {
+//export quarto_flex_set_border
+func quarto_flex_set_border(flexH C.uint64_t, width, r, g, b C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -312,8 +313,8 @@ func folio_flex_set_border(flexH C.uint64_t, width, r, g, b C.double) C.int32_t 
 
 // ── Div box shadow ─────────────────────────────────────────────────
 
-//export folio_div_set_box_shadow
-func folio_div_set_box_shadow(divH C.uint64_t,
+//export quarto_div_set_box_shadow
+func quarto_div_set_box_shadow(divH C.uint64_t,
 	offsetX, offsetY, blur, spread C.double, r, g, b C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
@@ -329,8 +330,8 @@ func folio_div_set_box_shadow(divH C.uint64_t,
 	return errOK
 }
 
-//export folio_div_set_max_height
-func folio_div_set_max_height(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_max_height
+func quarto_div_set_max_height(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -341,9 +342,9 @@ func folio_div_set_max_height(divH C.uint64_t, pts C.double) C.int32_t {
 
 // ── Image TIFF support ─────────────────────────────────────────────
 
-//export folio_image_load_tiff
-func folio_image_load_tiff(path *C.char) C.uint64_t {
-	img, err := folioimage.LoadTIFF(C.GoString(path))
+//export quarto_image_load_tiff
+func quarto_image_load_tiff(path *C.char) C.uint64_t {
+	img, err := quartoimage.LoadTIFF(C.GoString(path))
 	if err != nil {
 		setLastError(err.Error())
 		return 0

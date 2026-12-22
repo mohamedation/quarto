@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -10,7 +11,7 @@ import (
 )
 
 // This file defines the html package's error taxonomy. Callers that map
-// folio failures onto a response status (e.g. an HTTP service rendering
+// quarto failures onto a response status (e.g. an HTTP service rendering
 // untrusted, tenant-authored templates) can branch with errors.As:
 //
 //   - *ParseError — the input HTML could not be parsed into a document.
@@ -26,7 +27,7 @@ import (
 //     too large or too deeply nested to convert within the configured
 //     budget. Conversion fails closed before exhausting memory or stack.
 //
-// Any error that is none of these should be treated as an internal folio
+// Any error that is none of these should be treated as an internal quarto
 // fault. AssetError values surface only when Options.StrictAssets is set;
 // otherwise asset failures are logged through Options.Logger and the
 // conversion continues with degraded output.
@@ -34,7 +35,7 @@ import (
 // ParseError indicates the input HTML could not be parsed into a document
 // tree. It wraps the underlying parser error.
 //
-// Folio's HTML parsing is lenient — malformed markup is recovered rather
+// Quarto's HTML parsing is lenient — malformed markup is recovered rather
 // than rejected — so this is rare in practice. It exists to give callers a
 // typed signal that the failure originated in the input, distinct from an
 // internal fault. Test for it with errors.As(err, new(*html.ParseError)).
@@ -44,7 +45,7 @@ type ParseError struct {
 }
 
 func (e *ParseError) Error() string {
-	return "folio/html: parse: " + e.Err.Error()
+	return "quarto/html: parse: " + e.Err.Error()
 }
 
 // Unwrap returns the underlying parser error so errors.Is / errors.As can
@@ -104,7 +105,7 @@ var refAttrKeys = map[string]bool{"src": true, "href": true, "url": true, "path"
 // historical fmt.Errorf("%s: %w", prefix, err) form.
 func formatAssetError(category string, err error, attrs []any) error {
 	var b strings.Builder
-	b.WriteString("folio/html: ")
+	b.WriteString("quarto/html: ")
 	b.WriteString(category)
 	b.WriteString(" load failed")
 
@@ -192,8 +193,8 @@ type LimitError struct {
 func (e *LimitError) Error() string {
 	switch e.Kind {
 	case LimitDepth:
-		return fmt.Sprintf("folio/html: nesting depth exceeded limit of %d", e.Limit)
+		return fmt.Sprintf("quarto/html: nesting depth exceeded limit of %d", e.Limit)
 	default:
-		return fmt.Sprintf("folio/html: element count exceeded limit of %d", e.Limit)
+		return fmt.Sprintf("quarto/html: element count exceeded limit of %d", e.Limit)
 	}
 }

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -90,7 +91,7 @@ func (a Algorithm) DigestOID() asn1.ObjectIdentifier {
 }
 
 // hashFuncForOID maps a CMS digest-algorithm OID back to a crypto.Hash,
-// the inverse of Algorithm.DigestOID. It reports false for OIDs folio does
+// the inverse of Algorithm.DigestOID. It reports false for OIDs quarto does
 // not sign with.
 func hashFuncForOID(oid asn1.ObjectIdentifier) (crypto.Hash, bool) {
 	switch {

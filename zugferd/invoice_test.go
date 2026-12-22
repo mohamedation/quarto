@@ -1,177 +1,140 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package zugferd
 
 import (
-	"errors"
-	"math"
+	"strings"
 	"testing"
 	"time"
 )
 
+func TestDecimal(t *testing.T) {
+	cases := map[string]string{"2.345": "2.35", "2.344": "2.34", "-2.345": "-2.35", "0.005": "0.01", "1": "1.00"}
+	for in, want := range cases {
+		if got := MustDecimal(in).Fixed(2); got != want {
+			t.Errorf("Fixed(%s)=%s want %s", in, got, want)
+		}
+	}
+	if _, err := NewDecimal("1,5"); err == nil {
+		t.Error("comma must be rejected")
+	}
+	if got := (Decimal{}).Fixed(2); got != "0.00" {
+		t.Errorf("zero value: %s", got)
+	}
+	if MustDecimal("0.1").Add(MustDecimal("0.2")).Cmp(MustDecimal("0.3")) != 0 {
+		t.Error("0.1+0.2 must equal 0.3 exactly")
+	}
+}
+
 func TestValidateSampleInvoiceOK(t *testing.T) {
-	if err := sampleInvoice().Validate(ProfileBasic); err != nil {
-		t.Fatalf("Validate(BASIC) = %v, want nil", err)
+	if err := sampleInvoice().Validate(ProfileEN16931); err != nil {
+		t.Fatalf("Validate(EN 16931) = %v, want nil", err)
 	}
-	if err := sampleInvoice().Validate(ProfileMinimum); err != nil {
-		t.Fatalf("Validate(MINIMUM) = %v, want nil", err)
-	}
-}
-
-func TestValidateMinimumAllowsEmptyLines(t *testing.T) {
-	inv := sampleInvoice()
-	inv.Lines = nil
-	inv.TaxTotals = nil
-	if err := inv.Validate(ProfileMinimum); err != nil {
-		t.Errorf("ProfileMinimum with no Lines/TaxTotals: Validate() = %v, want nil", err)
+	if err := xrechnungInvoice().Validate(ProfileXRechnung); err != nil {
+		t.Fatalf("Validate(XRECHNUNG) = %v, want nil", err)
 	}
 }
 
-func TestValidateBasicRejectsEmptyLines(t *testing.T) {
-	inv := sampleInvoice()
-	inv.Lines = nil
-	err := inv.Validate(ProfileBasic)
-	var verr *ValidationError
-	if !errors.As(err, &verr) {
-		t.Fatalf("Validate() = %v, want *ValidationError", err)
+func TestTotals(t *testing.T) {
+	tot := sampleInvoice().CalculateTotals()
+	for name, c := range map[string][2]string{
+		"line":  {tot.LineTotal.Fixed(2), "337.50"},
+		"tax":   {tot.TaxTotal.Fixed(2), "64.13"},
+		"grand": {tot.GrandTotal.Fixed(2), "401.63"},
+		"due":   {tot.DuePayable.Fixed(2), "401.63"},
+	} {
+		if c[0] != c[1] {
+			t.Errorf("%s = %s want %s", name, c[0], c[1])
+		}
 	}
-	if verr.Field != "Lines" {
-		t.Errorf("ValidationError.Field = %q, want %q", verr.Field, "Lines")
+	if len(tot.VATBreakdown) != 1 {
+		t.Fatalf("breakdown groups = %d", len(tot.VATBreakdown))
+	}
+}
+
+func TestTotalsMixedRates(t *testing.T) {
+	inv := sampleInvoice()
+	inv.Lines = []LineItem{
+		{Name: "Beratung", Quantity: MustDecimal("7.5"), UnitCode: "HUR", UnitPrice: MustDecimal("120.00"), VATCategory: VATStandard, VATRate: MustDecimal("19")},
+		{Name: "Fachbuch", Quantity: MustDecimal("3"), UnitCode: "C62", UnitPrice: MustDecimal("19.99"), VATCategory: VATStandard, VATRate: MustDecimal("7")},
+	}
+	tot := inv.CalculateTotals()
+	// 7.5*120 = 900.00 @19% = 171.00 ; 3*19.99 = 59.97 @7% = 4.1979 -> 4.20
+	if tot.LineTotal.Fixed(2) != "959.97" || tot.TaxTotal.Fixed(2) != "175.20" || tot.GrandTotal.Fixed(2) != "1135.17" {
+		t.Errorf("mixed-rate totals = %s / %s / %s", tot.LineTotal.Fixed(2), tot.TaxTotal.Fixed(2), tot.GrandTotal.Fixed(2))
+	}
+	if len(tot.VATBreakdown) != 2 {
+		t.Fatalf("breakdown groups = %d", len(tot.VATBreakdown))
 	}
 }
 
 func TestValidateMissingRequiredFields(t *testing.T) {
 	tests := []struct {
-		name      string
-		mutate    func(*Invoice)
-		wantField string
+		name   string
+		mutate func(*Invoice)
+		want   string
 	}{
-		{"number", func(inv *Invoice) { inv.Number = "" }, "Number"},
-		{"issue date", func(inv *Invoice) { inv.IssueDate = time.Time{} }, "IssueDate"},
-		{"currency empty", func(inv *Invoice) { inv.Currency = "" }, "Currency"},
-		{"currency lowercase", func(inv *Invoice) { inv.Currency = "eur" }, "Currency"},
-		{"currency too long", func(inv *Invoice) { inv.Currency = "EURO" }, "Currency"},
-		{"seller name", func(inv *Invoice) { inv.Seller.Name = "" }, "Seller.Name"},
-		{"buyer name", func(inv *Invoice) { inv.Buyer.Name = "" }, "Buyer.Name"},
+		{"number", func(inv *Invoice) { inv.Number = "" }, "BT-1"},
+		{"issue date", func(inv *Invoice) { inv.IssueDate = time.Time{} }, "BT-2"},
+		{"currency lowercase", func(inv *Invoice) { inv.Currency = "eur" }, "BT-5"},
+		{"seller name", func(inv *Invoice) { inv.Seller.Name = "" }, "seller: name is required"},
+		{"buyer city", func(inv *Invoice) { inv.Buyer.City = "" }, "buyer: city is required"},
+		{"seller vat", func(inv *Invoice) { inv.Seller.VATID = "" }, "BT-31"},
+		{"no lines", func(inv *Invoice) { inv.Lines = nil }, "BG-25"},
+		{"line name", func(inv *Invoice) { inv.Lines[0].Name = "" }, "BT-153"},
+		{"due date or terms", func(inv *Invoice) { inv.Payment.DueDate = time.Time{}; inv.Payment.Terms = "" }, "BR-CO-25"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			inv := sampleInvoice()
 			tt.mutate(inv)
-			err := inv.Validate(ProfileBasic)
-			var verr *ValidationError
-			if !errors.As(err, &verr) {
-				t.Fatalf("Validate() = %v, want *ValidationError", err)
-			}
-			if verr.Field != tt.wantField {
-				t.Errorf("ValidationError.Field = %q, want %q", verr.Field, tt.wantField)
+			err := inv.Validate(ProfileEN16931)
+			if err == nil || !strings.Contains(err.Error(), tt.want) {
+				t.Fatalf("Validate() = %v, want error containing %q", err, tt.want)
 			}
 		})
 	}
 }
 
-func TestValidateBasicLineFieldsRequired(t *testing.T) {
-	tests := []struct {
-		name   string
-		mutate func(*LineItem)
-	}{
-		{"description", func(l *LineItem) { l.Description = "" }},
-		{"quantity", func(l *LineItem) { l.Quantity = "" }},
-		{"tax rate", func(l *LineItem) { l.TaxRatePercent = "" }},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			inv := sampleInvoice()
-			tt.mutate(&inv.Lines[0])
-			err := inv.Validate(ProfileBasic)
-			var verr *ValidationError
-			if !errors.As(err, &verr) {
-				t.Fatalf("Validate() = %v, want *ValidationError", err)
-			}
-			if verr.Profile != ProfileBasic {
-				t.Errorf("ValidationError.Profile = %v, want ProfileBasic", verr.Profile)
-			}
-		})
-	}
-}
-
-func TestValidateBasicRequiresTaxTotals(t *testing.T) {
+func TestValidateXRechnungRules(t *testing.T) {
 	inv := sampleInvoice()
-	inv.TaxTotals = nil
-	err := inv.Validate(ProfileBasic)
-	var verr *ValidationError
-	if !errors.As(err, &verr) || verr.Field != "TaxTotals" {
-		t.Fatalf("Validate() = %v, want *ValidationError on TaxTotals", err)
+	inv.Payment.IBAN = "DE00 0000 0000 0000 0000 00"
+	err := inv.Validate(ProfileXRechnung)
+	if err == nil {
+		t.Fatal("expected errors")
+	}
+	for _, want := range []string{"BR-DE-15", "BR-DE-2", "BT-84"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("missing %s in %v", want, err)
+		}
+	}
+	inv2 := sampleInvoice()
+	if err := inv2.Validate(ProfileEN16931); err != nil {
+		t.Errorf("EN16931 should accept the sample invoice: %v", err)
 	}
 }
 
-func TestValidateTaxTotalMismatch(t *testing.T) {
+func TestValidateReverseChargeNeedsReason(t *testing.T) {
 	inv := sampleInvoice()
-	inv.TaxTotals[0].TaxAmount = NewAmount(1, 0) // no longer sums to Totals.TaxTotal
-	err := inv.Validate(ProfileBasic)
-	var verr *ValidationError
-	if !errors.As(err, &verr) || verr.Field != "TaxTotals" {
-		t.Fatalf("Validate() = %v, want *ValidationError on TaxTotals (sum mismatch)", err)
-	}
-}
-
-func TestValidateTotalsArithmeticMismatch(t *testing.T) {
-	inv := sampleInvoice()
-	inv.Totals.GrandTotal = NewAmount(999, 99)
-	err := inv.Validate(ProfileMinimum)
-	var verr *ValidationError
-	if !errors.As(err, &verr) || verr.Field != "Totals" {
-		t.Fatalf("Validate() = %v, want *ValidationError on Totals", err)
-	}
-}
-
-func TestValidateTotalsOverflow(t *testing.T) {
-	inv := sampleInvoice()
-	inv.TaxTotals = nil
-	inv.Totals.TaxBasisTotal = Amount(math.MaxInt64)
-	inv.Totals.TaxTotal = Amount(1)
-	inv.Totals.GrandTotal = Amount(math.MinInt64) // the wrapped (incorrect) sum
-	err := inv.Validate(ProfileMinimum)
-	var verr *ValidationError
-	if !errors.As(err, &verr) || verr.Field != "Totals" {
-		t.Fatalf("Validate() = %v, want *ValidationError on Totals (overflow)", err)
-	}
-}
-
-func TestValidationErrorMessage(t *testing.T) {
-	err := &ValidationError{Profile: ProfileBasic, Field: "Lines", Reason: "at least one line item is required for profile BASIC"}
-	want := "zugferd: profile BASIC: Lines: at least one line item is required for profile BASIC"
-	if got := err.Error(); got != want {
-		t.Errorf("Error() = %q, want %q", got, want)
-	}
-}
-
-func TestDuePayableDefaultsToGrandTotal(t *testing.T) {
-	inv := sampleInvoice()
-	inv.Totals.DuePayableAmount = 0
-	if got := inv.duePayable(); got != inv.Totals.GrandTotal {
-		t.Errorf("duePayable() = %v, want GrandTotal %v", got, inv.Totals.GrandTotal)
-	}
-}
-
-func TestTypeCodeDefault(t *testing.T) {
-	inv := sampleInvoice()
-	inv.TypeCode = ""
-	if got := inv.typeCode(); got != "380" {
-		t.Errorf("typeCode() = %q, want \"380\"", got)
-	}
-	inv.TypeCode = "381" // credit note
-	if got := inv.typeCode(); got != "381" {
-		t.Errorf("typeCode() = %q, want \"381\"", got)
+	inv.Lines[0].VATCategory, inv.Lines[0].VATRate = VATReverseCharge, Decimal{}
+	if err := inv.Validate(ProfileEN16931); err == nil || !strings.Contains(err.Error(), "exemption") {
+		t.Errorf("reverse charge without reason must fail: %v", err)
 	}
 }
 
 func TestProfileString(t *testing.T) {
-	if got := ProfileMinimum.String(); got != "MINIMUM" {
-		t.Errorf("ProfileMinimum.String() = %q, want \"MINIMUM\"", got)
+	if got := ProfileEN16931.String(); got != "EN 16931" {
+		t.Errorf("ProfileEN16931.String() = %q, want %q", got, "EN 16931")
 	}
-	if got := ProfileBasic.String(); got != "BASIC" {
-		t.Errorf("ProfileBasic.String() = %q, want \"BASIC\"", got)
+	if got := ProfileXRechnung.String(); got != "XRECHNUNG" {
+		t.Errorf("ProfileXRechnung.String() = %q, want %q", got, "XRECHNUNG")
+	}
+}
+
+func TestValidateUnknownProfile(t *testing.T) {
+	if err := sampleInvoice().Validate(Profile(99)); err == nil {
+		t.Fatal("unknown profile must fail")
 	}
 }

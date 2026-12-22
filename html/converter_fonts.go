@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -9,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // maxFontBytes caps a single @font-face read. Larger than the image/CSS
@@ -192,7 +193,7 @@ func (c *converter) loadFallbackFont(p, lang string) (font.Face, error) {
 		if baseErr == nil {
 			return font.ParseFontForLanguage(data, lang)
 		}
-		c.logger.Debug("folio/html: FallbackFontPath not in BaseFS, trying OS",
+		c.logger.Debug("quarto/html: FallbackFontPath not in BaseFS, trying OS",
 			"path", p, "error", baseErr)
 	}
 	return font.LoadFontForLanguage(p, lang)

@@ -23,7 +23,7 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 # ── 1. Extract Go //export directives ──────────────────────────────
 
-grep -rh '//export folio_' export/*.go \
+grep -rh '//export quarto_' export/*.go \
   | sed 's|.*//export ||' \
   | sort -u \
   > "$tmpdir/go_exports.txt"
@@ -33,9 +33,9 @@ echo -e "${BOLD}Go //export directives:${NC} $go_count"
 
 # ── 2. Extract C header declarations ───────────────────────────────
 
-# Match function declarations: return_type folio_name(...)
-grep -oE 'folio_[a-zA-Z0-9_]+' export/folio.h \
-  | grep -v '^folio_page_decorator_fn$' \
+# Match function declarations: return_type quarto_name(...)
+grep -oE 'quarto_[a-zA-Z0-9_]+' export/quarto.h \
+  | grep -v '^quarto_page_decorator_fn$' \
   | sort -u \
   > "$tmpdir/header_funcs.txt"
 
@@ -51,20 +51,20 @@ drift=0
 
 if [ -n "$in_go_not_header" ]; then
   echo ""
-  echo -e "${RED}Exported in Go but MISSING from folio.h:${NC}"
+  echo -e "${RED}Exported in Go but MISSING from quarto.h:${NC}"
   echo "$in_go_not_header" | sed 's/^/  - /'
   drift=1
 fi
 
 if [ -n "$in_header_not_go" ]; then
   echo ""
-  echo -e "${RED}Declared in folio.h but MISSING Go //export:${NC}"
+  echo -e "${RED}Declared in quarto.h but MISSING Go //export:${NC}"
   echo "$in_header_not_go" | sed 's/^/  - /'
   drift=1
 fi
 
 if [ "$drift" -eq 0 ]; then
-  echo -e "${GREEN}✓ Go exports and folio.h are in sync${NC}"
+  echo -e "${GREEN}✓ Go exports and quarto.h are in sync${NC}"
 fi
 
 # ── 4. Optionally verify built symbols ─────────────────────────────
@@ -72,7 +72,7 @@ fi
 if [ "${1:-}" = "--build" ]; then
   echo ""
   echo -e "${BOLD}Building shared library...${NC}"
-  outlib="$tmpdir/libfolio_audit"
+  outlib="$tmpdir/libquarto_audit"
 
   case "$(uname -s)" in
     Darwin) outlib="$outlib.dylib" ;;
@@ -84,8 +84,8 @@ if [ "${1:-}" = "--build" ]; then
 
   # Extract symbols
   case "$(uname -s)" in
-    Darwin) nm -gU "$outlib" | grep ' T _folio_' | sed 's/.* T _//' | sort -u > "$tmpdir/symbols.txt" ;;
-    *)      nm -D "$outlib" | grep ' T folio_' | sed 's/.* T //' | sort -u > "$tmpdir/symbols.txt" ;;
+    Darwin) nm -gU "$outlib" | grep ' T _quarto_' | sed 's/.* T _//' | sort -u > "$tmpdir/symbols.txt" ;;
+    *)      nm -D "$outlib" | grep ' T quarto_' | sed 's/.* T //' | sort -u > "$tmpdir/symbols.txt" ;;
   esac
 
   sym_count=$(wc -l < "$tmpdir/symbols.txt" | tr -d ' ')

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -8,7 +9,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // contentsPlaceholderLen is the byte length of the hex-encoded /Contents value.

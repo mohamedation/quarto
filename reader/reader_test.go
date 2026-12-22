@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -11,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // generateTestPDF creates a PDF in memory for round-trip testing.
@@ -22,7 +23,7 @@ func generateTestPDF(t *testing.T) []byte {
 	t.Helper()
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Test Document"
-	doc.Info.Author = "Folio Tests"
+	doc.Info.Author = "Quarto Tests"
 
 	p := doc.AddPage()
 	p.AddText("Hello World", font.Helvetica, 12, 72, 700)
@@ -41,7 +42,7 @@ func generateLayoutPDF(t *testing.T) []byte {
 	t.Helper()
 	doc := document.NewDocument(document.PageSizeA4)
 	doc.Info.Title = "Layout Test"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 	doc.Info.Subject = "Round-trip test"
 
 	doc.Add(layout.NewHeading("Chapter One", layout.H1))
@@ -278,8 +279,8 @@ func TestRoundTripInfo(t *testing.T) {
 	if title != "Test Document" {
 		t.Errorf("Title = %q, want %q", title, "Test Document")
 	}
-	if author != "Folio Tests" {
-		t.Errorf("Author = %q, want %q", author, "Folio Tests")
+	if author != "Quarto Tests" {
+		t.Errorf("Author = %q, want %q", author, "Quarto Tests")
 	}
 }
 
@@ -810,7 +811,7 @@ func TestMemoryLimitsTinyTotalAlloc(t *testing.T) {
 
 func TestMemoryLimitsTinyXrefSize(t *testing.T) {
 	// Build a PDF whose xref is a compressed /Type /XRef stream, using the
-	// same recipe as TestParseFolioXRefStreamWriter (xref_stream_writer_test.go).
+	// same recipe as TestParseQuartoXRefStreamWriter (xref_stream_writer_test.go).
 	w := document.NewWriter("1.7")
 	catalog := core.NewPdfDictionary()
 	catalog.Set("Type", core.NewPdfName("Catalog"))

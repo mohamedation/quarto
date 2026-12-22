@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -10,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // --- Text color on bare text nodes ---
@@ -775,7 +776,7 @@ func TestWhiteSpaceNowrapInlineVariants(t *testing.T) {
 }
 
 // TestWhiteSpaceNowrapMixedContentStillWraps pins the documented limitation:
-// folio's nowrap is a paragraph-level flag, so a paragraph mixing a nowrap
+// quarto's nowrap is a paragraph-level flag, so a paragraph mixing a nowrap
 // inline run with surrounding normal (wrapping) text is NOT treated as nowrap
 // — the whole paragraph keeps wrapping. This guards against a future change to
 // allRunsNoWrap that flips to an "any run nowrap" policy (which would wrongly

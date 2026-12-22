@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -18,7 +19,7 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/sign"
+	"github.com/mohamedation/quarto/sign"
 )
 
 // signOptsBuilder accumulates signing options before calling SignPDF.
@@ -35,10 +36,10 @@ type signOptsBuilder struct {
 
 // ── Signer ─────────────────────────────────────────────────────────
 
-// folio_signer_new_pem creates a signer from PEM-encoded private key and certificate chain.
+// quarto_signer_new_pem creates a signer from PEM-encoded private key and certificate chain.
 //
-//export folio_signer_new_pem
-func folio_signer_new_pem(keyPEM unsafe.Pointer, keyLen C.int32_t,
+//export quarto_signer_new_pem
+func quarto_signer_new_pem(keyPEM unsafe.Pointer, keyLen C.int32_t,
 	certPEM unsafe.Pointer, certLen C.int32_t) C.uint64_t {
 	if keyPEM == nil || keyLen <= 0 {
 		setLastError("invalid key PEM data")
@@ -113,38 +114,38 @@ func folio_signer_new_pem(keyPEM unsafe.Pointer, keyLen C.int32_t,
 	return C.uint64_t(ht.store(signer))
 }
 
-//export folio_signer_free
-func folio_signer_free(signerH C.uint64_t) {
+//export quarto_signer_free
+func quarto_signer_free(signerH C.uint64_t) {
 	ht.delete(uint64(signerH))
 }
 
 // ── TSA / OCSP clients ─────────────────────────────────────────────
 
-//export folio_tsa_client_new
-func folio_tsa_client_new(url *C.char) C.uint64_t {
+//export quarto_tsa_client_new
+func quarto_tsa_client_new(url *C.char) C.uint64_t {
 	tsa := sign.NewTSAClient(C.GoString(url))
 	return C.uint64_t(ht.store(tsa))
 }
 
-//export folio_tsa_client_free
-func folio_tsa_client_free(tsaH C.uint64_t) {
+//export quarto_tsa_client_free
+func quarto_tsa_client_free(tsaH C.uint64_t) {
 	ht.delete(uint64(tsaH))
 }
 
-//export folio_ocsp_client_new
-func folio_ocsp_client_new() C.uint64_t {
+//export quarto_ocsp_client_new
+func quarto_ocsp_client_new() C.uint64_t {
 	return C.uint64_t(ht.store(sign.NewOCSPClient()))
 }
 
-//export folio_ocsp_client_free
-func folio_ocsp_client_free(ocspH C.uint64_t) {
+//export quarto_ocsp_client_free
+func quarto_ocsp_client_free(ocspH C.uint64_t) {
 	ht.delete(uint64(ocspH))
 }
 
 // ── Sign options builder ───────────────────────────────────────────
 
-//export folio_sign_opts_new
-func folio_sign_opts_new(signerH C.uint64_t, level C.int32_t) C.uint64_t {
+//export quarto_sign_opts_new
+func quarto_sign_opts_new(signerH C.uint64_t, level C.int32_t) C.uint64_t {
 	s, errCode := loadSignSigner(signerH)
 	if errCode != errOK {
 		return 0
@@ -156,8 +157,8 @@ func folio_sign_opts_new(signerH C.uint64_t, level C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(opts))
 }
 
-//export folio_sign_opts_set_name
-func folio_sign_opts_set_name(optsH C.uint64_t, name *C.char) C.int32_t {
+//export quarto_sign_opts_set_name
+func quarto_sign_opts_set_name(optsH C.uint64_t, name *C.char) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -166,8 +167,8 @@ func folio_sign_opts_set_name(optsH C.uint64_t, name *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_sign_opts_set_reason
-func folio_sign_opts_set_reason(optsH C.uint64_t, reason *C.char) C.int32_t {
+//export quarto_sign_opts_set_reason
+func quarto_sign_opts_set_reason(optsH C.uint64_t, reason *C.char) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -176,8 +177,8 @@ func folio_sign_opts_set_reason(optsH C.uint64_t, reason *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_sign_opts_set_location
-func folio_sign_opts_set_location(optsH C.uint64_t, location *C.char) C.int32_t {
+//export quarto_sign_opts_set_location
+func quarto_sign_opts_set_location(optsH C.uint64_t, location *C.char) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -186,8 +187,8 @@ func folio_sign_opts_set_location(optsH C.uint64_t, location *C.char) C.int32_t 
 	return errOK
 }
 
-//export folio_sign_opts_set_contact_info
-func folio_sign_opts_set_contact_info(optsH C.uint64_t, info *C.char) C.int32_t {
+//export quarto_sign_opts_set_contact_info
+func quarto_sign_opts_set_contact_info(optsH C.uint64_t, info *C.char) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -196,8 +197,8 @@ func folio_sign_opts_set_contact_info(optsH C.uint64_t, info *C.char) C.int32_t 
 	return errOK
 }
 
-//export folio_sign_opts_set_tsa
-func folio_sign_opts_set_tsa(optsH C.uint64_t, tsaH C.uint64_t) C.int32_t {
+//export quarto_sign_opts_set_tsa
+func quarto_sign_opts_set_tsa(optsH C.uint64_t, tsaH C.uint64_t) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -210,8 +211,8 @@ func folio_sign_opts_set_tsa(optsH C.uint64_t, tsaH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_sign_opts_set_ocsp
-func folio_sign_opts_set_ocsp(optsH C.uint64_t, ocspH C.uint64_t) C.int32_t {
+//export quarto_sign_opts_set_ocsp
+func quarto_sign_opts_set_ocsp(optsH C.uint64_t, ocspH C.uint64_t) C.int32_t {
 	opts, errCode := loadSignOpts(optsH)
 	if errCode != errOK {
 		return errCode
@@ -224,17 +225,17 @@ func folio_sign_opts_set_ocsp(optsH C.uint64_t, ocspH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_sign_opts_free
-func folio_sign_opts_free(optsH C.uint64_t) {
+//export quarto_sign_opts_free
+func quarto_sign_opts_free(optsH C.uint64_t) {
 	ht.delete(uint64(optsH))
 }
 
 // ── Sign PDF ───────────────────────────────────────────────────────
 
-// folio_sign_pdf signs a PDF and returns the signed bytes as a buffer handle.
+// quarto_sign_pdf signs a PDF and returns the signed bytes as a buffer handle.
 //
-//export folio_sign_pdf
-func folio_sign_pdf(pdfData unsafe.Pointer, pdfLen C.int32_t, optsH C.uint64_t) C.uint64_t {
+//export quarto_sign_pdf
+func quarto_sign_pdf(pdfData unsafe.Pointer, pdfLen C.int32_t, optsH C.uint64_t) C.uint64_t {
 	if pdfData == nil || pdfLen <= 0 {
 		setLastError("invalid PDF data")
 		return 0

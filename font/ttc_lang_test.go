@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -155,7 +156,7 @@ func TestPickFaceForLanguageReturnsNegativeOnNoMatch(t *testing.T) {
 		t.Errorf("Latin-only TTC + ja: got %d, want -1", got)
 	}
 
-	// CJK TTC with a language Folio doesn't know how to map.
+	// CJK TTC with a language Quarto doesn't know how to map.
 	cjkTTC := buildSyntheticCJKTTC(t, "Noto Sans CJK JP", "Noto Sans CJK SC")
 	if got := pickFaceForLanguage(cjkTTC, "fr"); got != -1 {
 		t.Errorf("CJK TTC + fr: got %d, want -1", got)

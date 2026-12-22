@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -9,12 +10,12 @@ import (
 	"image/png"
 	"math"
 
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/svg"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/svg"
 )
 
 // rasterizeSVGGradient rasterizes an SVG <linearGradient> or <radialGradient>
-// into a PNG-backed folio image that covers the given shape bounding box.
+// into a PNG-backed quarto image that covers the given shape bounding box.
 // The returned image is ready to be registered on a PageResult and drawn
 // (clipped to the shape) by the svg renderer.
 //
@@ -28,7 +29,7 @@ import (
 //
 // Returns nil on any failure so the svg renderer can fall back to the
 // first stop color.
-func rasterizeSVGGradient(node *svg.Node, bbox svg.BBox) *folioimage.Image {
+func rasterizeSVGGradient(node *svg.Node, bbox svg.BBox) *quartoimage.Image {
 	if bbox.W <= 0 || bbox.H <= 0 {
 		return nil
 	}
@@ -73,7 +74,7 @@ func rasterizeSVGGradient(node *svg.Node, bbox svg.BBox) *folioimage.Image {
 	if err := png.Encode(&buf, rgba); err != nil {
 		return nil
 	}
-	img, err := folioimage.NewPNG(buf.Bytes())
+	img, err := quartoimage.NewPNG(buf.Bytes())
 	if err != nil {
 		return nil
 	}

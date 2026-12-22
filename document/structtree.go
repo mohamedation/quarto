@@ -1,9 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
 
-import "github.com/carlos7ags/folio/core"
+import "github.com/mohamedation/quarto/core"
 
 // StructTag is a standard PDF structure type (ISO 32000 §14.8.4).
 type StructTag string

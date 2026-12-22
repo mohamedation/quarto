@@ -1,9 +1,9 @@
-# Folio CSS support
+# Quarto CSS support
 
 > Auto-generated from `html/css_props.go`, `html/css.go`, `html/css_selectors.go`, and the function parsers in `html/`. Do not edit by hand.
 > Run `go generate ./html/...` to regenerate after changing the registry.
 
-Folio's HTML-to-PDF converter recognizes the CSS properties listed below.
+Quarto's HTML-to-PDF converter recognizes the CSS properties listed below.
 Properties not in this document are silently ignored at render time.
 
 ## How to read this document
@@ -17,7 +17,7 @@ length value (e.g. `12px`, `1em`, `0.5in`); `<color>` means any
 supported color form (named, hex, rgb/rgba, hsl/hsla, cmyk); and so on.
 See [Value-form glossary](#value-form-glossary) below for the full list.
 
-If you don't see a property here, Folio's parser silently ignores it
+If you don't see a property here, Quarto's parser silently ignores it
 at render time — there is no warning. Use
 [`html.Options.StrictAssets`](../html) to escalate certain asset failures,
 but unknown CSS properties are always silent.
@@ -53,7 +53,7 @@ Angle-bracket placeholders used in the per-property tables below.
 | `<number>` | A unitless real number, e.g. `1.5`, `0.7`, `-2`. |
 | `<integer>` | A whole number, e.g. `0`, `5`, `-1`. Range constraints (e.g. `<integer 1..6>`) are listed in the per-property table. |
 | `<string>` | A quoted text literal, e.g. `"My Title"` or `'caption'`. |
-| `<color>` | Any of: `<named>` (`red`, `transparent`), `<hex>` (`#abc`, `#aabbcc`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `cmyk()`. Folio renders sRGB only — `oklch()` and `color-mix()` are not supported. |
+| `<color>` | Any of: `<named>` (`red`, `transparent`), `<hex>` (`#abc`, `#aabbcc`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `cmyk()`. Quarto renders sRGB only — `oklch()` and `color-mix()` are not supported. |
 | `<named>`, `<hex>` | Component forms of `<color>`: `<named>` is a CSS named color (`red`, `aliceblue`, etc.); `<hex>` is `#RGB`, `#RGBA`, `#RRGGBB`, or `#RRGGBBAA`. |
 | `<line-width>` | A `<length>` or one of the keywords `thin`, `medium`, `thick`. Used in border/outline shorthands. |
 | `<line-style>` | One of `solid`, `dashed`, `dotted`, `double`, `none`. |
@@ -84,7 +84,7 @@ Angle-bracket placeholders used in the per-property tables below.
 `justify-content`, `align-items`, `align-self`, and `align-content` are
 listed under Flexbox or Grid in the per-category tables for grouping,
 but per CSS Box Alignment Level 3 they apply to BOTH flex and grid
-containers. Folio honors them in either context.
+containers. Quarto honors them in either context.
 
 Similarly, `gap` (and its alias `grid-gap`) is grouped under Grid but
 also takes effect on flex containers as the gap between items.
@@ -292,7 +292,7 @@ also takes effect on flex containers as the gap between items.
 | Property | Aliases | Accepted values | Notes |
 |---|---|---|---|
 | `bookmark-label` | — | `<string>`, `content()`, `attr(<identifier>)` | content() and attr() are resolved at element-conversion time. |
-| `bookmark-level` | — | `<integer 1..6>`, `none` | Per CSS GCPM. Levels are clamped to Folio's H1-H6 range. |
+| `bookmark-level` | — | `<integer 1..6>`, `none` | Per CSS GCPM. Levels are clamped to Quarto's H1-H6 range. |
 | `bookmark-state` | — | `open`, `closed` | — |
 | `counter-increment` | — | `<identifier> [<integer>]+` | — |
 | `counter-reset` | — | `<identifier> [<integer>]+` | — |
@@ -300,7 +300,7 @@ also takes effect on flex containers as the gap between items.
 
 ## Selectors
 
-CSS selectors recognized by Folio's stylesheet parser. Selectors not
+CSS selectors recognized by Quarto's stylesheet parser. Selectors not
 listed here are silently dropped at parse time — the rule's declarations
 never apply to any element.
 
@@ -372,15 +372,15 @@ The double-colon form is required — single-colon legacy forms (`:before`, `:af
 
 ## At-rules
 
-CSS at-rules recognized by Folio's stylesheet parser. Anything not listed here
+CSS at-rules recognized by Quarto's stylesheet parser. Anything not listed here
 is silently dropped during parsing — there is no warning.
 
 | Rule | Selectors / context | Notes |
 |---|---|---|
-| `@font-face` | — | Declares a custom font face. Recognized descriptors: `font-family`, `src`, `font-weight`, `font-style`. The `format()` annotation in `src` is advisory; Folio inspects the URL contents to determine format (WOFF1, TTF, TTC). WOFF2 is not supported. |
+| `@font-face` | — | Declares a custom font face. Recognized descriptors: `font-family`, `src`, `font-weight`, `font-style`. The `format()` annotation in `src` is advisory; Quarto inspects the URL contents to determine format (WOFF1, TTF, TTC). WOFF2 is not supported. |
 | `@page` | `:first`, `:left`, `:right`, no selector | Page-level styling: page size, margins, and nested margin boxes. Pseudo-selectors target the first page or left/right pages in a duplex flow. |
 | `@page` margin boxes | `@top-left`, `@top-center`, `@top-right`, `@bottom-left`, `@bottom-center`, `@bottom-right` | Running headers/footers, declared inside an `@page` block. Populate via static `content`, `string()`, or `counter(page)`. The four corner boxes (`@top-left-corner`, etc.) and the `@left-*` / `@right-*` boxes are not interpreted. |
-| `@supports` | `(<property>: <value>)`, `not (...)`, `and`, `or` | Feature query. Inner rules are parsed only if the condition evaluates true against Folio's actual support — useful for shipping fallbacks alongside Folio-specific styling. |
+| `@supports` | `(<property>: <value>)`, `not (...)`, `and`, `or` | Feature query. Inner rules are parsed only if the condition evaluates true against Quarto's actual support — useful for shipping fallbacks alongside Quarto-specific styling. |
 | `@media print` | — | Treated as unconditional (PDF is a print medium). Inner rules are parsed as if at the top level. Other `@media` queries are silently discarded; see below. |
 
 ### Silently ignored at-rules
@@ -399,14 +399,14 @@ these produce a warning — the rule and its body are dropped during parsing.
 
 ## Functions
 
-CSS functional values recognized by Folio's parsers, grouped by category.
+CSS functional values recognized by Quarto's parsers, grouped by category.
 Functions not listed here pass through as opaque text and almost always
 cause the containing declaration to be discarded.
 
 ### Math
 
 Accepted everywhere a `<length>` or `<percentage>` is expected.
-Folio's parser preserves these as single tokens through shorthand splitting,
+Quarto's parser preserves these as single tokens through shorthand splitting,
 so they survive inside `margin`, `padding`, `flex`, `transform()`, etc.
 
 | Function | Notes |
@@ -428,7 +428,7 @@ Accepted everywhere a `<color>` is expected. Output is sRGB regardless of input 
 | `rgba()` | `rgba(R, G, B, A)`. Alpha is 0-1 or 0-100%. |
 | `hsl()` | `hsl(H, S%, L%)`. Hue in degrees. |
 | `hsla()` | `hsla(H, S%, L%, A)`. |
-| `cmyk()` / `device-cmyk()` | `cmyk(C, M, Y, K)` with components as 0-1 or 0-100%. Folio converts to sRGB for raster compositing; the original CMYK is preserved in the PDF color space for print pipelines. |
+| `cmyk()` / `device-cmyk()` | `cmyk(C, M, Y, K)` with components as 0-1 or 0-100%. Quarto converts to sRGB for raster compositing; the original CMYK is preserved in the PDF color space for print pipelines. |
 
 Known unsupported color functions: `oklch()`, `oklab()`, `lch()`, `lab()`, `color-mix()`, `color()` — see [Known unsupported features](#known-unsupported-features) for workarounds.
 
@@ -477,32 +477,32 @@ Used in `transform`. Multiple functions compose in the listed order.
 | `skewX()` | Single `<angle>` argument. |
 | `skewY()` | Single `<angle>` argument. |
 
-Known unsupported: `matrix()`, `matrix3d()`, `translate3d()`, `rotate3d()`, `scale3d()`, `perspective()` — Folio renders 2D only.
+Known unsupported: `matrix()`, `matrix3d()`, `translate3d()`, `rotate3d()`, `scale3d()`, `perspective()` — Quarto renders 2D only.
 
 ### Other
 
 | Function | Notes |
 |---|---|
-| `url()` | Used in `background-image`, `@font-face` `src`, and asset references. Resolves through Folio's asset loader (BaseFS or HTTP via Client, subject to `Options.URLPolicy`). |
+| `url()` | Used in `background-image`, `@font-face` `src`, and asset references. Resolves through Quarto's asset loader (BaseFS or HTTP via Client, subject to `Options.URLPolicy`). |
 
 ## Known unsupported features
 
-These properties / values are commonly requested but NOT recognized by Folio.
-Folio silently ignores unknown property names, so a stylesheet that uses
+These properties / values are commonly requested but NOT recognized by Quarto.
+Quarto silently ignores unknown property names, so a stylesheet that uses
 any of these will render — just without the styling those declarations
 would have applied in a browser.
 
 | Feature | Why | Workaround |
 |---|---|---|
-| `oklch()`, `oklab()`, `lch()`, `lab()` color | Folio renders sRGB only; no ICC profile support. | Precompute the sRGB equivalent and use `#hex` or `rgb()`. |
-| `color-mix()` | Folio's parser doesn't expand the function. | Precompute the mixed color, or assign it to a CSS variable: `--btn-tint: #c44;`. |
+| `oklch()`, `oklab()`, `lch()`, `lab()` color | Quarto renders sRGB only; no ICC profile support. | Precompute the sRGB equivalent and use `#hex` or `rgb()`. |
+| `color-mix()` | Quarto's parser doesn't expand the function. | Precompute the mixed color, or assign it to a CSS variable: `--btn-tint: #c44;`. |
 | `-webkit-line-clamp` / `line-clamp` | PDFs are paginated, not scrollable; the property has no analogue. | Truncate before HTML emission, or use `layout.Paragraph.SplitAfterLine` for first-N-lines-plus-appendix flows. |
 | `text-wrap: pretty` / `text-wrap: balance` | Browser-only line-break heuristic; cosmetic. | Render without it. |
 | `filter`, `backdrop-filter`, `mix-blend-mode` | PDF lacks an analogue for screen-compositing. | Pre-bake effects into images. |
 | `:hover`, `:focus`, `:active` | PDF has no interaction state. | Style the static state directly. |
-| Custom HTML elements / Web Components | Folio's HTML parser handles a fixed element set. | Pre-render to a known element (`<div>` / `<span>`) before passing to Folio. |
+| Custom HTML elements / Web Components | Quarto's HTML parser handles a fixed element set. | Pre-render to a known element (`<div>` / `<span>`) before passing to Quarto. |
 | `position: sticky` | Has no analogue in paginated layout. | Use `@page` running headers/footers via margin boxes. |
-| ICC profiles for color management | Folio is sRGB-only. | Use sRGB-correct hex values; convert assets to sRGB before embedding. |
+| ICC profiles for color management | Quarto is sRGB-only. | Use sRGB-correct hex values; convert assets to sRGB before embedding. |
 
 ## Adding a new CSS property
 

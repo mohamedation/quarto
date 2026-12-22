@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,22 +14,22 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/forms"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/forms"
 )
 
-// folio_form_new creates a new empty AcroForm and returns its handle.
+// quarto_form_new creates a new empty AcroForm and returns its handle.
 //
-//export folio_form_new
-func folio_form_new() C.uint64_t {
+//export quarto_form_new
+func quarto_form_new() C.uint64_t {
 	return C.uint64_t(ht.store(forms.NewAcroForm()))
 }
 
-// folio_form_add_text_field adds a text input field to the form at the given rectangle and page.
+// quarto_form_add_text_field adds a text input field to the form at the given rectangle and page.
 //
-//export folio_form_add_text_field
-func folio_form_add_text_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
+//export quarto_form_add_text_field
+func quarto_form_add_text_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -38,10 +39,10 @@ func folio_form_add_text_field(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.
 	return errOK
 }
 
-// folio_form_add_checkbox adds a checkbox field to the form at the given rectangle and page.
+// quarto_form_add_checkbox adds a checkbox field to the form at the given rectangle and page.
 //
-//export folio_form_add_checkbox
-func folio_form_add_checkbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, checked C.int32_t) C.int32_t {
+//export quarto_form_add_checkbox
+func quarto_form_add_checkbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, checked C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -51,10 +52,10 @@ func folio_form_add_checkbox(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.do
 	return errOK
 }
 
-// folio_form_add_dropdown adds a dropdown (choice) field to the form with the given options.
+// quarto_form_add_dropdown adds a dropdown (choice) field to the form with the given options.
 //
-//export folio_form_add_dropdown
-func folio_form_add_dropdown(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, options **C.char, optCount C.int32_t) C.int32_t {
+//export quarto_form_add_dropdown
+func quarto_form_add_dropdown(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t, options **C.char, optCount C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -76,10 +77,10 @@ func folio_form_add_dropdown(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.do
 	return errOK
 }
 
-// folio_form_add_signature adds a digital signature field to the form at the given rectangle and page.
+// quarto_form_add_signature adds a digital signature field to the form at the given rectangle and page.
 //
-//export folio_form_add_signature
-func folio_form_add_signature(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
+//export quarto_form_add_signature
+func quarto_form_add_signature(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.double, pageIndex C.int32_t) C.int32_t {
 	af, errCode := loadForm(formH)
 	if errCode != errOK {
 		return errCode
@@ -89,10 +90,10 @@ func folio_form_add_signature(formH C.uint64_t, name *C.char, x1, y1, x2, y2 C.d
 	return errOK
 }
 
-// folio_document_set_form attaches an AcroForm to the document.
+// quarto_document_set_form attaches an AcroForm to the document.
 //
-//export folio_document_set_form
-func folio_document_set_form(docH C.uint64_t, formH C.uint64_t) C.int32_t {
+//export quarto_document_set_form
+func quarto_document_set_form(docH C.uint64_t, formH C.uint64_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -105,17 +106,17 @@ func folio_document_set_form(docH C.uint64_t, formH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_form_free removes a form handle from the handle table.
+// quarto_form_free removes a form handle from the handle table.
 //
-//export folio_form_free
-func folio_form_free(formH C.uint64_t) {
+//export quarto_form_free
+func quarto_form_free(formH C.uint64_t) {
 	ht.delete(uint64(formH))
 }
 
-// folio_document_set_tagged enables or disables tagged PDF (accessibility) output.
+// quarto_document_set_tagged enables or disables tagged PDF (accessibility) output.
 //
-//export folio_document_set_tagged
-func folio_document_set_tagged(docH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_document_set_tagged
+func quarto_document_set_tagged(docH C.uint64_t, enabled C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -124,10 +125,10 @@ func folio_document_set_tagged(docH C.uint64_t, enabled C.int32_t) C.int32_t {
 	return errOK
 }
 
-// folio_document_set_pdfa configures PDF/A conformance at the specified level.
+// quarto_document_set_pdfa configures PDF/A conformance at the specified level.
 //
-//export folio_document_set_pdfa
-func folio_document_set_pdfa(docH C.uint64_t, level C.int32_t) C.int32_t {
+//export quarto_document_set_pdfa
+func quarto_document_set_pdfa(docH C.uint64_t, level C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -136,10 +137,10 @@ func folio_document_set_pdfa(docH C.uint64_t, level C.int32_t) C.int32_t {
 	return errOK
 }
 
-// folio_document_set_encryption configures PDF encryption with user/owner passwords and an algorithm.
+// quarto_document_set_encryption configures PDF encryption with user/owner passwords and an algorithm.
 //
-//export folio_document_set_encryption
-func folio_document_set_encryption(docH C.uint64_t, userPw, ownerPw *C.char, algorithm C.int32_t) C.int32_t {
+//export quarto_document_set_encryption
+func quarto_document_set_encryption(docH C.uint64_t, userPw, ownerPw *C.char, algorithm C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -152,11 +153,11 @@ func folio_document_set_encryption(docH C.uint64_t, userPw, ownerPw *C.char, alg
 	return errOK
 }
 
-// folio_document_set_encryption_with_permissions configures PDF encryption with permissions.
-// permissions is a bitmask of FOLIO_PERM_* flags.
+// quarto_document_set_encryption_with_permissions configures PDF encryption with permissions.
+// permissions is a bitmask of QUARTO_PERM_* flags.
 //
-//export folio_document_set_encryption_with_permissions
-func folio_document_set_encryption_with_permissions(docH C.uint64_t, userPw, ownerPw *C.char, algorithm, permissions C.int32_t) C.int32_t {
+//export quarto_document_set_encryption_with_permissions
+func quarto_document_set_encryption_with_permissions(docH C.uint64_t, userPw, ownerPw *C.char, algorithm, permissions C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -170,10 +171,10 @@ func folio_document_set_encryption_with_permissions(docH C.uint64_t, userPw, own
 	return errOK
 }
 
-// folio_document_set_auto_bookmarks enables or disables automatic bookmark generation from headings.
+// quarto_document_set_auto_bookmarks enables or disables automatic bookmark generation from headings.
 //
-//export folio_document_set_auto_bookmarks
-func folio_document_set_auto_bookmarks(docH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_document_set_auto_bookmarks
+func quarto_document_set_auto_bookmarks(docH C.uint64_t, enabled C.int32_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode

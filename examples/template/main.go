@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Example: render a Go html/template to PDF using the tmpl package.
@@ -9,7 +10,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/carlos7ags/folio/tmpl"
+	"github.com/mohamedation/quarto/tmpl"
 )
 
 const invoiceTemplate = `<!DOCTYPE html>

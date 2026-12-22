@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -14,13 +15,13 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
-// folio_reader_open opens an existing PDF file for reading and returns a reader handle.
+// quarto_reader_open opens an existing PDF file for reading and returns a reader handle.
 //
-//export folio_reader_open
-func folio_reader_open(path *C.char) C.uint64_t {
+//export quarto_reader_open
+func quarto_reader_open(path *C.char) C.uint64_t {
 	r, err := reader.Load(C.GoString(path))
 	if err != nil {
 		setLastError(err.Error())
@@ -29,10 +30,10 @@ func folio_reader_open(path *C.char) C.uint64_t {
 	return C.uint64_t(ht.store(r))
 }
 
-// folio_reader_parse parses a PDF from in-memory bytes and returns a reader handle.
+// quarto_reader_parse parses a PDF from in-memory bytes and returns a reader handle.
 //
-//export folio_reader_parse
-func folio_reader_parse(data unsafe.Pointer, length C.int32_t) C.uint64_t {
+//export quarto_reader_parse
+func quarto_reader_parse(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	if data == nil || length <= 0 {
 		setLastError("invalid PDF data")
 		return 0
@@ -46,10 +47,10 @@ func folio_reader_parse(data unsafe.Pointer, length C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(r))
 }
 
-// folio_reader_page_count returns the number of pages in the PDF.
+// quarto_reader_page_count returns the number of pages in the PDF.
 //
-//export folio_reader_page_count
-func folio_reader_page_count(rH C.uint64_t) C.int32_t {
+//export quarto_reader_page_count
+func quarto_reader_page_count(rH C.uint64_t) C.int32_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -57,10 +58,10 @@ func folio_reader_page_count(rH C.uint64_t) C.int32_t {
 	return C.int32_t(r.PageCount())
 }
 
-// folio_reader_version returns the PDF version string as a buffer handle.
+// quarto_reader_version returns the PDF version string as a buffer handle.
 //
-//export folio_reader_version
-func folio_reader_version(rH C.uint64_t) C.uint64_t {
+//export quarto_reader_version
+func quarto_reader_version(rH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -68,10 +69,10 @@ func folio_reader_version(rH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(r.Version()))))
 }
 
-// folio_reader_info_title returns the PDF document title as a buffer handle.
+// quarto_reader_info_title returns the PDF document title as a buffer handle.
 //
-//export folio_reader_info_title
-func folio_reader_info_title(rH C.uint64_t) C.uint64_t {
+//export quarto_reader_info_title
+func quarto_reader_info_title(rH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -80,10 +81,10 @@ func folio_reader_info_title(rH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(title))))
 }
 
-// folio_reader_info_author returns the PDF document author as a buffer handle.
+// quarto_reader_info_author returns the PDF document author as a buffer handle.
 //
-//export folio_reader_info_author
-func folio_reader_info_author(rH C.uint64_t) C.uint64_t {
+//export quarto_reader_info_author
+func quarto_reader_info_author(rH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -92,10 +93,10 @@ func folio_reader_info_author(rH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(author))))
 }
 
-// folio_reader_extract_text extracts the text content of a page as a buffer handle.
+// quarto_reader_extract_text extracts the text content of a page as a buffer handle.
 //
-//export folio_reader_extract_text
-func folio_reader_extract_text(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
+//export quarto_reader_extract_text
+func quarto_reader_extract_text(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -113,10 +114,10 @@ func folio_reader_extract_text(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer([]byte(text))))
 }
 
-// folio_reader_page_width returns the width of a page in points.
+// quarto_reader_page_width returns the width of a page in points.
 //
-//export folio_reader_page_width
-func folio_reader_page_width(rH C.uint64_t, pageIndex C.int32_t) C.double {
+//export quarto_reader_page_width
+func quarto_reader_page_width(rH C.uint64_t, pageIndex C.int32_t) C.double {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -128,10 +129,10 @@ func folio_reader_page_width(rH C.uint64_t, pageIndex C.int32_t) C.double {
 	return C.double(page.Width)
 }
 
-// folio_reader_page_height returns the height of a page in points.
+// quarto_reader_page_height returns the height of a page in points.
 //
-//export folio_reader_page_height
-func folio_reader_page_height(rH C.uint64_t, pageIndex C.int32_t) C.double {
+//export quarto_reader_page_height
+func quarto_reader_page_height(rH C.uint64_t, pageIndex C.int32_t) C.double {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -143,10 +144,10 @@ func folio_reader_page_height(rH C.uint64_t, pageIndex C.int32_t) C.double {
 	return C.double(page.Height)
 }
 
-// folio_reader_text_spans extracts text spans with positions as a JSON buffer.
+// quarto_reader_text_spans extracts text spans with positions as a JSON buffer.
 //
-//export folio_reader_text_spans
-func folio_reader_text_spans(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
+//export quarto_reader_text_spans
+func quarto_reader_text_spans(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -169,10 +170,10 @@ func folio_reader_text_spans(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(data)))
 }
 
-// folio_reader_images extracts image references with positions as a JSON buffer.
+// quarto_reader_images extracts image references with positions as a JSON buffer.
 //
-//export folio_reader_images
-func folio_reader_images(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
+//export quarto_reader_images
+func quarto_reader_images(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -195,10 +196,10 @@ func folio_reader_images(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(data)))
 }
 
-// folio_reader_paths extracts graphics path operations as a JSON buffer.
+// quarto_reader_paths extracts graphics path operations as a JSON buffer.
 //
-//export folio_reader_paths
-func folio_reader_paths(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
+//export quarto_reader_paths
+func quarto_reader_paths(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -221,10 +222,10 @@ func folio_reader_paths(rH C.uint64_t, pageIndex C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(data)))
 }
 
-// folio_reader_free removes a reader handle from the handle table.
+// quarto_reader_free removes a reader handle from the handle table.
 //
-//export folio_reader_free
-func folio_reader_free(rH C.uint64_t) {
+//export quarto_reader_free
+func quarto_reader_free(rH C.uint64_t) {
 	ht.delete(uint64(rH))
 }
 

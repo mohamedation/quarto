@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package svg
@@ -7,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/internal/cssunit"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/internal/cssunit"
 )
 
 // RenderOptions configures SVG rendering into a PDF content stream.
@@ -32,7 +33,7 @@ type RenderOptions struct {
 	// return the PDF XObject resource name (e.g. "Im3") and the image's
 	// intrinsic pixel dimensions. An empty name causes the element to be
 	// skipped. If nil, <image> elements are skipped. Keeping decoding out of
-	// the svg package avoids coupling it to the folio/image package.
+	// the svg package avoids coupling it to the quarto/image package.
 	RegisterImage func(href string) (name string, intrinsicW, intrinsicH float64)
 
 	// RegisterGradient is called when a shape's fill or stroke references a

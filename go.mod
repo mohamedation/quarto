@@ -1,4 +1,4 @@
-module github.com/carlos7ags/folio
+module github.com/mohamedation/quarto
 
 go 1.26.0
 

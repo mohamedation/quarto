@@ -1,12 +1,13 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Package folio is the root façade for the Folio PDF toolkit. It re-exports
+// Package quarto is the root façade for the Quarto PDF toolkit. It re-exports
 // the most commonly used types and constructors from the document package so
 // callers can depend on a single stable import path for the common
 // "build a document, then write it" flow:
 //
-//	doc := folio.NewDocument(folio.PageSizeA4)
+//	doc := quarto.NewDocument(quarto.PageSizeA4)
 //	// ... add content ...
 //	_, err := doc.WriteTo(w)
 //
@@ -17,11 +18,11 @@
 //
 // This façade intentionally covers only the document-construction surface.
 // Specialized APIs keep their own packages: HTML conversion in
-// github.com/carlos7ags/folio/html, the layout engine in .../layout, and
+// github.com/mohamedation/quarto/html, the layout engine in .../layout, and
 // font handling in .../font. Reach for those subpackages directly.
-package folio
+package quarto
 
-import "github.com/carlos7ags/folio/document"
+import "github.com/mohamedation/quarto/document"
 
 // Core document types, re-exported as aliases from the document package.
 type (

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -6,7 +7,7 @@ package document
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // defaultObjectStreamCapacity is the cap on the number of objects packed
@@ -253,7 +254,7 @@ func (w *Writer) writeXRefStreamWithObjStms(cw *countingWriter, opts WriteOption
 // a later commit once the rest of the optimizer is in place and we
 // have broader reader-compatibility coverage.
 //
-// The /Length-of-a-stream rule is enforced implicitly: folio always
+// The /Length-of-a-stream rule is enforced implicitly: quarto always
 // inlines /Length as a direct integer (core/stream.go), so no indirect
 // object ever serves as a /Length value. TestStreamLengthIsDirect in
 // the core package pins this invariant; a future refactor that switches

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package barcode
@@ -77,7 +78,7 @@ func TestQRByteModeECI(t *testing.T) {
 		data    string
 		wantECI bool
 	}{
-		{"https://example.com/folio", false}, // ASCII byte mode, no ECI
+		{"https://example.com/quarto", false}, // ASCII byte mode, no ECI
 		{"Hello, World!", false},
 		{"Café", true}, // non-ASCII, declared UTF-8
 		{"naïve résumé", true},

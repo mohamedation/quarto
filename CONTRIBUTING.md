@@ -1,6 +1,6 @@
-# Contributing to Folio
+# Contributing to Quarto
 
-Thank you for your interest in contributing to Folio! This document covers the workflow and guidelines for contributing.
+Thank you for your interest in contributing to Quarto! This document covers the workflow and guidelines for contributing.
 
 ## Development Workflow
 
@@ -53,7 +53,7 @@ This runs formatting checks, `go vet`, and the full test suite.
 
 ### Clean Room Policy
 
-Folio is licensed under Apache 2.0 and developed independently. Do **not** reference, port, or adapt code from other PDF libraries. All contributions must be original work.
+Quarto is licensed under Apache 2.0 and developed independently. Do **not** reference, port, or adapt code from other PDF libraries. All contributions must be original work.
 
 ## Reporting Issues
 

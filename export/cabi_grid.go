@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,16 +14,16 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-//export folio_grid_new
-func folio_grid_new() C.uint64_t {
+//export quarto_grid_new
+func quarto_grid_new() C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewGrid()))
 }
 
-//export folio_grid_add_child
-func folio_grid_add_child(gridH C.uint64_t, elemH C.uint64_t) C.int32_t {
+//export quarto_grid_add_child
+func quarto_grid_add_child(gridH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -41,12 +42,12 @@ func folio_grid_add_child(gridH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_grid_set_template_columns sets column tracks.
+// quarto_grid_set_template_columns sets column tracks.
 // types and values are parallel arrays of length count.
 // Types: 0=px, 1=percent, 2=fr, 3=auto.
 //
-//export folio_grid_set_template_columns
-func folio_grid_set_template_columns(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
+//export quarto_grid_set_template_columns
+func quarto_grid_set_template_columns(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -60,8 +61,8 @@ func folio_grid_set_template_columns(gridH C.uint64_t, types *C.int32_t, values 
 	return errOK
 }
 
-//export folio_grid_set_template_rows
-func folio_grid_set_template_rows(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
+//export quarto_grid_set_template_rows
+func quarto_grid_set_template_rows(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -75,8 +76,8 @@ func folio_grid_set_template_rows(gridH C.uint64_t, types *C.int32_t, values *C.
 	return errOK
 }
 
-//export folio_grid_set_auto_rows
-func folio_grid_set_auto_rows(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
+//export quarto_grid_set_auto_rows
+func quarto_grid_set_auto_rows(gridH C.uint64_t, types *C.int32_t, values *C.double, count C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -90,8 +91,8 @@ func folio_grid_set_auto_rows(gridH C.uint64_t, types *C.int32_t, values *C.doub
 	return errOK
 }
 
-//export folio_grid_set_gap
-func folio_grid_set_gap(gridH C.uint64_t, rowGap, colGap C.double) C.int32_t {
+//export quarto_grid_set_gap
+func quarto_grid_set_gap(gridH C.uint64_t, rowGap, colGap C.double) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -100,8 +101,8 @@ func folio_grid_set_gap(gridH C.uint64_t, rowGap, colGap C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_placement
-func folio_grid_set_placement(gridH C.uint64_t, childIndex C.int32_t,
+//export quarto_grid_set_placement
+func quarto_grid_set_placement(gridH C.uint64_t, childIndex C.int32_t,
 	colStart, colEnd, rowStart, rowEnd C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
@@ -114,8 +115,8 @@ func folio_grid_set_placement(gridH C.uint64_t, childIndex C.int32_t,
 	return errOK
 }
 
-//export folio_grid_set_padding
-func folio_grid_set_padding(gridH C.uint64_t, padding C.double) C.int32_t {
+//export quarto_grid_set_padding
+func quarto_grid_set_padding(gridH C.uint64_t, padding C.double) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -124,8 +125,8 @@ func folio_grid_set_padding(gridH C.uint64_t, padding C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_background
-func folio_grid_set_background(gridH C.uint64_t, r, g2, b C.double) C.int32_t {
+//export quarto_grid_set_background
+func quarto_grid_set_background(gridH C.uint64_t, r, g2, b C.double) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -134,8 +135,8 @@ func folio_grid_set_background(gridH C.uint64_t, r, g2, b C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_justify_items
-func folio_grid_set_justify_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_grid_set_justify_items
+func quarto_grid_set_justify_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -144,8 +145,8 @@ func folio_grid_set_justify_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_align_items
-func folio_grid_set_align_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_grid_set_align_items
+func quarto_grid_set_align_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -154,8 +155,8 @@ func folio_grid_set_align_items(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_justify_content
-func folio_grid_set_justify_content(gridH C.uint64_t, justify C.int32_t) C.int32_t {
+//export quarto_grid_set_justify_content
+func quarto_grid_set_justify_content(gridH C.uint64_t, justify C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -164,8 +165,8 @@ func folio_grid_set_justify_content(gridH C.uint64_t, justify C.int32_t) C.int32
 	return errOK
 }
 
-//export folio_grid_set_align_content
-func folio_grid_set_align_content(gridH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_grid_set_align_content
+func quarto_grid_set_align_content(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -174,8 +175,8 @@ func folio_grid_set_align_content(gridH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_space_before
-func folio_grid_set_space_before(gridH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_grid_set_space_before
+func quarto_grid_set_space_before(gridH C.uint64_t, pts C.double) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -184,8 +185,8 @@ func folio_grid_set_space_before(gridH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_set_space_after
-func folio_grid_set_space_after(gridH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_grid_set_space_after
+func quarto_grid_set_space_after(gridH C.uint64_t, pts C.double) C.int32_t {
 	g, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -194,8 +195,8 @@ func folio_grid_set_space_after(gridH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_grid_free
-func folio_grid_free(gridH C.uint64_t) {
+//export quarto_grid_free
+func quarto_grid_free(gridH C.uint64_t) {
 	ht.delete(uint64(gridH))
 }
 

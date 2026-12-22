@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -10,7 +11,7 @@ import "encoding/binary"
 // per Adobe Tech Note #5176 §9 Table 10). Only CID-keyed CFF v1 is
 // safe to embed under PDF's /CIDFontType0 + /CIDFontType0C path; plain
 // (name-keyed) CFF needs the /Type1C stream subtype and a non-composite
-// font dictionary, which Folio's embedder does not yet build.
+// font dictionary, which Quarto's embedder does not yet build.
 //
 // Returns false (with no error) for inputs that are too short, malformed,
 // CFF font collections (Top DICT INDEX count > 1), or simply not

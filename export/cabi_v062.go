@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,17 +14,17 @@ import (
 	"fmt"
 	"unsafe"
 
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/sign"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/sign"
 )
 
 // ── Document convenience ──────────────────────────────────────────
 
-// folio_document_to_bytes returns the document as a PDF buffer.
+// quarto_document_to_bytes returns the document as a PDF buffer.
 //
-//export folio_document_to_bytes
-func folio_document_to_bytes(docH C.uint64_t) C.uint64_t {
+//export quarto_document_to_bytes
+func quarto_document_to_bytes(docH C.uint64_t) C.uint64_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return 0
@@ -36,10 +37,10 @@ func folio_document_to_bytes(docH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(data)))
 }
 
-// folio_document_validate_pdfa validates the document against PDF/A requirements.
+// quarto_document_validate_pdfa validates the document against PDF/A requirements.
 //
-//export folio_document_validate_pdfa
-func folio_document_validate_pdfa(docH C.uint64_t) C.int32_t {
+//export quarto_document_validate_pdfa
+func quarto_document_validate_pdfa(docH C.uint64_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -52,8 +53,8 @@ func folio_document_validate_pdfa(docH C.uint64_t) C.int32_t {
 
 // ── Div extensions ────────────────────────────────────────────────
 
-//export folio_div_set_aspect_ratio
-func folio_div_set_aspect_ratio(divH C.uint64_t, ratio C.double) C.int32_t {
+//export quarto_div_set_aspect_ratio
+func quarto_div_set_aspect_ratio(divH C.uint64_t, ratio C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -62,8 +63,8 @@ func folio_div_set_aspect_ratio(divH C.uint64_t, ratio C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_keep_together
-func folio_div_set_keep_together(divH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_div_set_keep_together
+func quarto_div_set_keep_together(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -72,8 +73,8 @@ func folio_div_set_keep_together(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_border_radius_per_corner
-func folio_div_set_border_radius_per_corner(divH C.uint64_t, tl, tr, br, bl C.double) C.int32_t {
+//export quarto_div_set_border_radius_per_corner
+func quarto_div_set_border_radius_per_corner(divH C.uint64_t, tl, tr, br, bl C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -82,8 +83,8 @@ func folio_div_set_border_radius_per_corner(divH C.uint64_t, tl, tr, br, bl C.do
 	return errOK
 }
 
-//export folio_div_set_width_percent
-func folio_div_set_width_percent(divH C.uint64_t, pct C.double) C.int32_t {
+//export quarto_div_set_width_percent
+func quarto_div_set_width_percent(divH C.uint64_t, pct C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -92,8 +93,8 @@ func folio_div_set_width_percent(divH C.uint64_t, pct C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_hcenter
-func folio_div_set_hcenter(divH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_div_set_hcenter
+func quarto_div_set_hcenter(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -102,8 +103,8 @@ func folio_div_set_hcenter(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_hright
-func folio_div_set_hright(divH C.uint64_t, enabled C.int32_t) C.int32_t {
+//export quarto_div_set_hright
+func quarto_div_set_hright(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -112,8 +113,8 @@ func folio_div_set_hright(divH C.uint64_t, enabled C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_clear
-func folio_div_set_clear(divH C.uint64_t, value *C.char) C.int32_t {
+//export quarto_div_set_clear
+func quarto_div_set_clear(divH C.uint64_t, value *C.char) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -122,8 +123,8 @@ func folio_div_set_clear(divH C.uint64_t, value *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_div_set_outline
-func folio_div_set_outline(divH C.uint64_t, width C.double, style *C.char,
+//export quarto_div_set_outline
+func quarto_div_set_outline(divH C.uint64_t, width C.double, style *C.char,
 	r, g, b, offset C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
@@ -138,8 +139,8 @@ func folio_div_set_outline(divH C.uint64_t, width C.double, style *C.char,
 	return errOK
 }
 
-//export folio_div_add_box_shadow
-func folio_div_add_box_shadow(divH C.uint64_t,
+//export quarto_div_add_box_shadow
+func quarto_div_add_box_shadow(divH C.uint64_t,
 	offsetX, offsetY, blur, spread, r, g, b C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
@@ -157,8 +158,8 @@ func folio_div_add_box_shadow(divH C.uint64_t,
 
 // ── Cell extensions ───────────────────────────────────────────────
 
-//export folio_cell_set_border_radius
-func folio_cell_set_border_radius(cellH C.uint64_t, radius C.double) C.int32_t {
+//export quarto_cell_set_border_radius
+func quarto_cell_set_border_radius(cellH C.uint64_t, radius C.double) C.int32_t {
 	cell, errCode := loadCell(cellH)
 	if errCode != errOK {
 		return errCode
@@ -167,8 +168,8 @@ func folio_cell_set_border_radius(cellH C.uint64_t, radius C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_cell_set_border_radius_per_corner
-func folio_cell_set_border_radius_per_corner(cellH C.uint64_t, tl, tr, br, bl C.double) C.int32_t {
+//export quarto_cell_set_border_radius_per_corner
+func quarto_cell_set_border_radius_per_corner(cellH C.uint64_t, tl, tr, br, bl C.double) C.int32_t {
 	cell, errCode := loadCell(cellH)
 	if errCode != errOK {
 		return errCode
@@ -179,8 +180,8 @@ func folio_cell_set_border_radius_per_corner(cellH C.uint64_t, tl, tr, br, bl C.
 
 // ── Grid extensions ───────────────────────────────────────────────
 
-//export folio_grid_set_border
-func folio_grid_set_border(gridH C.uint64_t, width, cr, cg, cb C.double) C.int32_t {
+//export quarto_grid_set_border
+func quarto_grid_set_border(gridH C.uint64_t, width, cr, cg, cb C.double) C.int32_t {
 	gr, errCode := loadGrid(gridH)
 	if errCode != errOK {
 		return errCode
@@ -192,8 +193,8 @@ func folio_grid_set_border(gridH C.uint64_t, width, cr, cg, cb C.double) C.int32
 	return errOK
 }
 
-//export folio_grid_set_borders
-func folio_grid_set_borders(gridH C.uint64_t,
+//export quarto_grid_set_borders
+func quarto_grid_set_borders(gridH C.uint64_t,
 	topW, topR, topG, topB C.double,
 	rightW, rightR, rightG, rightB C.double,
 	bottomW, bottomR, bottomG, bottomB C.double,
@@ -211,8 +212,8 @@ func folio_grid_set_borders(gridH C.uint64_t,
 	return errOK
 }
 
-//export folio_grid_set_template_areas
-func folio_grid_set_template_areas(gridH C.uint64_t, rows **C.char,
+//export quarto_grid_set_template_areas
+func quarto_grid_set_template_areas(gridH C.uint64_t, rows **C.char,
 	cols *C.int32_t, rowCount C.int32_t) C.int32_t {
 	gr, errCode := loadGrid(gridH)
 	if errCode != errOK {
@@ -266,8 +267,8 @@ func splitAreaRow(s string, colCount int) []string {
 
 // ── Flex extensions ───────────────────────────────────────────────
 
-//export folio_flex_set_borders
-func folio_flex_set_borders(flexH C.uint64_t,
+//export quarto_flex_set_borders
+func quarto_flex_set_borders(flexH C.uint64_t,
 	topW, topR, topG, topB C.double,
 	rightW, rightR, rightG, rightB C.double,
 	bottomW, bottomR, bottomG, bottomB C.double,
@@ -285,8 +286,8 @@ func folio_flex_set_borders(flexH C.uint64_t,
 	return errOK
 }
 
-//export folio_flex_set_align_content
-func folio_flex_set_align_content(flexH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_flex_set_align_content
+func quarto_flex_set_align_content(flexH C.uint64_t, align C.int32_t) C.int32_t {
 	fl, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -297,8 +298,8 @@ func folio_flex_set_align_content(flexH C.uint64_t, align C.int32_t) C.int32_t {
 
 // ── Paragraph extensions ──────────────────────────────────────────
 
-//export folio_paragraph_set_text_align_last
-func folio_paragraph_set_text_align_last(pH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_paragraph_set_text_align_last
+func quarto_paragraph_set_text_align_last(pH C.uint64_t, align C.int32_t) C.int32_t {
 	p, errCode := loadParagraph(pH)
 	if errCode != errOK {
 		return errCode
@@ -309,8 +310,8 @@ func folio_paragraph_set_text_align_last(pH C.uint64_t, align C.int32_t) C.int32
 
 // ── Image element extensions ──────────────────────────────────────
 
-//export folio_image_element_set_object_fit
-func folio_image_element_set_object_fit(ieH C.uint64_t, fit *C.char) C.int32_t {
+//export quarto_image_element_set_object_fit
+func quarto_image_element_set_object_fit(ieH C.uint64_t, fit *C.char) C.int32_t {
 	v := ht.load(uint64(ieH))
 	if v == nil {
 		setLastError("invalid image element handle")
@@ -325,8 +326,8 @@ func folio_image_element_set_object_fit(ieH C.uint64_t, fit *C.char) C.int32_t {
 	return errOK
 }
 
-//export folio_image_element_set_object_position
-func folio_image_element_set_object_position(ieH C.uint64_t, pos *C.char) C.int32_t {
+//export quarto_image_element_set_object_position
+func quarto_image_element_set_object_position(ieH C.uint64_t, pos *C.char) C.int32_t {
 	v := ht.load(uint64(ieH))
 	if v == nil {
 		setLastError("invalid image element handle")
@@ -343,8 +344,8 @@ func folio_image_element_set_object_position(ieH C.uint64_t, pos *C.char) C.int3
 
 // ── TextRun background color (text highlight) ─────────────────────
 
-//export folio_run_list_last_set_background_color
-func folio_run_list_last_set_background_color(rlH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_run_list_last_set_background_color
+func quarto_run_list_last_set_background_color(rlH C.uint64_t, r, g, b C.double) C.int32_t {
 	rl, errCode := loadRunList(rlH)
 	if errCode != errOK {
 		return errCode
@@ -360,8 +361,8 @@ func folio_run_list_last_set_background_color(rlH C.uint64_t, r, g, b C.double) 
 
 // ── Signing: PKCS#12 support ──────────────────────────────────────
 
-//export folio_signer_new_pkcs12
-func folio_signer_new_pkcs12(data unsafe.Pointer, length C.int32_t, password *C.char) C.uint64_t {
+//export quarto_signer_new_pkcs12
+func quarto_signer_new_pkcs12(data unsafe.Pointer, length C.int32_t, password *C.char) C.uint64_t {
 	if data == nil || length <= 0 {
 		setLastError("invalid PKCS#12 data")
 		return 0
@@ -380,7 +381,7 @@ func folio_signer_new_pkcs12(data unsafe.Pointer, length C.int32_t, password *C.
 
 // ── HTML utility ──────────────────────────────────────────────────
 
-//export folio_html_parse_css_length
-func folio_html_parse_css_length(s *C.char, fontSize, relativeTo C.double) C.double {
-	return C.double(foliohtml.ParseCSSLength(C.GoString(s), float64(fontSize), float64(relativeTo)))
+//export quarto_html_parse_css_length
+func quarto_html_parse_css_length(s *C.char, fontSize, relativeTo C.double) C.double {
+	return C.double(quartohtml.ParseCSSLength(C.GoString(s), float64(fontSize), float64(relativeTo)))
 }

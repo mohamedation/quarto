@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -8,9 +9,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
 )
 
 const encryptedFixtureText = "Hello, encrypted world!"
@@ -50,7 +51,7 @@ func buildPlainFixture(t *testing.T) []byte {
 	return buf.Bytes()
 }
 
-// TestParseEncryptedRoundTrip generates encrypted PDFs with folio's own
+// TestParseEncryptedRoundTrip generates encrypted PDFs with quarto's own
 // writer and reads them back with the reader, checking that content
 // matches the unencrypted twin and that the correct password (user or
 // owner) is reported via [PdfReader.Access].

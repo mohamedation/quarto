@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -8,10 +9,10 @@ import (
 	"io"
 	"os"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
 )
 
 // Merge concatenates multiple PDFs into a single PDF.

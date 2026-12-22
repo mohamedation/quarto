@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -6,7 +7,7 @@ package html
 import (
 	"strings"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -151,7 +152,7 @@ func (c *converter) buildParagraphFromRuns(runs []layout.TextRun, style computed
 	// <div><b style="white-space:nowrap">token</b></div>). The block style
 	// covers the former; for the latter, treat the paragraph as nowrap when
 	// all of its text runs come from a nowrap context. (A paragraph mixing
-	// nowrap and wrapping runs keeps wrapping — folio's nowrap is a
+	// nowrap and wrapping runs keeps wrapping — quarto's nowrap is a
 	// paragraph-level flag, so per-run nowrap on part of a mixed line is a
 	// known limitation.) `pre` suppresses soft wrapping the same way;
 	// preserved newlines still force breaks.

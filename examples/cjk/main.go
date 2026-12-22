@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // CJK demonstrates PDF generation with Chinese, Japanese, and Korean text.
@@ -42,8 +43,8 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
 )
 
 func main() {
@@ -62,8 +63,8 @@ func main() {
 	}
 
 	doc := document.NewDocument(document.PageSizeLetter)
-	doc.Info.Title = "Folio CJK Text Layout"
-	doc.Info.Author = "Folio"
+	doc.Info.Title = "Quarto CJK Text Layout"
+	doc.Info.Author = "Quarto"
 
 	for _, e := range result.Elements {
 		doc.Add(e)
@@ -149,16 +150,16 @@ th { background: #e8e8e8; }
 </head>
 <body>
 
-<h1>CJK Text Layout in Folio</h1>
+<h1>CJK Text Layout in Quarto</h1>
 <p>
   This document demonstrates CJK (Chinese, Japanese, Korean) text rendering
-  and line-breaking behavior in the Folio PDF library.
+  and line-breaking behavior in the Quarto PDF library.
 </p>
 
 <!-- ===== Section 1: Chinese ===== -->
 <h2>1. Chinese (Simplified)</h2>
 <p>
-  Folio能够正确渲染中文文本。每个汉字都是一个独立的断行单元，
+  Quarto能够正确渲染中文文本。每个汉字都是一个独立的断行单元，
   使得文本能够在任意两个汉字之间自然换行，无需空格分隔。
   这是中文排版的基本要求。
 </p>
@@ -174,7 +175,7 @@ th { background: #e8e8e8; }
 <h2>2. Japanese</h2>
 <p>
   日本語のテキストはひらがな、カタカナ、漢字を組み合わせて使用します。
-  Folioはこれらすべての文字を正しく認識し、適切な位置で改行します。
+  Quartoはこれらすべての文字を正しく認識し、適切な位置で改行します。
 </p>
 
 <h3>Hiragana</h3>
@@ -245,11 +246,11 @@ th { background: #e8e8e8; }
 <h2>5. Mixed CJK and Latin Text</h2>
 <p>
   CJK text often contains embedded Latin words, numbers, and punctuation.
-  Folio handles transitions between scripts correctly.
+  Quarto handles transitions between scripts correctly.
 </p>
 
 <div class="medium">
-  Folio是一个用Go语言编写的PDF库。它支持HTML转换、数字签名、
+  Quarto是一个用Go语言编写的PDF库。它支持HTML转换、数字签名、
   PDF/A合规性等功能。版本号为v0.x，目标是达到v1.0稳定版本。
 </div>
 

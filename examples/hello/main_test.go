@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
 var examplePDFBytes = sync.OnceValue(func() []byte {
@@ -29,7 +30,7 @@ func examplePDFReader(t *testing.T) *reader.PdfReader {
 	return r
 }
 
-// TestHelloExampleProducesValidPDF is the smoke test for folio's
+// TestHelloExampleProducesValidPDF is the smoke test for quarto's
 // most-trivial example. The example only emits a heading and one
 // paragraph; the size floor is intentionally lower than larger
 // examples because there is genuinely less content to produce.
@@ -56,8 +57,8 @@ func TestHelloExampleMetadataInInfoDict(t *testing.T) {
 	if title != "Hello World" {
 		t.Errorf("/Info Title = %q, want %q", title, "Hello World")
 	}
-	if author != "Folio" {
-		t.Errorf("/Info Author = %q, want %q", author, "Folio")
+	if author != "Quarto" {
+		t.Errorf("/Info Author = %q, want %q", author, "Quarto")
 	}
 }
 
@@ -76,7 +77,7 @@ func TestHelloExampleHeadingAndParagraphContent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ExtractText: %v", err)
 	}
-	for _, want := range []string{"Hello, Folio!", "pure-Go library"} {
+	for _, want := range []string{"Hello, Quarto!", "pure-Go library"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("page text missing %q; extracted:\n%s", want, text)
 		}

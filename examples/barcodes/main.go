@@ -1,7 +1,8 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// Barcodes renders every barcode format Folio supports into a single PDF:
+// Barcodes renders every barcode format Quarto supports into a single PDF:
 // QR Code (at all four error-correction levels), Code 128, and EAN-13.
 // Each symbol is drawn as vector graphics, so it stays sharp at any zoom.
 //
@@ -17,15 +18,15 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/barcode"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/barcode"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 const (
-	qrPayload    = "https://github.com/carlos7ags/folio"
-	code128Data  = "FOLIO-2026"
+	qrPayload    = "https://github.com/mohamedation/quarto"
+	code128Data  = "QUARTO-2026"
 	ean13Data    = "5901234123457"
 	captionColor = 0.39 // gray
 )
@@ -44,11 +45,11 @@ func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.SetMargins(layout.Margins{Top: 64, Right: 64, Bottom: 64, Left: 64})
 	doc.Info.Title = "Barcodes"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewHeading("Barcodes", layout.H1))
 	doc.Add(layout.NewParagraph(
-		"Folio generates 1D and 2D barcodes as vector graphics rendered directly "+
+		"Quarto generates 1D and 2D barcodes as vector graphics rendered directly "+
 			"into the PDF content stream. Scan any symbol below to verify it decodes "+
 			"to the value printed beneath it.",
 		font.Helvetica, 11,

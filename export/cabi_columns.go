@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,11 +14,11 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-//export folio_columns_new
-func folio_columns_new(cols C.int32_t) C.uint64_t {
+//export quarto_columns_new
+func quarto_columns_new(cols C.int32_t) C.uint64_t {
 	if cols < 1 {
 		setLastError("columns must be >= 1")
 		return 0
@@ -25,8 +26,8 @@ func folio_columns_new(cols C.int32_t) C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewColumns(int(cols))))
 }
 
-//export folio_columns_set_gap
-func folio_columns_set_gap(colsH C.uint64_t, gap C.double) C.int32_t {
+//export quarto_columns_set_gap
+func quarto_columns_set_gap(colsH C.uint64_t, gap C.double) C.int32_t {
 	c, errCode := loadColumns(colsH)
 	if errCode != errOK {
 		return errCode
@@ -35,8 +36,8 @@ func folio_columns_set_gap(colsH C.uint64_t, gap C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_columns_set_widths
-func folio_columns_set_widths(colsH C.uint64_t, widths *C.double, count C.int32_t) C.int32_t {
+//export quarto_columns_set_widths
+func quarto_columns_set_widths(colsH C.uint64_t, widths *C.double, count C.int32_t) C.int32_t {
 	c, errCode := loadColumns(colsH)
 	if errCode != errOK {
 		return errCode
@@ -54,8 +55,8 @@ func folio_columns_set_widths(colsH C.uint64_t, widths *C.double, count C.int32_
 	return errOK
 }
 
-//export folio_columns_add
-func folio_columns_add(colsH C.uint64_t, colIndex C.int32_t, elemH C.uint64_t) C.int32_t {
+//export quarto_columns_add
+func quarto_columns_add(colsH C.uint64_t, colIndex C.int32_t, elemH C.uint64_t) C.int32_t {
 	c, errCode := loadColumns(colsH)
 	if errCode != errOK {
 		return errCode
@@ -74,14 +75,14 @@ func folio_columns_add(colsH C.uint64_t, colIndex C.int32_t, elemH C.uint64_t) C
 	return errOK
 }
 
-// folio_columns_set_balanced controls height-balanced sequential
+// quarto_columns_set_balanced controls height-balanced sequential
 // packing across columns. Enabled by default per CSS Multi-column
 // Layout (`column-fill: balance`); disabling produces round-robin
 // distribution across columns at layout time. Any non-zero value
 // enables balanced fill.
 //
-//export folio_columns_set_balanced
-func folio_columns_set_balanced(colsH C.uint64_t, balanced C.int32_t) C.int32_t {
+//export quarto_columns_set_balanced
+func quarto_columns_set_balanced(colsH C.uint64_t, balanced C.int32_t) C.int32_t {
 	c, errCode := loadColumns(colsH)
 	if errCode != errOK {
 		return errCode
@@ -90,8 +91,8 @@ func folio_columns_set_balanced(colsH C.uint64_t, balanced C.int32_t) C.int32_t 
 	return errOK
 }
 
-//export folio_columns_free
-func folio_columns_free(colsH C.uint64_t) {
+//export quarto_columns_free
+func quarto_columns_free(colsH C.uint64_t) {
 	ht.delete(uint64(colsH))
 }
 

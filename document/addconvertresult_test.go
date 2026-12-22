@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -7,8 +8,8 @@ import (
 	"reflect"
 	"testing"
 
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // sampleHTML exercises the parts of a ConvertResult a naive ConvertFull+Add
@@ -42,7 +43,7 @@ func TestAddConvertResultMatchesAddHTML(t *testing.T) {
 	}
 
 	viaResult := NewDocument(PageSizeLetter)
-	result, err := foliohtml.ConvertFull(sampleHTML, nil)
+	result, err := quartohtml.ConvertFull(sampleHTML, nil)
 	if err != nil {
 		t.Fatalf("ConvertFull: %v", err)
 	}
@@ -102,7 +103,7 @@ func assertMarginsEq(t *testing.T, name string, a, b *layout.Margins) {
 // (the naive Elements-only loop drops both).
 func TestAddConvertResultCarriesAbsolutesAndPageConfig(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
-	result, err := foliohtml.ConvertFull(sampleHTML, nil)
+	result, err := quartohtml.ConvertFull(sampleHTML, nil)
 	if err != nil {
 		t.Fatalf("ConvertFull: %v", err)
 	}

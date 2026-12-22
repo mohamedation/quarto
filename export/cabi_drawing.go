@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -10,11 +11,11 @@ package main
 */
 import "C"
 
-// folio_page_add_line draws a line from (x1,y1) to (x2,y2) with the given
+// quarto_page_add_line draws a line from (x1,y1) to (x2,y2) with the given
 // stroke width and RGB color.
 //
-//export folio_page_add_line
-func folio_page_add_line(pageH C.uint64_t, x1, y1, x2, y2, width, r, g, b C.double) C.int32_t {
+//export quarto_page_add_line
+func quarto_page_add_line(pageH C.uint64_t, x1, y1, x2, y2, width, r, g, b C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -24,11 +25,11 @@ func folio_page_add_line(pageH C.uint64_t, x1, y1, x2, y2, width, r, g, b C.doub
 	return errOK
 }
 
-// folio_page_add_rect draws a rectangle outline at (x,y) with given dimensions,
+// quarto_page_add_rect draws a rectangle outline at (x,y) with given dimensions,
 // stroke width, and RGB color.
 //
-//export folio_page_add_rect
-func folio_page_add_rect(pageH C.uint64_t, x, y, w, h, strokeWidth, r, g, b C.double) C.int32_t {
+//export quarto_page_add_rect
+func quarto_page_add_rect(pageH C.uint64_t, x, y, w, h, strokeWidth, r, g, b C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -38,11 +39,11 @@ func folio_page_add_rect(pageH C.uint64_t, x, y, w, h, strokeWidth, r, g, b C.do
 	return errOK
 }
 
-// folio_page_add_rect_filled draws a filled rectangle at (x,y) with given
+// quarto_page_add_rect_filled draws a filled rectangle at (x,y) with given
 // dimensions and RGB fill color.
 //
-//export folio_page_add_rect_filled
-func folio_page_add_rect_filled(pageH C.uint64_t, x, y, w, h, r, g, b C.double) C.int32_t {
+//export quarto_page_add_rect_filled
+func quarto_page_add_rect_filled(pageH C.uint64_t, x, y, w, h, r, g, b C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode

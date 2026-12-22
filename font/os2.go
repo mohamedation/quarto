@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -9,7 +10,7 @@ import (
 )
 
 // os2 is the parsed contents of the TrueType / OpenType `OS/2` table,
-// limited to the fields Folio's metric path consults.
+// limited to the fields Quarto's metric path consults.
 //
 // Spec: ISO/IEC 14496-22 §5.2.7 — OS/2 and Windows Metrics table
 // layout. Field offsets here cite the v0+ table; sCapHeight and
@@ -30,7 +31,7 @@ type os2 struct {
 // (bit 7, value 0x80). When set, ascent/descent should be derived
 // from sTypoAscender/sTypoDescender; otherwise the Win metrics
 // (with negative-signed descent in the Windows convention) take
-// precedence. Folio uses the typo metrics unconditionally where
+// precedence. Quarto uses the typo metrics unconditionally where
 // available because they more closely match a font's intended
 // line-box geometry; the bit is exposed for callers that care.
 func (o *os2) useTypoMetrics() bool {

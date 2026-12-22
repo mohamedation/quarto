@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader_test
@@ -14,10 +15,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // buildGrayPNGRoundTrip builds an opaque grayscale PNG with varied pixel
@@ -83,9 +84,9 @@ func buildRGBPNGRoundTrip(t *testing.T, w, h int) (pdfBytes, wantPixels []byte) 
 
 func embedInDocument(t *testing.T, pngBytes []byte) []byte {
 	t.Helper()
-	img, err := folioimage.NewPNG(pngBytes)
+	img, err := quartoimage.NewPNG(pngBytes)
 	if err != nil {
-		t.Fatalf("folioimage.NewPNG: %v", err)
+		t.Fatalf("quartoimage.NewPNG: %v", err)
 	}
 	doc := document.NewDocument(document.PageSizeLetter)
 	p := doc.AddPage()

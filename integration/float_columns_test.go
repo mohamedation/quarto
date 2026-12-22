@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package integration
@@ -8,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/document"
-	foliohtml "github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	quartohtml "github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // TestFloatRightColumnPlacement renders a two-column float:left / float:right
@@ -28,7 +29,7 @@ func TestFloatRightColumnPlacement(t *testing.T) {
 </body></html>`
 
 	doc := document.NewDocument(document.PageSizeA4)
-	opts := &foliohtml.Options{
+	opts := &quartohtml.Options{
 		PageWidth:  document.PageSizeA4.Width,
 		PageHeight: document.PageSizeA4.Height,
 	}
@@ -121,7 +122,7 @@ func TestFloatLeftRightContentBelow(t *testing.T) {
 </body></html>`
 
 	doc := document.NewDocument(document.PageSizeA4)
-	opts := &foliohtml.Options{
+	opts := &quartohtml.Options{
 		PageWidth:  document.PageSizeA4.Width,
 		PageHeight: document.PageSizeA4.Height,
 	}
@@ -494,7 +495,7 @@ func TestParagraphWrapsBesideFloatInDiv(t *testing.T) {
 func renderHTMLSpans(t *testing.T, htmlStr string) []reader.TextSpan {
 	t.Helper()
 	doc := document.NewDocument(document.PageSizeA4)
-	opts := &foliohtml.Options{
+	opts := &quartohtml.Options{
 		PageWidth:  document.PageSizeA4.Width,
 		PageHeight: document.PageSizeA4.Height,
 	}

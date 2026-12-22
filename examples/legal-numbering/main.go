@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Legal-numbering demonstrates multi-level clause numbering in a legal
@@ -23,8 +24,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	fhtml "github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	fhtml "github.com/mohamedation/quarto/html"
 )
 
 const legalHTML = `<!DOCTYPE html>
@@ -110,7 +111,7 @@ func main() {
 func buildDocument() (*document.Document, error) {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Master Services Agreement"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 	if err := doc.AddHTML(legalHTML, &fhtml.Options{}); err != nil {
 		return nil, fmt.Errorf("AddHTML: %w", err)
 	}

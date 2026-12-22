@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // HTML-to-PDF demonstrates converting a rich HTML document with CSS into a
@@ -30,8 +31,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
 )
 
 const reportHTML = `<!DOCTYPE html>
@@ -234,7 +235,7 @@ const reportHTML = `<!DOCTYPE html>
     </div>
 
     <div class="footer">
-      Generated March 24, 2026 &mdash; <a href="https://github.com/carlos7ags/folio">Built with Folio</a>
+      Generated March 24, 2026 &mdash; <a href="https://github.com/mohamedation/quarto">Built with Quarto</a>
     </div>
 
     <div class="confidential">Confidential &mdash; Do Not Distribute</div>

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package integration_test
@@ -13,14 +14,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/carlos7ags/folio/barcode"
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
-	"github.com/carlos7ags/folio/svg"
+	"github.com/mohamedation/quarto/barcode"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
+	"github.com/mohamedation/quarto/svg"
 )
 
 // qpdfCheck validates PDF bytes with qpdf --check.
@@ -85,7 +86,7 @@ func extractAllText(t *testing.T, r *reader.PdfReader) string {
 }
 
 // makeTestImage creates a small RGBA image for testing.
-func makeTestImage(w, h int) *folioimage.Image {
+func makeTestImage(w, h int) *quartoimage.Image {
 	img := image.NewRGBA(image.Rect(0, 0, w, h))
 	for y := range h {
 		for x := range w {
@@ -97,7 +98,7 @@ func makeTestImage(w, h int) *folioimage.Image {
 			})
 		}
 	}
-	return folioimage.NewFromGoImage(img)
+	return quartoimage.NewFromGoImage(img)
 }
 
 const testSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -113,12 +114,12 @@ func TestMultiFeatureKitchenSink(t *testing.T) {
 
 	// -- Metadata --
 	doc.Info = document.Info{
-		Title:        "Folio Multi-Feature Test",
+		Title:        "Quarto Multi-Feature Test",
 		Author:       "Integration Test Suite",
 		Subject:      "Comprehensive layout test",
-		Keywords:     "folio, pdf, test",
-		Creator:      "folio/integration",
-		Producer:     "Folio Go Engine",
+		Keywords:     "quarto, pdf, test",
+		Creator:      "quarto/integration",
+		Producer:     "Quarto Go Engine",
 		CreationDate: time.Date(2026, 3, 16, 12, 0, 0, 0, time.UTC),
 		ModDate:      time.Date(2026, 3, 16, 12, 0, 0, 0, time.UTC),
 	}
@@ -135,7 +136,7 @@ func TestMultiFeatureKitchenSink(t *testing.T) {
 
 	// -- Header & Footer --
 	doc.SetHeader(func(ctx document.PageContext, page *document.Page) {
-		page.AddText("Folio Multi-Feature Test", font.Helvetica, 8, 54, 36)
+		page.AddText("Quarto Multi-Feature Test", font.Helvetica, 8, 54, 36)
 	})
 	doc.SetFooter(func(ctx document.PageContext, page *document.Page) {
 		page.AddText("Page Footer", font.Helvetica, 8, 54, 756)
@@ -333,13 +334,13 @@ func TestMultiFeatureKitchenSink(t *testing.T) {
 	// Barcodes
 	doc.Add(layout.NewHeading("Barcodes", layout.H3))
 
-	qrCode, err := barcode.NewQR("https://github.com/carlos7ags/folio")
+	qrCode, err := barcode.NewQR("https://github.com/mohamedation/quarto")
 	if err != nil {
 		t.Fatalf("barcode.NewQR: %v", err)
 	}
 	doc.Add(layout.NewBarcodeElement(qrCode, 100).SetHeight(100))
 
-	code128, err := barcode.NewCode128("FOLIO-2026")
+	code128, err := barcode.NewCode128("QUARTO-2026")
 	if err != nil {
 		t.Fatalf("barcode.NewCode128: %v", err)
 	}
@@ -423,8 +424,8 @@ func TestMultiFeatureKitchenSink(t *testing.T) {
 
 	// Verify metadata
 	title, author, subject, _, producer := r.Info()
-	if title != "Folio Multi-Feature Test" {
-		t.Errorf("title = %q, want %q", title, "Folio Multi-Feature Test")
+	if title != "Quarto Multi-Feature Test" {
+		t.Errorf("title = %q, want %q", title, "Quarto Multi-Feature Test")
 	}
 	if author != "Integration Test Suite" {
 		t.Errorf("author = %q, want %q", author, "Integration Test Suite")
@@ -432,8 +433,8 @@ func TestMultiFeatureKitchenSink(t *testing.T) {
 	if subject != "Comprehensive layout test" {
 		t.Errorf("subject = %q, want %q", subject, "Comprehensive layout test")
 	}
-	if producer != "Folio Go Engine" {
-		t.Errorf("producer = %q, want %q", producer, "Folio Go Engine")
+	if producer != "Quarto Go Engine" {
+		t.Errorf("producer = %q, want %q", producer, "Quarto Go Engine")
 	}
 }
 

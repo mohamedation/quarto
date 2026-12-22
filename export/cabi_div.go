@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,20 +13,20 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-// folio_div_new creates a new empty div container and returns its handle.
+// quarto_div_new creates a new empty div container and returns its handle.
 //
-//export folio_div_new
-func folio_div_new() C.uint64_t {
+//export quarto_div_new
+func quarto_div_new() C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewDiv()))
 }
 
-// folio_div_add appends a layout element to a div.
+// quarto_div_add appends a layout element to a div.
 //
-//export folio_div_add
-func folio_div_add(divH C.uint64_t, elemH C.uint64_t) C.int32_t {
+//export quarto_div_add
+func quarto_div_add(divH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -44,10 +45,10 @@ func folio_div_add(divH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_div_set_padding sets the padding on all four sides of a div in points.
+// quarto_div_set_padding sets the padding on all four sides of a div in points.
 //
-//export folio_div_set_padding
-func folio_div_set_padding(divH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_div_set_padding
+func quarto_div_set_padding(divH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -59,10 +60,10 @@ func folio_div_set_padding(divH C.uint64_t, top, right, bottom, left C.double) C
 	return errOK
 }
 
-// folio_div_set_background sets the background color of a div using RGB values in [0,1].
+// quarto_div_set_background sets the background color of a div using RGB values in [0,1].
 //
-//export folio_div_set_background
-func folio_div_set_background(divH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_div_set_background
+func quarto_div_set_background(divH C.uint64_t, r, g, b C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -71,10 +72,10 @@ func folio_div_set_background(divH C.uint64_t, r, g, b C.double) C.int32_t {
 	return errOK
 }
 
-// folio_div_set_border sets a solid border on a div with the given width and RGB color.
+// quarto_div_set_border sets a solid border on a div with the given width and RGB color.
 //
-//export folio_div_set_border
-func folio_div_set_border(divH C.uint64_t, width C.double, r, g, b C.double) C.int32_t {
+//export quarto_div_set_border
+func quarto_div_set_border(divH C.uint64_t, width C.double, r, g, b C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -83,10 +84,10 @@ func folio_div_set_border(divH C.uint64_t, width C.double, r, g, b C.double) C.i
 	return errOK
 }
 
-// folio_div_set_width sets the fixed width of a div in points.
+// quarto_div_set_width sets the fixed width of a div in points.
 //
-//export folio_div_set_width
-func folio_div_set_width(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_width
+func quarto_div_set_width(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -95,10 +96,10 @@ func folio_div_set_width(divH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-// folio_div_set_min_height sets the minimum height of a div in points.
+// quarto_div_set_min_height sets the minimum height of a div in points.
 //
-//export folio_div_set_min_height
-func folio_div_set_min_height(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_min_height
+func quarto_div_set_min_height(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -107,10 +108,10 @@ func folio_div_set_min_height(divH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-// folio_div_set_space_before sets the vertical spacing before a div in points.
+// quarto_div_set_space_before sets the vertical spacing before a div in points.
 //
-//export folio_div_set_space_before
-func folio_div_set_space_before(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_space_before
+func quarto_div_set_space_before(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -119,10 +120,10 @@ func folio_div_set_space_before(divH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-// folio_div_set_space_after sets the vertical spacing after a div in points.
+// quarto_div_set_space_after sets the vertical spacing after a div in points.
 //
-//export folio_div_set_space_after
-func folio_div_set_space_after(divH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_div_set_space_after
+func quarto_div_set_space_after(divH C.uint64_t, pts C.double) C.int32_t {
 	div, errCode := loadDiv(divH)
 	if errCode != errOK {
 		return errCode
@@ -131,24 +132,24 @@ func folio_div_set_space_after(divH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-// folio_div_free removes a div handle from the handle table.
+// quarto_div_free removes a div handle from the handle table.
 //
-//export folio_div_free
-func folio_div_free(divH C.uint64_t) {
+//export quarto_div_free
+func quarto_div_free(divH C.uint64_t) {
 	ht.delete(uint64(divH))
 }
 
-// folio_line_separator_new creates a horizontal line separator element and returns its handle.
+// quarto_line_separator_new creates a horizontal line separator element and returns its handle.
 //
-//export folio_line_separator_new
-func folio_line_separator_new() C.uint64_t {
+//export quarto_line_separator_new
+func quarto_line_separator_new() C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewLineSeparator()))
 }
 
-// folio_area_break_new creates a page break element and returns its handle.
+// quarto_area_break_new creates a page break element and returns its handle.
 //
-//export folio_area_break_new
-func folio_area_break_new() C.uint64_t {
+//export quarto_area_break_new
+func quarto_area_break_new() C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewAreaBreak()))
 }
 

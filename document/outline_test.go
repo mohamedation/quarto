@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -8,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func TestAddOutlineFit(t *testing.T) {
@@ -300,7 +301,7 @@ func TestToBytesMultiPage(t *testing.T) {
 func TestToBytesWithMetadata(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Test Invoice"
-	doc.Info.Author = "Folio Test Author"
+	doc.Info.Author = "Quarto Test Author"
 	doc.Add(layout.NewParagraph("Content", font.Helvetica, 12))
 
 	pdf, err := doc.ToBytes()
@@ -311,7 +312,7 @@ func TestToBytesWithMetadata(t *testing.T) {
 	if !strings.Contains(s, "Test Invoice") {
 		t.Error("expected title in PDF metadata")
 	}
-	if !strings.Contains(s, "Folio Test Author") {
+	if !strings.Contains(s, "Quarto Test Author") {
 		t.Error("expected author in PDF metadata")
 	}
 }
@@ -319,8 +320,8 @@ func TestToBytesWithMetadata(t *testing.T) {
 func TestM3QpdfCheck(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Milestone 3 Test"
-	doc.Info.Author = "Folio"
-	doc.Info.Producer = "Folio PDF Library"
+	doc.Info.Author = "Quarto"
+	doc.Info.Producer = "Quarto PDF Library"
 
 	p1 := doc.AddPage()
 	p1.AddText("Chapter 1: Introduction", font.Helvetica, 24, 72, 720)

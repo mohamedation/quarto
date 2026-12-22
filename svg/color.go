@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package svg
@@ -6,7 +7,7 @@ package svg
 import (
 	"strings"
 
-	"github.com/carlos7ags/folio/internal/csscolor"
+	"github.com/mohamedation/quarto/internal/csscolor"
 )
 
 // Color represents an RGBA color with components in [0,1].

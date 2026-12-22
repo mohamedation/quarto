@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build ignore
@@ -13,7 +14,7 @@
 //
 //	go run ./font/testdata/build_cjk_fixture.go
 //
-// The output is a ~1 KB sfnt with the bare-minimum tables Folio's
+// The output is a ~1 KB sfnt with the bare-minimum tables Quarto's
 // parser, layout, embedder, and reader all need. Each glyph is an
 // empty simple-glyph (numberOfContours == 0) so the font has no
 // visual rendering; the test only checks text round-trip via the
@@ -77,7 +78,7 @@ func main() {
 // downstream consumers are unitsPerEm (font design units), bbox
 // fields (FontBBox in the PDF FontDescriptor), and indexToLocFormat
 // (which we set to 1 / long-offset format so the loca builder can use
-// uint32 offsets). checksumAdjustment is left at 0; Folio's parser
+// uint32 offsets). checksumAdjustment is left at 0; Quarto's parser
 // does not verify it and validating PDF readers do not look at the
 // embedded sfnt header. Created/Modified are fixed values for
 // deterministic build output.

@@ -1,23 +1,23 @@
-# Folio
+# Quarto
 
 A PDF library for Go — layout engine, HTML to PDF, text shaping for
 left-to-right, right-to-left, Indic, and CJK scripts, redaction, forms,
-digital signatures, barcodes, page import, and PDF/A compliance.
+digital signatures, barcodes, page import, PDF/A compliance, and
+ZUGFeRD / Factur-X e-invoices.
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/carlos7ags/folio.svg)](https://pkg.go.dev/github.com/carlos7ags/folio)
-[![CI](https://github.com/carlos7ags/folio/actions/workflows/ci.yml/badge.svg)](https://github.com/carlos7ags/folio/actions)
+Quarto is forked from Folio, independently developed, and is not meant as a
+replacement for Folio.
+
+[![Go Reference](https://pkg.go.dev/badge/github.com/mohamedation/quarto.svg)](https://pkg.go.dev/github.com/mohamedation/quarto)
+[![CI](https://github.com/mohamedation/quarto/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamedation/quarto/actions)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-
-**[Try it live in your browser](https://playground.foliopdf.dev/)**
-
-![Folio Playground](assets/playground.png)
 
 ---
 
 ## Install
 
 ```bash
-go get github.com/carlos7ags/folio
+go get github.com/mohamedation/quarto
 ```
 
 Requires Go 1.26+. Three external dependencies, all from the Go
@@ -29,9 +29,8 @@ TIFF decoding), `golang.org/x/net` (HTML parsing), and
 
 | Language | Package | Status |
 |----------|---------|--------|
-| **Go** | `go get github.com/carlos7ags/folio` | This repo |
-| **Java** | [`dev.foliopdf:folio-java`](https://central.sonatype.com/artifact/dev.foliopdf/folio-java) | [folio-java](https://github.com/carlos7ags/folio-java) |
-| **WASM** | [Playground](https://playground.foliopdf.dev) | Built-in |
+| **Go** | `go get github.com/mohamedation/quarto` | This repo |
+| **WASM** | Built-in | This repo |
 
 ---
 
@@ -41,9 +40,9 @@ TIFF decoding), `golang.org/x/net` (HTML parsing), and
 package main
 
 import (
-    "github.com/carlos7ags/folio/document"
-    "github.com/carlos7ags/folio/font"
-    "github.com/carlos7ags/folio/layout"
+    "github.com/mohamedation/quarto/document"
+    "github.com/mohamedation/quarto/font"
+    "github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -51,7 +50,7 @@ func main() {
     doc.Info.Title = "Hello World"
     doc.SetAutoBookmarks(true)
 
-    doc.Add(layout.NewHeading("Hello, Folio!", layout.H1))
+    doc.Add(layout.NewHeading("Hello, Quarto!", layout.H1))
     doc.Add(layout.NewParagraph(
         "A PDF generated from Go code.",
         font.Helvetica, 12,
@@ -65,13 +64,13 @@ func main() {
 
 ## HTML to PDF
 
-Pass an HTML string to a document with `AddHTML` and folio wires the
+Pass an HTML string to a document with `AddHTML` and quarto wires the
 converted content into it — normal-flow elements, `@page` size and margins,
 running headers/footers, and absolutely/`position:fixed` elements alike.
 Runs in-process — no subprocess, no headless browser, no external service.
 
 ```go
-import "github.com/carlos7ags/folio/document"
+import "github.com/mohamedation/quarto/document"
 
 doc := document.NewDocument(document.PageSizeLetter)
 doc.AddHTML(`
@@ -97,13 +96,11 @@ counters, and tables with colspan/rowspan.
 For the full list of recognized CSS properties, accepted value forms, and
 known unsupported features, see [docs/CSS_SUPPORT.md](docs/CSS_SUPPORT.md).
 
-**[Try HTML to PDF live in your browser](https://playground.foliopdf.dev/)**
-
 ---
 
 ## Layout Engine
 
-Folio uses a plan-based layout engine — layout is a pure function with no
+Quarto uses a plan-based layout engine — layout is a pure function with no
 mutation during rendering. Elements can be laid out multiple times safely,
 which makes page break splitting clean and predictable.
 
@@ -173,7 +170,7 @@ doc.Add(p)
 
 ## Internationalization
 
-Folio ships script-specific shapers and the OpenType tables they
+Quarto ships script-specific shapers and the OpenType tables they
 consume:
 
 | Script family | Pipeline |
@@ -219,7 +216,7 @@ cell.SetVAlign(layout.VAlignMiddle)
 ## Barcodes
 
 ```go
-import "github.com/carlos7ags/folio/barcode"
+import "github.com/mohamedation/quarto/barcode"
 
 qr, _ := barcode.NewQR("https://example.com")
 doc.Add(layout.NewBarcodeElement(qr, 100).SetAlign(layout.AlignCenter))
@@ -236,7 +233,7 @@ doc.Add(layout.NewBarcodeElement(ean, 150))
 ## Interactive Forms
 
 ```go
-import "github.com/carlos7ags/folio/forms"
+import "github.com/mohamedation/quarto/forms"
 
 form := forms.NewAcroForm()
 form.Add(forms.NewTextField("name", [4]float64{72, 700, 300, 720}, 0))
@@ -253,7 +250,7 @@ doc.Save("form.pdf")
 ## Digital Signatures
 
 ```go
-import "github.com/carlos7ags/folio/sign"
+import "github.com/mohamedation/quarto/sign"
 
 signer, _ := sign.NewLocalSigner(privateKey, []*x509.Certificate{cert})
 signed, _ := sign.SignPDF(pdfBytes, sign.Options{
@@ -274,7 +271,7 @@ via the `Signer` interface. Uses Go stdlib crypto.
 ## Reading and Merging PDFs
 
 ```go
-import "github.com/carlos7ags/folio/reader"
+import "github.com/mohamedation/quarto/reader"
 
 // Read
 r, _ := reader.Load("document.pdf")
@@ -372,6 +369,96 @@ doc.SetPageLabels(
 
 ---
 
+## ZUGFeRD / Factur-X e-invoices
+
+Package [`zugferd`](zugferd/) builds German e-invoices:
+
+- **EN 16931** hybrid PDF: visual invoice + embedded CII XML
+- **XRechnung 3.0** standalone CII XML
+
+MINIMUM, BASIC-WL, BASIC, and EXTENDED are not implemented. For a
+German E-Rechnung hybrid PDF, use `ProfileEN16931`.
+
+Work in this repo, not in a separate einvoice module:
+
+```bash
+go test ./zugferd/ ./examples/zugferd/
+go run ./examples/zugferd
+```
+
+The example writes `zugferd-invoice.pdf`. Full field mapping lives in
+[`docs/design-zugferd.md`](docs/design-zugferd.md).
+
+```go
+import (
+    "time"
+
+    "github.com/mohamedation/quarto/document"
+    "github.com/mohamedation/quarto/zugferd"
+)
+
+inv := &zugferd.Invoice{
+    Number:    "2024-001",
+    IssueDate: time.Date(2024, 1, 15, 0, 0, 0, 0, time.UTC),
+    Seller: zugferd.Party{
+        Name: "ACME Corp", Street: "123 Main Street", PostCode: "10115",
+        City: "Berlin", CountryCode: "DE", VATID: "DE123456789",
+    },
+    Buyer: zugferd.Party{
+        Name: "Example GmbH", Street: "456 Business Ave", PostCode: "80331",
+        City: "Munich", CountryCode: "DE", VATID: "DE987654321",
+    },
+    Lines: []zugferd.LineItem{{
+        Name: "Widget A", Quantity: zugferd.MustDecimal("10"), UnitCode: "C62",
+        UnitPrice: zugferd.MustDecimal("5.00"),
+        VATCategory: zugferd.VATStandard, VATRate: zugferd.MustDecimal("19"),
+    }},
+    Payment: zugferd.Payment{
+        IBAN: "DE89370400440532013000", Terms: "30 days net",
+        DueDate: time.Date(2024, 2, 15, 0, 0, 0, 0, time.UTC),
+    },
+}
+
+doc := document.NewDocument(document.PageSizeA4)
+// Render the human-readable invoice onto doc first (HTML or layout).
+// PDF/A requires embedded fonts.
+
+if err := inv.Attach(doc, zugferd.ProfileEN16931); err != nil {
+    panic(err)
+}
+doc.Save("invoice.pdf")
+```
+
+Standalone XRechnung uses the same invoice, plus the extra XRechnung
+fields (`BuyerReference` / Leitweg-ID, seller contact, electronic
+addresses):
+
+```go
+xml, err := inv.XML(zugferd.ProfileXRechnung)
+```
+
+Amounts, quantities, and VAT rates use exact `Decimal` values. Line
+nets, the VAT breakdown, and document totals are calculated from the
+lines (EN 16931 commercial rounding to 2 decimals). Unit prices may
+have up to 4 decimals. `Validate` reports every pre-flight problem at
+once.
+
+`Attach` writes PDF/A-3B, the Factur-X XMP schema, `factur-x.xml`, and
+`AFRelationship /Alternative`. Render the visual invoice onto the Quarto
+document first, then attach.
+
+`Validate` / `XML` are pre-flight checks. Before going live, validate
+hybrid PDFs with Mustang and veraPDF, and XRechnung with the KoSIT
+validator.
+
+Current core model: seller, buyer, lines, VAT categories
+S/Z/E/AE/K/G/O, payment means, payment terms, prepaid amount,
+references, service period. Not included yet: allowances/charges,
+attachments (BG-24), preceding invoice references, direct debit,
+delivery party, UBL syntax.
+
+---
+
 ## Colors
 
 ```go
@@ -387,37 +474,37 @@ layout.Gray(0.5)              // grayscale
 ## CLI
 
 ```bash
-go install github.com/carlos7ags/folio/cmd/folio@latest
+go install github.com/mohamedation/quarto/cmd/quarto@latest
 
-folio merge -o combined.pdf doc1.pdf doc2.pdf
-folio info document.pdf
-folio text document.pdf
-folio blank -o empty.pdf -size a4 -pages 5
+quarto merge -o combined.pdf doc1.pdf doc2.pdf
+quarto info document.pdf
+quarto text document.pdf
+quarto blank -o empty.pdf -size a4 -pages 5
 ```
 
 ---
 
 ## C Shared Library
 
-Folio exports a C ABI (`libfolio.so` / `.dylib` / `.dll`) with 372 functions,
+Quarto exports a C ABI (`libquarto.so` / `.dylib` / `.dll`) with 372 functions,
 usable from Python, Ruby, C#, Java, or any language with FFI support.
 
 ```bash
-CGO_ENABLED=1 go build -buildmode=c-shared -o libfolio.so ./export/
+CGO_ENABLED=1 go build -buildmode=c-shared -o libquarto.so ./export/
 ```
 
 ```c
-#include "folio.h"
+#include "quarto.h"
 
-uint64_t doc = folio_document_new(595.28, 841.89);
-uint64_t page = folio_document_add_page(doc);
-folio_page_add_text(page, "Hello from C", folio_font_helvetica(), 24, 72, 750);
-folio_document_save(doc, "hello.pdf");
-folio_document_free(doc);
+uint64_t doc = quarto_document_new(595.28, 841.89);
+uint64_t page = quarto_document_add_page(doc);
+quarto_page_add_text(page, "Hello from C", quarto_font_helvetica(), 24, 72, 750);
+quarto_document_save(doc, "hello.pdf");
+quarto_document_free(doc);
 ```
 
 Pre-built binaries for Linux, macOS, and Windows are attached to each
-[GitHub release](https://github.com/carlos7ags/folio/releases).
+[GitHub release](https://github.com/mohamedation/quarto/releases).
 
 ---
 
@@ -497,7 +584,7 @@ PlacedBlock.Draw(ctx, x, y) -> PDF operators
 ## Package Structure
 
 ```
-folio/
+quarto/
   core/             PDF object model
   content/          Content stream builder
   document/         Document API (pages, outlines, PDF/A, watermarks, page import, WriteOptions)
@@ -511,9 +598,10 @@ folio/
   sign/             Digital signatures (PAdES, CMS, timestamps)
   reader/           PDF parser, text extraction, merge, redaction, page import
   tmpl/             html/template integration: execute a template, then convert
+  zugferd/          ZUGFeRD / Factur-X EN 16931 XML and PDF/A-3 attachment
   unicode/grapheme/ UAX #29 grapheme clusters
   export/           C shared library (372 exported functions)
-  cmd/folio/        CLI tool
+  cmd/quarto/       CLI tool
 ```
 
 ---
@@ -538,14 +626,14 @@ Each [`examples/`](examples/) subdirectory is a self-contained `go run` demo:
 | [`redact`](examples/redact/) | Permanently remove sensitive text |
 | [`report`](examples/report/) | Multi-page report with layout API |
 | [`sign`](examples/sign/) | PAdES digital signature |
-| [`zugferd`](examples/zugferd/) | PDF/A-3B invoice with Factur-X XML |
+| [`zugferd`](examples/zugferd/) | PDF/A-3B EN 16931 invoice with Factur-X XML |
 
 ---
 
 ## Roadmap
 
-- [ ] GPOS LookupType 6 (mark-to-mark) for stacked diacritics (#206)
-- [ ] Multi-face `font.Fallback` for paragraphs mixing four or more scripts (#192)
+- [ ] GPOS LookupType 6 (mark-to-mark) for stacked diacritics
+- [ ] Multi-face `font.Fallback` for paragraphs mixing four or more scripts
 - [ ] Template library — invoice, report, certificate, resume
 - [ ] Hosted cloud API — POST HTML, get PDF
 - [ ] .NET SDK via P/Invoke
@@ -557,8 +645,8 @@ Each [`examples/`](examples/) subdirectory is a self-contained `go run` demo:
 Contributions welcome. Please open an issue before submitting large PRs.
 
 ```bash
-git clone https://github.com/carlos7ags/folio
-cd folio
+git clone https://github.com/mohamedation/quarto
+cd quarto
 go test ./...
 ```
 
@@ -566,4 +654,4 @@ go test ./...
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

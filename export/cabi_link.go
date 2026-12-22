@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,11 +13,11 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-//export folio_link_new
-func folio_link_new(text, uri *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
+//export quarto_link_new
+func quarto_link_new(text, uri *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	f, errCode := loadStandardFont(fontH)
 	if errCode != errOK {
 		return 0
@@ -25,8 +26,8 @@ func folio_link_new(text, uri *C.char, fontH C.uint64_t, fontSize C.double) C.ui
 	return C.uint64_t(ht.store(lnk))
 }
 
-//export folio_link_new_embedded
-func folio_link_new_embedded(text, uri *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
+//export quarto_link_new_embedded
+func quarto_link_new_embedded(text, uri *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	ef, errCode := loadEmbeddedFont(fontH)
 	if errCode != errOK {
 		return 0
@@ -35,8 +36,8 @@ func folio_link_new_embedded(text, uri *C.char, fontH C.uint64_t, fontSize C.dou
 	return C.uint64_t(ht.store(lnk))
 }
 
-//export folio_link_new_internal
-func folio_link_new_internal(text, destName *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
+//export quarto_link_new_internal
+func quarto_link_new_internal(text, destName *C.char, fontH C.uint64_t, fontSize C.double) C.uint64_t {
 	f, errCode := loadStandardFont(fontH)
 	if errCode != errOK {
 		return 0
@@ -45,8 +46,8 @@ func folio_link_new_internal(text, destName *C.char, fontH C.uint64_t, fontSize 
 	return C.uint64_t(ht.store(lnk))
 }
 
-//export folio_link_set_color
-func folio_link_set_color(linkH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_link_set_color
+func quarto_link_set_color(linkH C.uint64_t, r, g, b C.double) C.int32_t {
 	lnk, errCode := loadLink(linkH)
 	if errCode != errOK {
 		return errCode
@@ -55,8 +56,8 @@ func folio_link_set_color(linkH C.uint64_t, r, g, b C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_link_set_underline
-func folio_link_set_underline(linkH C.uint64_t) C.int32_t {
+//export quarto_link_set_underline
+func quarto_link_set_underline(linkH C.uint64_t) C.int32_t {
 	lnk, errCode := loadLink(linkH)
 	if errCode != errOK {
 		return errCode
@@ -65,8 +66,8 @@ func folio_link_set_underline(linkH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_link_set_align
-func folio_link_set_align(linkH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_link_set_align
+func quarto_link_set_align(linkH C.uint64_t, align C.int32_t) C.int32_t {
 	lnk, errCode := loadLink(linkH)
 	if errCode != errOK {
 		return errCode
@@ -75,8 +76,8 @@ func folio_link_set_align(linkH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_link_free
-func folio_link_free(linkH C.uint64_t) {
+//export quarto_link_free
+func quarto_link_free(linkH C.uint64_t) {
 	ht.delete(uint64(linkH))
 }
 

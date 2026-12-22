@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -8,10 +9,10 @@ import (
 	"math"
 	"unicode/utf8"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/unicode/grapheme"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/unicode/grapheme"
 )
 
 // setFillColor emits the correct fill color operator based on color space.
@@ -845,7 +846,7 @@ func registerFontStandard(page *PageResult, f *font.Standard) string {
 }
 
 // registerImage ensures an image is registered on the page, returns the resource name.
-func registerImage(page *PageResult, img *folioimage.Image) string {
+func registerImage(page *PageResult, img *quartoimage.Image) string {
 	for _, ie := range page.Images {
 		if ie.Image == img {
 			return ie.Name

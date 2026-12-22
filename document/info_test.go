@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -83,8 +84,8 @@ func TestInfoToDictAllFields(t *testing.T) {
 		Author:       "John Doe",
 		Subject:      "Testing",
 		Keywords:     "pdf, test",
-		Creator:      "Folio Test",
-		Producer:     "Folio",
+		Creator:      "Quarto Test",
+		Producer:     "Quarto",
 		CreationDate: ts,
 		ModDate:      ts,
 	}
@@ -103,8 +104,8 @@ func TestInfoToDictAllFields(t *testing.T) {
 func TestDocumentMetadataInPDF(t *testing.T) {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Test Report"
-	doc.Info.Author = "Folio"
-	doc.Info.Producer = "Folio PDF Library"
+	doc.Info.Author = "Quarto"
+	doc.Info.Producer = "Quarto PDF Library"
 	doc.AddPage()
 
 	var buf bytes.Buffer
@@ -117,7 +118,7 @@ func TestDocumentMetadataInPDF(t *testing.T) {
 	if !strings.Contains(pdf, "/Title (Test Report)") {
 		t.Error("PDF missing /Title")
 	}
-	if !strings.Contains(pdf, "/Author (Folio)") {
+	if !strings.Contains(pdf, "/Author (Quarto)") {
 		t.Error("PDF missing /Author")
 	}
 	if !strings.Contains(pdf, "/Info") {

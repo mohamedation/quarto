@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -8,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // Tests added in response to the phase-1 review of the optimizer.
@@ -148,7 +149,7 @@ func TestWriteToWithOptionsObjStmEncryptionRefusedBeforeMutation(t *testing.T) {
 func TestWriteToWithOptionsObjStmBodyContainsPDFKeywords(t *testing.T) {
 	// Object stream bodies are tokenized by the reader; bodies that
 	// contain PDF keyword substrings (endobj, stream, endstream) must
-	// not break parsing. Folio's writer never embeds these literally
+	// not break parsing. Quarto's writer never embeds these literally
 	// in plain dict values today, but a string-valued entry could.
 	w := minimalCatalogWriter(t)
 	d := core.NewPdfDictionary()

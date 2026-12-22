@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader
@@ -9,13 +10,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
 )
 
 // TestSymbolicStandardFontRoundTrip writes Symbol and ZapfDingbats text
-// (which folio emits without /Encoding) and reads it back: extraction must
+// (which quarto emits without /Encoding) and reads it back: extraction must
 // use the built-in encodings and widths, not WinAnsi.
 func TestSymbolicStandardFontRoundTrip(t *testing.T) {
 	doc := document.NewDocument(document.PageSizeLetter)

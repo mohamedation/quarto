@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package forms
@@ -6,8 +7,8 @@ package forms
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // FormFiller reads form fields from an existing PDF and allows

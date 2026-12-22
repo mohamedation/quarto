@@ -1,8 +1,9 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package html converts HTML+CSS markup into layout elements that the
-// [github.com/carlos7ags/folio/layout] package can render to PDF.
+// [github.com/mohamedation/quarto/layout] package can render to PDF.
 //
 // The converter parses an HTML string (via golang.org/x/net/html),
 // resolves inline and <style> CSS, and produces a tree of
@@ -106,9 +107,9 @@
 //
 // # Feeding the result into a document
 //
-// Prefer [github.com/carlos7ags/folio/document.Document.AddHTML], which wires
+// Prefer [github.com/mohamedation/quarto/document.Document.AddHTML], which wires
 // the whole conversion into a document in one call. Use [ConvertFull] only to
 // inspect the raw [ConvertResult] first, then pass it to
-// [github.com/carlos7ags/folio/document.Document.AddConvertResult] — adding
+// [github.com/mohamedation/quarto/document.Document.AddConvertResult] — adding
 // result.Elements by hand drops result.Absolutes and the @page configuration.
 package html

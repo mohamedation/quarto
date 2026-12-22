@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -17,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // --- Test helpers ---
@@ -37,7 +38,7 @@ func generateTestRSACert(t *testing.T) (*rsa.PrivateKey, *x509.Certificate) {
 		SerialNumber: big.NewInt(1),
 		Subject: pkix.Name{
 			CommonName:   "Test Signer",
-			Organization: []string{"Folio Test"},
+			Organization: []string{"Quarto Test"},
 		},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(24 * time.Hour),
@@ -70,7 +71,7 @@ func generateTestECDSACert(t *testing.T) (*ecdsa.PrivateKey, *x509.Certificate) 
 		SerialNumber: big.NewInt(2),
 		Subject: pkix.Name{
 			CommonName:   "Test ECDSA Signer",
-			Organization: []string{"Folio Test"},
+			Organization: []string{"Quarto Test"},
 		},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(24 * time.Hour),

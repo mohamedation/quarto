@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -104,7 +105,7 @@ type cffFace interface {
 }
 
 // faceCFFData returns (cffBytes, true) when the face is a CID-keyed
-// CFF v1 font — the only outline format Folio currently has a working
+// CFF v1 font — the only outline format Quarto currently has a working
 // /FontFile3 + /CIDFontType0 embed path for. Plain (name-keyed) CFF v1
 // needs a /Type1C stream and a non-composite font dictionary; CFF2 has
 // a different stream subtype and FVAR-driven instancing. Both are

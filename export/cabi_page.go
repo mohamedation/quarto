@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,14 +13,14 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
 )
 
-// folio_page_add_text draws text on a low-level page using a standard font at the given position.
+// quarto_page_add_text draws text on a low-level page using a standard font at the given position.
 //
-//export folio_page_add_text
-func folio_page_add_text(pageH C.uint64_t, text *C.char, fontH C.uint64_t, size, x, y C.double) C.int32_t {
+//export quarto_page_add_text
+func quarto_page_add_text(pageH C.uint64_t, text *C.char, fontH C.uint64_t, size, x, y C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -32,10 +33,10 @@ func folio_page_add_text(pageH C.uint64_t, text *C.char, fontH C.uint64_t, size,
 	return errOK
 }
 
-// folio_page_add_text_embedded draws text on a low-level page using an embedded font at the given position.
+// quarto_page_add_text_embedded draws text on a low-level page using an embedded font at the given position.
 //
-//export folio_page_add_text_embedded
-func folio_page_add_text_embedded(pageH C.uint64_t, text *C.char, fontH C.uint64_t, size, x, y C.double) C.int32_t {
+//export quarto_page_add_text_embedded
+func quarto_page_add_text_embedded(pageH C.uint64_t, text *C.char, fontH C.uint64_t, size, x, y C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -48,10 +49,10 @@ func folio_page_add_text_embedded(pageH C.uint64_t, text *C.char, fontH C.uint64
 	return errOK
 }
 
-// folio_page_add_link adds a URI link annotation to a page within the given rectangle.
+// quarto_page_add_link adds a URI link annotation to a page within the given rectangle.
 //
-//export folio_page_add_link
-func folio_page_add_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, uri *C.char) C.int32_t {
+//export quarto_page_add_link
+func quarto_page_add_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, uri *C.char) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -60,10 +61,10 @@ func folio_page_add_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, uri *C.char)
 	return errOK
 }
 
-// folio_page_set_opacity sets the global opacity for subsequent drawing operations on a page.
+// quarto_page_set_opacity sets the global opacity for subsequent drawing operations on a page.
 //
-//export folio_page_set_opacity
-func folio_page_set_opacity(pageH C.uint64_t, alpha C.double) C.int32_t {
+//export quarto_page_set_opacity
+func quarto_page_set_opacity(pageH C.uint64_t, alpha C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -72,10 +73,10 @@ func folio_page_set_opacity(pageH C.uint64_t, alpha C.double) C.int32_t {
 	return errOK
 }
 
-// folio_page_set_rotate sets the page rotation in degrees (must be a multiple of 90).
+// quarto_page_set_rotate sets the page rotation in degrees (must be a multiple of 90).
 //
-//export folio_page_set_rotate
-func folio_page_set_rotate(pageH C.uint64_t, degrees C.int32_t) C.int32_t {
+//export quarto_page_set_rotate
+func quarto_page_set_rotate(pageH C.uint64_t, degrees C.int32_t) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode

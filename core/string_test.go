@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package core
@@ -130,7 +131,7 @@ func TestDecodeTextStringPDFDocEncoding(t *testing.T) {
 			t.Errorf("DecodeTextString(%q) is not valid UTF-8", tt.in)
 		}
 	}
-	// Raw UTF-8 written by older folio releases is kept as-is.
+	// Raw UTF-8 written by older quarto releases is kept as-is.
 	if got := DecodeTextString("Información"); got != "Información" {
 		t.Errorf("legacy UTF-8: got %q", got)
 	}

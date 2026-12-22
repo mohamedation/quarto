@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package settings
@@ -10,7 +11,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/carlos7ags/folio/html"
+	"github.com/mohamedation/quarto/html"
 )
 
 func TestResolvePageSizeOrientation(t *testing.T) {

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // gen-metrics parses Adobe AFM files and generates Go source for font width
@@ -204,6 +205,7 @@ func writeWidthsFile(fonts []*fontData) string {
 // Source: Adobe Font Metrics (AFM) files — public domain.
 
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -254,6 +256,7 @@ func writeKernsFile(fonts []*fontData) string {
 // Source: Adobe Font Metrics (AFM) files — public domain.
 
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font

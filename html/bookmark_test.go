@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -68,7 +69,7 @@ func TestApplyBookmarkLevelParser(t *testing.T) {
 		{"6", true, 6},
 		{"0", false, 0}, // invalid: spec requires >= 1 or none
 		{"-1", false, 0},
-		{"7", false, 0}, // out of Folio's H1-H6 range
+		{"7", false, 0}, // out of Quarto's H1-H6 range
 		{"abc", false, 0},
 		{"", false, 0},
 	}

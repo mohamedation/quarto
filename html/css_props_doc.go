@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -17,15 +18,15 @@ import (
 //
 // The function is exported so that internal/gen-css-docs/main.go can
 // invoke it without importing unexported internals. It is otherwise not
-// part of Folio's public API contract — callers outside the doc
+// part of Quarto's public API contract — callers outside the doc
 // generator should not rely on its output format.
 func RenderCSSPropertiesMarkdown() string {
 	var b strings.Builder
 
-	b.WriteString("# Folio CSS support\n\n")
+	b.WriteString("# Quarto CSS support\n\n")
 	b.WriteString("> Auto-generated from `html/css_props.go`, `html/css.go`, `html/css_selectors.go`, and the function parsers in `html/`. Do not edit by hand.\n")
 	b.WriteString("> Run `go generate ./html/...` to regenerate after changing the registry.\n\n")
-	b.WriteString("Folio's HTML-to-PDF converter recognizes the CSS properties listed below.\n")
+	b.WriteString("Quarto's HTML-to-PDF converter recognizes the CSS properties listed below.\n")
 	b.WriteString("Properties not in this document are silently ignored at render time.\n\n")
 
 	// Orientation paragraph: tells a first-time evaluator how to read
@@ -38,7 +39,7 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("length value (e.g. `12px`, `1em`, `0.5in`); `<color>` means any\n")
 	b.WriteString("supported color form (named, hex, rgb/rgba, hsl/hsla, cmyk); and so on.\n")
 	b.WriteString("See [Value-form glossary](#value-form-glossary) below for the full list.\n\n")
-	b.WriteString("If you don't see a property here, Folio's parser silently ignores it\n")
+	b.WriteString("If you don't see a property here, Quarto's parser silently ignores it\n")
 	b.WriteString("at render time — there is no warning. Use\n")
 	b.WriteString("[`html.Options.StrictAssets`](../html) to escalate certain asset failures,\n")
 	b.WriteString("but unknown CSS properties are always silent.\n\n")
@@ -98,7 +99,7 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("| `<number>` | A unitless real number, e.g. `1.5`, `0.7`, `-2`. |\n")
 	b.WriteString("| `<integer>` | A whole number, e.g. `0`, `5`, `-1`. Range constraints (e.g. `<integer 1..6>`) are listed in the per-property table. |\n")
 	b.WriteString("| `<string>` | A quoted text literal, e.g. `\"My Title\"` or `'caption'`. |\n")
-	b.WriteString("| `<color>` | Any of: `<named>` (`red`, `transparent`), `<hex>` (`#abc`, `#aabbcc`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `cmyk()`. Folio renders sRGB only — `oklch()` and `color-mix()` are not supported. |\n")
+	b.WriteString("| `<color>` | Any of: `<named>` (`red`, `transparent`), `<hex>` (`#abc`, `#aabbcc`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `cmyk()`. Quarto renders sRGB only — `oklch()` and `color-mix()` are not supported. |\n")
 	b.WriteString("| `<named>`, `<hex>` | Component forms of `<color>`: `<named>` is a CSS named color (`red`, `aliceblue`, etc.); `<hex>` is `#RGB`, `#RGBA`, `#RRGGBB`, or `#RRGGBBAA`. |\n")
 	b.WriteString("| `<line-width>` | A `<length>` or one of the keywords `thin`, `medium`, `thick`. Used in border/outline shorthands. |\n")
 	b.WriteString("| `<line-style>` | One of `solid`, `dashed`, `dotted`, `double`, `none`. |\n")
@@ -132,7 +133,7 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("`justify-content`, `align-items`, `align-self`, and `align-content` are\n")
 	b.WriteString("listed under Flexbox or Grid in the per-category tables for grouping,\n")
 	b.WriteString("but per CSS Box Alignment Level 3 they apply to BOTH flex and grid\n")
-	b.WriteString("containers. Folio honors them in either context.\n\n")
+	b.WriteString("containers. Quarto honors them in either context.\n\n")
 	b.WriteString("Similarly, `gap` (and its alias `grid-gap`) is grouped under Grid but\n")
 	b.WriteString("also takes effect on flex containers as the gap between items.\n\n")
 
@@ -175,7 +176,7 @@ func RenderCSSPropertiesMarkdown() string {
 	// is the lower-friction option. TestSelectorsDocCoverage maintains
 	// the static expected list.
 	b.WriteString("## Selectors\n\n")
-	b.WriteString("CSS selectors recognized by Folio's stylesheet parser. Selectors not\n")
+	b.WriteString("CSS selectors recognized by Quarto's stylesheet parser. Selectors not\n")
 	b.WriteString("listed here are silently dropped at parse time — the rule's declarations\n")
 	b.WriteString("never apply to any element.\n\n")
 	b.WriteString("### Combinators\n\n")
@@ -231,21 +232,21 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("| `::placeholder` | Styles the placeholder text on form fields. |\n\n")
 	b.WriteString("The double-colon form is required — single-colon legacy forms (`:before`, `:after`) are not recognized. `::first-letter`, `::first-line`, `::selection`, `::backdrop` are not supported.\n\n")
 
-	// At-rules — hand-curated section. The set of @-rules Folio
+	// At-rules — hand-curated section. The set of @-rules Quarto
 	// recognizes is small and changes rarely; a parallel registry would
 	// be more bookkeeping than the doc payoff justifies. The
 	// TestAtRulesDocCoverage CI guard parses html/css.go and asserts
 	// every @-prefixed string literal in parseCSS is mentioned here, so
 	// new at-rule support cannot land without updating this section.
 	b.WriteString("## At-rules\n\n")
-	b.WriteString("CSS at-rules recognized by Folio's stylesheet parser. Anything not listed here\n")
+	b.WriteString("CSS at-rules recognized by Quarto's stylesheet parser. Anything not listed here\n")
 	b.WriteString("is silently dropped during parsing — there is no warning.\n\n")
 	b.WriteString("| Rule | Selectors / context | Notes |\n")
 	b.WriteString("|---|---|---|\n")
-	b.WriteString("| `@font-face` | — | Declares a custom font face. Recognized descriptors: `font-family`, `src`, `font-weight`, `font-style`. The `format()` annotation in `src` is advisory; Folio inspects the URL contents to determine format (WOFF1, TTF, TTC). WOFF2 is not supported. |\n")
+	b.WriteString("| `@font-face` | — | Declares a custom font face. Recognized descriptors: `font-family`, `src`, `font-weight`, `font-style`. The `format()` annotation in `src` is advisory; Quarto inspects the URL contents to determine format (WOFF1, TTF, TTC). WOFF2 is not supported. |\n")
 	b.WriteString("| `@page` | `:first`, `:left`, `:right`, no selector | Page-level styling: page size, margins, and nested margin boxes. Pseudo-selectors target the first page or left/right pages in a duplex flow. |\n")
 	b.WriteString("| `@page` margin boxes | `@top-left`, `@top-center`, `@top-right`, `@bottom-left`, `@bottom-center`, `@bottom-right` | Running headers/footers, declared inside an `@page` block. Populate via static `content`, `string()`, or `counter(page)`. The four corner boxes (`@top-left-corner`, etc.) and the `@left-*` / `@right-*` boxes are not interpreted. |\n")
-	b.WriteString("| `@supports` | `(<property>: <value>)`, `not (...)`, `and`, `or` | Feature query. Inner rules are parsed only if the condition evaluates true against Folio's actual support — useful for shipping fallbacks alongside Folio-specific styling. |\n")
+	b.WriteString("| `@supports` | `(<property>: <value>)`, `not (...)`, `and`, `or` | Feature query. Inner rules are parsed only if the condition evaluates true against Quarto's actual support — useful for shipping fallbacks alongside Quarto-specific styling. |\n")
 	b.WriteString("| `@media print` | — | Treated as unconditional (PDF is a print medium). Inner rules are parsed as if at the top level. Other `@media` queries are silently discarded; see below. |\n\n")
 	b.WriteString("### Silently ignored at-rules\n\n")
 	b.WriteString("Listed for evaluators migrating from a browser-based renderer. None of\n")
@@ -260,7 +261,7 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("| `@layer`, `@scope`, `@container`, `@property` | Newer CSS spec features; not interpreted. |\n\n")
 
 	// Functions — hand-curated section, same rationale as At-rules. The
-	// set of functional values Folio recognizes is small (~30 across
+	// set of functional values Quarto recognizes is small (~30 across
 	// math/color/gradients/content/transforms/url) and spread across
 	// half a dozen parsers, so a function-dispatch registry would be a
 	// substantial refactor for a doc-only payoff. TestFunctionsDocCoverage
@@ -269,12 +270,12 @@ func RenderCSSPropertiesMarkdown() string {
 	// referenced here AND that the relevant parser actually recognizes
 	// the form.
 	b.WriteString("## Functions\n\n")
-	b.WriteString("CSS functional values recognized by Folio's parsers, grouped by category.\n")
+	b.WriteString("CSS functional values recognized by Quarto's parsers, grouped by category.\n")
 	b.WriteString("Functions not listed here pass through as opaque text and almost always\n")
 	b.WriteString("cause the containing declaration to be discarded.\n\n")
 	b.WriteString("### Math\n\n")
 	b.WriteString("Accepted everywhere a `<length>` or `<percentage>` is expected.\n")
-	b.WriteString("Folio's parser preserves these as single tokens through shorthand splitting,\n")
+	b.WriteString("Quarto's parser preserves these as single tokens through shorthand splitting,\n")
 	b.WriteString("so they survive inside `margin`, `padding`, `flex`, `transform()`, etc.\n\n")
 	b.WriteString("| Function | Notes |\n")
 	b.WriteString("|---|---|\n")
@@ -291,7 +292,7 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("| `rgba()` | `rgba(R, G, B, A)`. Alpha is 0-1 or 0-100%. |\n")
 	b.WriteString("| `hsl()` | `hsl(H, S%, L%)`. Hue in degrees. |\n")
 	b.WriteString("| `hsla()` | `hsla(H, S%, L%, A)`. |\n")
-	b.WriteString("| `cmyk()` / `device-cmyk()` | `cmyk(C, M, Y, K)` with components as 0-1 or 0-100%. Folio converts to sRGB for raster compositing; the original CMYK is preserved in the PDF color space for print pipelines. |\n\n")
+	b.WriteString("| `cmyk()` / `device-cmyk()` | `cmyk(C, M, Y, K)` with components as 0-1 or 0-100%. Quarto converts to sRGB for raster compositing; the original CMYK is preserved in the PDF color space for print pipelines. |\n\n")
 	b.WriteString("Known unsupported color functions: `oklch()`, `oklab()`, `lch()`, `lab()`, `color-mix()`, `color()` — see [Known unsupported features](#known-unsupported-features) for workarounds.\n\n")
 	b.WriteString("### Gradients\n\n")
 	b.WriteString("Accepted as `background-image` values.\n\n")
@@ -327,30 +328,30 @@ func RenderCSSPropertiesMarkdown() string {
 	b.WriteString("| `skew()` | `skew(<ax>)` or `skew(<ax>, <ay>)`. |\n")
 	b.WriteString("| `skewX()` | Single `<angle>` argument. |\n")
 	b.WriteString("| `skewY()` | Single `<angle>` argument. |\n\n")
-	b.WriteString("Known unsupported: `matrix()`, `matrix3d()`, `translate3d()`, `rotate3d()`, `scale3d()`, `perspective()` — Folio renders 2D only.\n\n")
+	b.WriteString("Known unsupported: `matrix()`, `matrix3d()`, `translate3d()`, `rotate3d()`, `scale3d()`, `perspective()` — Quarto renders 2D only.\n\n")
 	b.WriteString("### Other\n\n")
 	b.WriteString("| Function | Notes |\n")
 	b.WriteString("|---|---|\n")
-	b.WriteString("| `url()` | Used in `background-image`, `@font-face` `src`, and asset references. Resolves through Folio's asset loader (BaseFS or HTTP via Client, subject to `Options.URLPolicy`). |\n\n")
+	b.WriteString("| `url()` | Used in `background-image`, `@font-face` `src`, and asset references. Resolves through Quarto's asset loader (BaseFS or HTTP via Client, subject to `Options.URLPolicy`). |\n\n")
 
 	// Known unsupported list — hardcoded for now; future work could
 	// derive this from a separate registry.
 	b.WriteString("## Known unsupported features\n\n")
-	b.WriteString("These properties / values are commonly requested but NOT recognized by Folio.\n")
-	b.WriteString("Folio silently ignores unknown property names, so a stylesheet that uses\n")
+	b.WriteString("These properties / values are commonly requested but NOT recognized by Quarto.\n")
+	b.WriteString("Quarto silently ignores unknown property names, so a stylesheet that uses\n")
 	b.WriteString("any of these will render — just without the styling those declarations\n")
 	b.WriteString("would have applied in a browser.\n\n")
 	b.WriteString("| Feature | Why | Workaround |\n")
 	b.WriteString("|---|---|---|\n")
-	b.WriteString("| `oklch()`, `oklab()`, `lch()`, `lab()` color | Folio renders sRGB only; no ICC profile support. | Precompute the sRGB equivalent and use `#hex` or `rgb()`. |\n")
-	b.WriteString("| `color-mix()` | Folio's parser doesn't expand the function. | Precompute the mixed color, or assign it to a CSS variable: `--btn-tint: #c44;`. |\n")
+	b.WriteString("| `oklch()`, `oklab()`, `lch()`, `lab()` color | Quarto renders sRGB only; no ICC profile support. | Precompute the sRGB equivalent and use `#hex` or `rgb()`. |\n")
+	b.WriteString("| `color-mix()` | Quarto's parser doesn't expand the function. | Precompute the mixed color, or assign it to a CSS variable: `--btn-tint: #c44;`. |\n")
 	b.WriteString("| `-webkit-line-clamp` / `line-clamp` | PDFs are paginated, not scrollable; the property has no analogue. | Truncate before HTML emission, or use `layout.Paragraph.SplitAfterLine` for first-N-lines-plus-appendix flows. |\n")
 	b.WriteString("| `text-wrap: pretty` / `text-wrap: balance` | Browser-only line-break heuristic; cosmetic. | Render without it. |\n")
 	b.WriteString("| `filter`, `backdrop-filter`, `mix-blend-mode` | PDF lacks an analogue for screen-compositing. | Pre-bake effects into images. |\n")
 	b.WriteString("| `:hover`, `:focus`, `:active` | PDF has no interaction state. | Style the static state directly. |\n")
-	b.WriteString("| Custom HTML elements / Web Components | Folio's HTML parser handles a fixed element set. | Pre-render to a known element (`<div>` / `<span>`) before passing to Folio. |\n")
+	b.WriteString("| Custom HTML elements / Web Components | Quarto's HTML parser handles a fixed element set. | Pre-render to a known element (`<div>` / `<span>`) before passing to Quarto. |\n")
 	b.WriteString("| `position: sticky` | Has no analogue in paginated layout. | Use `@page` running headers/footers via margin boxes. |\n")
-	b.WriteString("| ICC profiles for color management | Folio is sRGB-only. | Use sRGB-correct hex values; convert assets to sRGB before embedding. |\n")
+	b.WriteString("| ICC profiles for color management | Quarto is sRGB-only. | Use sRGB-correct hex values; convert assets to sRGB before embedding. |\n")
 	b.WriteString("\n")
 
 	// Final orientation: how to extend the registry.

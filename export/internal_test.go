@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -150,7 +151,7 @@ func TestNewCBufferNonEmpty(t *testing.T) {
 }
 
 func TestSetClearLastError(t *testing.T) {
-	// No C-side readback is possible here (folio_last_error returns
+	// No C-side readback is possible here (quarto_last_error returns
 	// *C.char); this only exercises the store/clear/overwrite paths
 	// under -race. The C harness verifies the actual message contents.
 	setLastError("boom")

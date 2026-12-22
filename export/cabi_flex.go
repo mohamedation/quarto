@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -12,16 +13,16 @@ import "C"
 import (
 	"fmt"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
-//export folio_flex_new
-func folio_flex_new() C.uint64_t {
+//export quarto_flex_new
+func quarto_flex_new() C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewFlex()))
 }
 
-//export folio_flex_add
-func folio_flex_add(flexH C.uint64_t, elemH C.uint64_t) C.int32_t {
+//export quarto_flex_add
+func quarto_flex_add(flexH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -40,8 +41,8 @@ func folio_flex_add(flexH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_add_item
-func folio_flex_add_item(flexH C.uint64_t, itemH C.uint64_t) C.int32_t {
+//export quarto_flex_add_item
+func quarto_flex_add_item(flexH C.uint64_t, itemH C.uint64_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -54,8 +55,8 @@ func folio_flex_add_item(flexH C.uint64_t, itemH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_direction
-func folio_flex_set_direction(flexH C.uint64_t, direction C.int32_t) C.int32_t {
+//export quarto_flex_set_direction
+func quarto_flex_set_direction(flexH C.uint64_t, direction C.int32_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -64,8 +65,8 @@ func folio_flex_set_direction(flexH C.uint64_t, direction C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_justify_content
-func folio_flex_set_justify_content(flexH C.uint64_t, justify C.int32_t) C.int32_t {
+//export quarto_flex_set_justify_content
+func quarto_flex_set_justify_content(flexH C.uint64_t, justify C.int32_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -74,8 +75,8 @@ func folio_flex_set_justify_content(flexH C.uint64_t, justify C.int32_t) C.int32
 	return errOK
 }
 
-//export folio_flex_set_align_items
-func folio_flex_set_align_items(flexH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_flex_set_align_items
+func quarto_flex_set_align_items(flexH C.uint64_t, align C.int32_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -84,8 +85,8 @@ func folio_flex_set_align_items(flexH C.uint64_t, align C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_wrap
-func folio_flex_set_wrap(flexH C.uint64_t, wrap C.int32_t) C.int32_t {
+//export quarto_flex_set_wrap
+func quarto_flex_set_wrap(flexH C.uint64_t, wrap C.int32_t) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -94,8 +95,8 @@ func folio_flex_set_wrap(flexH C.uint64_t, wrap C.int32_t) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_gap
-func folio_flex_set_gap(flexH C.uint64_t, gap C.double) C.int32_t {
+//export quarto_flex_set_gap
+func quarto_flex_set_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -104,8 +105,8 @@ func folio_flex_set_gap(flexH C.uint64_t, gap C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_padding
-func folio_flex_set_padding(flexH C.uint64_t, padding C.double) C.int32_t {
+//export quarto_flex_set_padding
+func quarto_flex_set_padding(flexH C.uint64_t, padding C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -114,8 +115,8 @@ func folio_flex_set_padding(flexH C.uint64_t, padding C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_background
-func folio_flex_set_background(flexH C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_flex_set_background
+func quarto_flex_set_background(flexH C.uint64_t, r, g, b C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -124,8 +125,8 @@ func folio_flex_set_background(flexH C.uint64_t, r, g, b C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_space_before
-func folio_flex_set_space_before(flexH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_flex_set_space_before
+func quarto_flex_set_space_before(flexH C.uint64_t, pts C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -134,8 +135,8 @@ func folio_flex_set_space_before(flexH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_set_space_after
-func folio_flex_set_space_after(flexH C.uint64_t, pts C.double) C.int32_t {
+//export quarto_flex_set_space_after
+func quarto_flex_set_space_after(flexH C.uint64_t, pts C.double) C.int32_t {
 	flex, errCode := loadFlex(flexH)
 	if errCode != errOK {
 		return errCode
@@ -144,13 +145,13 @@ func folio_flex_set_space_after(flexH C.uint64_t, pts C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_free
-func folio_flex_free(flexH C.uint64_t) {
+//export quarto_flex_free
+func quarto_flex_free(flexH C.uint64_t) {
 	ht.delete(uint64(flexH))
 }
 
-//export folio_flex_item_new
-func folio_flex_item_new(elemH C.uint64_t) C.uint64_t {
+//export quarto_flex_item_new
+func quarto_flex_item_new(elemH C.uint64_t) C.uint64_t {
 	v := ht.load(uint64(elemH))
 	if v == nil {
 		setLastError("invalid element handle")
@@ -164,8 +165,8 @@ func folio_flex_item_new(elemH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(layout.NewFlexItem(elem)))
 }
 
-//export folio_flex_item_set_grow
-func folio_flex_item_set_grow(itemH C.uint64_t, grow C.double) C.int32_t {
+//export quarto_flex_item_set_grow
+func quarto_flex_item_set_grow(itemH C.uint64_t, grow C.double) C.int32_t {
 	item, errCode := loadFlexItem(itemH)
 	if errCode != errOK {
 		return errCode
@@ -174,8 +175,8 @@ func folio_flex_item_set_grow(itemH C.uint64_t, grow C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_item_set_shrink
-func folio_flex_item_set_shrink(itemH C.uint64_t, shrink C.double) C.int32_t {
+//export quarto_flex_item_set_shrink
+func quarto_flex_item_set_shrink(itemH C.uint64_t, shrink C.double) C.int32_t {
 	item, errCode := loadFlexItem(itemH)
 	if errCode != errOK {
 		return errCode
@@ -184,8 +185,8 @@ func folio_flex_item_set_shrink(itemH C.uint64_t, shrink C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_item_set_basis
-func folio_flex_item_set_basis(itemH C.uint64_t, basis C.double) C.int32_t {
+//export quarto_flex_item_set_basis
+func quarto_flex_item_set_basis(itemH C.uint64_t, basis C.double) C.int32_t {
 	item, errCode := loadFlexItem(itemH)
 	if errCode != errOK {
 		return errCode
@@ -194,8 +195,8 @@ func folio_flex_item_set_basis(itemH C.uint64_t, basis C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_flex_item_set_align_self
-func folio_flex_item_set_align_self(itemH C.uint64_t, align C.int32_t) C.int32_t {
+//export quarto_flex_item_set_align_self
+func quarto_flex_item_set_align_self(itemH C.uint64_t, align C.int32_t) C.int32_t {
 	item, errCode := loadFlexItem(itemH)
 	if errCode != errOK {
 		return errCode
@@ -204,8 +205,8 @@ func folio_flex_item_set_align_self(itemH C.uint64_t, align C.int32_t) C.int32_t
 	return errOK
 }
 
-//export folio_flex_item_set_margins
-func folio_flex_item_set_margins(itemH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_flex_item_set_margins
+func quarto_flex_item_set_margins(itemH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	item, errCode := loadFlexItem(itemH)
 	if errCode != errOK {
 		return errCode
@@ -214,8 +215,8 @@ func folio_flex_item_set_margins(itemH C.uint64_t, top, right, bottom, left C.do
 	return errOK
 }
 
-//export folio_flex_item_free
-func folio_flex_item_free(itemH C.uint64_t) {
+//export quarto_flex_item_free
+func quarto_flex_item_free(itemH C.uint64_t) {
 	ht.delete(uint64(itemH))
 }
 

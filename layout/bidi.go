@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -8,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/carlos7ags/folio/unicode/grapheme"
+	"github.com/mohamedation/quarto/unicode/grapheme"
 	"golang.org/x/text/unicode/bidi"
 )
 

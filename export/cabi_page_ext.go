@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,11 +14,11 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/document"
+	"github.com/mohamedation/quarto/document"
 )
 
-//export folio_page_set_art_box
-func folio_page_set_art_box(pageH C.uint64_t, x1, y1, x2, y2 C.double) C.int32_t {
+//export quarto_page_set_art_box
+func quarto_page_set_art_box(pageH C.uint64_t, x1, y1, x2, y2 C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -26,8 +27,8 @@ func folio_page_set_art_box(pageH C.uint64_t, x1, y1, x2, y2 C.double) C.int32_t
 	return errOK
 }
 
-//export folio_page_set_size
-func folio_page_set_size(pageH C.uint64_t, width, height C.double) C.int32_t {
+//export quarto_page_set_size
+func quarto_page_set_size(pageH C.uint64_t, width, height C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -36,8 +37,8 @@ func folio_page_set_size(pageH C.uint64_t, width, height C.double) C.int32_t {
 	return errOK
 }
 
-//export folio_page_add_page_link
-func folio_page_add_page_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, targetPage C.int32_t) C.int32_t {
+//export quarto_page_add_page_link
+func quarto_page_add_page_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, targetPage C.int32_t) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -46,8 +47,8 @@ func folio_page_add_page_link(pageH C.uint64_t, x1, y1, x2, y2 C.double, targetP
 	return errOK
 }
 
-//export folio_page_set_opacity_fill_stroke
-func folio_page_set_opacity_fill_stroke(pageH C.uint64_t, fillAlpha, strokeAlpha C.double) C.int32_t {
+//export quarto_page_set_opacity_fill_stroke
+func quarto_page_set_opacity_fill_stroke(pageH C.uint64_t, fillAlpha, strokeAlpha C.double) C.int32_t {
 	page, errCode := loadPage(pageH)
 	if errCode != errOK {
 		return errCode
@@ -56,26 +57,26 @@ func folio_page_set_opacity_fill_stroke(pageH C.uint64_t, fillAlpha, strokeAlpha
 	return errOK
 }
 
-//export folio_page_add_highlight
-func folio_page_add_highlight(pageH C.uint64_t, x1, y1, x2, y2 C.double,
+//export quarto_page_add_highlight
+func quarto_page_add_highlight(pageH C.uint64_t, x1, y1, x2, y2 C.double,
 	r, g, b C.double, quadPoints unsafe.Pointer, quadCount C.int32_t) C.int32_t {
 	return pageTextMarkup(pageH, document.MarkupHighlight, x1, y1, x2, y2, r, g, b, quadPoints, quadCount)
 }
 
-//export folio_page_add_underline_annotation
-func folio_page_add_underline_annotation(pageH C.uint64_t, x1, y1, x2, y2 C.double,
+//export quarto_page_add_underline_annotation
+func quarto_page_add_underline_annotation(pageH C.uint64_t, x1, y1, x2, y2 C.double,
 	r, g, b C.double, quadPoints unsafe.Pointer, quadCount C.int32_t) C.int32_t {
 	return pageTextMarkup(pageH, document.MarkupUnderline, x1, y1, x2, y2, r, g, b, quadPoints, quadCount)
 }
 
-//export folio_page_add_squiggly
-func folio_page_add_squiggly(pageH C.uint64_t, x1, y1, x2, y2 C.double,
+//export quarto_page_add_squiggly
+func quarto_page_add_squiggly(pageH C.uint64_t, x1, y1, x2, y2 C.double,
 	r, g, b C.double, quadPoints unsafe.Pointer, quadCount C.int32_t) C.int32_t {
 	return pageTextMarkup(pageH, document.MarkupSquiggly, x1, y1, x2, y2, r, g, b, quadPoints, quadCount)
 }
 
-//export folio_page_add_strikeout
-func folio_page_add_strikeout(pageH C.uint64_t, x1, y1, x2, y2 C.double,
+//export quarto_page_add_strikeout
+func quarto_page_add_strikeout(pageH C.uint64_t, x1, y1, x2, y2 C.double,
 	r, g, b C.double, quadPoints unsafe.Pointer, quadCount C.int32_t) C.int32_t {
 	return pageTextMarkup(pageH, document.MarkupStrikeOut, x1, y1, x2, y2, r, g, b, quadPoints, quadCount)
 }

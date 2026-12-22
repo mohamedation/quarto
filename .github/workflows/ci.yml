@@ -112,7 +112,7 @@ jobs:
               # internal layout (the UNECE zip and the mirror's repo zip
               # are not laid out identically) and normalize it to
               # ~/xsd-schemas/CII/... which is what the tagged Go test
-              # expects under FOLIO_FACTURX_XSD_DIR.
+              # expects under QUARTO_FACTURX_XSD_DIR.
               cii_dir="$(find "$extract" -type d -name CII -path '*D16B*' -not -path '*uncoupled*' | head -1)"
               if [ -z "$cii_dir" ]; then
                 cii_dir="$(find "$extract" -type d -name CII | head -1)"
@@ -137,12 +137,12 @@ jobs:
         # PowerShell, which rejects it with "Missing '(' after 'if'". The step
         # is deliberately not Linux-only — the schema dir is wired up only on
         # Linux, while the test itself runs everywhere and skips when
-        # FOLIO_FACTURX_XSD_DIR is unset — so pin the shell instead of guarding
+        # QUARTO_FACTURX_XSD_DIR is unset — so pin the shell instead of guarding
         # the step.
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ] && [ -d "$HOME/xsd-schemas" ]; then
-            export FOLIO_FACTURX_XSD_DIR="$HOME/xsd-schemas"
+            export QUARTO_FACTURX_XSD_DIR="$HOME/xsd-schemas"
           fi
           go test -tags xsdvalidate ./zugferd/ -run TestXSDValidation -v
 
@@ -162,12 +162,12 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo "dev")
-          CGO_ENABLED=1 go build -ldflags "-X main.version=$VERSION" -buildmode=c-shared -o libfolio.so ./export/
+          CGO_ENABLED=1 go build -ldflags "-X main.version=$VERSION" -buildmode=c-shared -o libquarto.so ./export/
 
       - name: Test C ABI
         if: runner.os == 'Linux'
         run: |
-          cc -o export/testdata/test_cabi export/testdata/test_cabi.c -L. -lfolio -Wl,-rpath,.
+          cc -o export/testdata/test_cabi export/testdata/test_cabi.c -L. -lquarto -Wl,-rpath,.
           ./export/testdata/test_cabi
 
   fuzz:

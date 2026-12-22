@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -8,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // breakInsideMinY returns the lowest y-coordinate (absolute PDF page
@@ -47,7 +48,7 @@ func breakInsideMinY(stream string) (minY float64, found bool) {
 }
 
 // countTextSegments counts text-showing operators (Tj / TJ) across a stream.
-// folio emits one per whitespace-separated word, so summing across all pages
+// quarto emits one per whitespace-separated word, so summing across all pages
 // counts the words actually rendered — a content-loss probe. Using single-word
 // paragraphs makes this equal the number of paragraphs placed.
 func countTextSegments(stream string) int {
@@ -123,7 +124,7 @@ func biAssertNoOverflow(t *testing.T, pages []layout.PageResult) {
 // was stranded in the bottom margin while the following table moved to the next
 // page. The block must instead move to the next page as a single unit.
 func TestBreakInsideAvoidBareBlockMovesWhole(t *testing.T) {
-	// Spacer height is in px; folio scales px->pt (~0.75), so size in pt/0.75.
+	// Spacer height is in px; quarto scales px->pt (~0.75), so size in pt/0.75.
 	// Leave ~40pt at the bottom — smaller than the marker + first table row —
 	// so the block cannot fit in the remaining space.
 	spacerPx := (biUsable - 40) / 0.75

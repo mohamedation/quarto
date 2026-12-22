@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -6,7 +7,7 @@ package layout
 import (
 	"math"
 
-	"github.com/carlos7ags/folio/content"
+	"github.com/mohamedation/quarto/content"
 )
 
 // renderWithPlans lays out elements into pages using PlanLayout.

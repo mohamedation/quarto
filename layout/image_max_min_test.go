@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -10,21 +11,21 @@ import (
 	"math"
 	"testing"
 
-	folioimage "github.com/carlos7ags/folio/image"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // makeImage creates a JPEG of the requested pixel dimensions for
 // max/min constraint tests. Aspect ratio is widthPx/heightPx.
-func makeImage(t *testing.T, widthPx, heightPx int) *folioimage.Image {
+func makeImage(t *testing.T, widthPx, heightPx int) *quartoimage.Image {
 	t.Helper()
 	img := goimage.NewRGBA(goimage.Rect(0, 0, widthPx, heightPx))
 	var buf bytes.Buffer
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatalf("encode JPEG: %v", err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
-		t.Fatalf("folio.NewJPEG: %v", err)
+		t.Fatalf("quarto.NewJPEG: %v", err)
 	}
 	return fimg
 }

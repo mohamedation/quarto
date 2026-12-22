@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package barcode
@@ -293,7 +294,7 @@ func TestQRDecodeRoundTrip(t *testing.T) {
 		data string
 	}
 	cases := []tc{
-		{"url", "https://example.com/folio"},
+		{"url", "https://example.com/quarto"},
 		{"numeric", "1234567890"},
 		{"alphanumeric", "HELLO WORLD $%*+-./:"},
 		{"byte", "Hello, World! lowercase forces byte mode."},

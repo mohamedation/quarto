@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -7,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/font"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/font"
 )
 
 // BorderStyle specifies how a border line is drawn.
@@ -1423,7 +1424,7 @@ func borderPriority(b Border) int {
 //  3. Equal width: higher style-priority wins (see borderPriority).
 //  4. Full tie: the later element (far) wins — this also preserves the
 //     pre-existing behavior for the common case of identical borders on
-//     every cell (folio's default new-cell border).
+//     every cell (quarto's default new-cell border).
 func resolveEdge(near, far Border) Border {
 	if near.Style == BorderHidden || far.Style == BorderHidden {
 		return Border{}

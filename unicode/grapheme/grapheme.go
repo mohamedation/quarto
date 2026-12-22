@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package grapheme implements Unicode extended grapheme cluster
@@ -8,8 +9,8 @@
 // (font metrics, text shaping, bidi word splitting) use to reason about
 // cluster composition without pulling in a full text-processing stack.
 //
-// The package sits at the bottom of the folio layering: it has no
-// dependencies on any other folio package, so it can be safely
+// The package sits at the bottom of the quarto layering: it has no
+// dependencies on any other quarto package, so it can be safely
 // imported from font, layout, and document code alike.
 //
 // Standard reference: Unicode UAX #29 §3.1.1 (rules GB1–GB13), using
@@ -486,7 +487,7 @@ func AppendBreaks(dst []int, s string) []int {
 // The caller is responsible for passing a start offset that lies on a
 // valid UTF-8 rune boundary in s. Behaviour for offsets in the middle
 // of a multi-byte rune is unspecified (and would indicate a bug in
-// the caller since all folio APIs operate on rune boundaries).
+// the caller since all quarto APIs operate on rune boundaries).
 func NextBreak(s string, start int) int {
 	if start >= len(s) {
 		return len(s)

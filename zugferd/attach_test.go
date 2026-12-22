@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package zugferd
@@ -8,14 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/reader"
 )
 
-// buildAndParse runs Attach on a fresh document, writes it, and
-// parses the bytes back with reader.Parse — the write-then-parse round
-// trip the package's PDF/A-3 output must survive.
 func buildAndParse(t *testing.T, inv *Invoice, p Profile) (*reader.PdfReader, []byte) {
 	t.Helper()
 	doc := document.NewDocument(document.PageSizeA4)
@@ -34,11 +32,6 @@ func buildAndParse(t *testing.T, inv *Invoice, p Profile) (*reader.PdfReader, []
 	return r, buf.Bytes()
 }
 
-// findEmbeddedFile walks the catalog's /AF array to the first
-// Filespec's embedded /EF /F stream, decoding it the same way
-// reader.PageInfo.ContentStream decodes page content streams
-// (ResolveObject follows the indirect reference and decompresses).
-// Returns the filespec dictionary and the decoded file bytes.
 func findEmbeddedFile(t *testing.T, r *reader.PdfReader) (*core.PdfDictionary, []byte) {
 	t.Helper()
 	catalog := r.Catalog()
@@ -85,21 +78,14 @@ func findEmbeddedFile(t *testing.T, r *reader.PdfReader) (*core.PdfDictionary, [
 	return fsDict, stream.Data
 }
 
-// TestAttachEmbedsExactXML is the round-trip acceptance test: it
-// writes a document via Attach, re-parses the PDF bytes, extracts and
-// decompresses the embedded file stream through the same path
-// reader.PageInfo.ContentStream uses for page content, and asserts
-// the decoded bytes are byte-identical to what Invoice.XML produces
-// independently — proving the attachment carries the exact Factur-X
-// XML, not merely a filename that says so.
 func TestAttachEmbedsExactXML(t *testing.T) {
 	inv := sampleInvoice()
-	wantXML, err := inv.XML(ProfileBasic)
+	wantXML, err := inv.XML(ProfileEN16931)
 	if err != nil {
 		t.Fatalf("XML: %v", err)
 	}
 
-	r, _ := buildAndParse(t, inv, ProfileBasic)
+	r, _ := buildAndParse(t, inv, ProfileEN16931)
 	fsDict, gotXML := findEmbeddedFile(t, r)
 
 	if !bytes.Equal(gotXML, wantXML) {
@@ -117,12 +103,8 @@ func TestAttachEmbedsExactXML(t *testing.T) {
 	}
 }
 
-// TestAttachSetsPdfA3BConformance asserts Attach configures PDF/A-3B
-// (the only PDF/A level permitting file attachments) with the
-// Factur-X XMP extension schema and a conformance level matching the
-// profile.
 func TestAttachSetsPdfA3BConformance(t *testing.T) {
-	_, pdfBytes := buildAndParse(t, sampleInvoice(), ProfileBasic)
+	_, pdfBytes := buildAndParse(t, sampleInvoice(), ProfileEN16931)
 	pdf := string(pdfBytes)
 
 	if !strings.Contains(pdf, "<pdfaid:part>3</pdfaid:part>") {
@@ -134,43 +116,26 @@ func TestAttachSetsPdfA3BConformance(t *testing.T) {
 	if !strings.Contains(pdf, "Factur-X PDFA Extension Schema") {
 		t.Error("expected Factur-X XMP extension schema declaration")
 	}
-	if !strings.Contains(pdf, "<fx:ConformanceLevel>BASIC</fx:ConformanceLevel>") {
-		t.Error("expected fx:ConformanceLevel BASIC")
+	if !strings.Contains(pdf, "<fx:ConformanceLevel>EN 16931</fx:ConformanceLevel>") {
+		t.Error("expected fx:ConformanceLevel EN 16931")
 	}
 	if !strings.Contains(pdf, "<fx:DocumentFileName>"+attachmentFileName+"</fx:DocumentFileName>") {
 		t.Error("expected fx:DocumentFileName factur-x.xml")
 	}
 }
 
-// TestAttachMinimumConformanceLevel asserts the XMP fx:ConformanceLevel
-// tracks the profile passed to Attach.
-func TestAttachMinimumConformanceLevel(t *testing.T) {
-	inv := sampleInvoice()
-	inv.Lines = nil
-	inv.TaxTotals = nil
-	_, pdfBytes := buildAndParse(t, inv, ProfileMinimum)
-	if !strings.Contains(string(pdfBytes), "<fx:ConformanceLevel>MINIMUM</fx:ConformanceLevel>") {
-		t.Error("expected fx:ConformanceLevel MINIMUM")
-	}
-}
-
-// TestAttachRejectsInvalidInvoice asserts Attach surfaces validation
-// errors instead of embedding a broken invoice.
 func TestAttachRejectsInvalidInvoice(t *testing.T) {
 	inv := sampleInvoice()
 	inv.Number = ""
 	doc := document.NewDocument(document.PageSizeA4)
 	doc.Info.Title = "Invalid Invoice"
-	if err := inv.Attach(doc, ProfileBasic); err == nil {
+	if err := inv.Attach(doc, ProfileEN16931); err == nil {
 		t.Error("Attach with missing Number = nil error, want error")
 	}
 }
 
-// TestAttachPageCountAndTitlePreserved asserts Attach only adds PDF/A
-// and attachment metadata — it does not touch page content or Info
-// beyond what the caller already set.
 func TestAttachPageCountAndTitlePreserved(t *testing.T) {
-	r, _ := buildAndParse(t, sampleInvoice(), ProfileBasic)
+	r, _ := buildAndParse(t, sampleInvoice(), ProfileEN16931)
 	if got := r.PageCount(); got != 0 {
 		t.Errorf("PageCount = %d, want 0 (test builds no page content; Attach must not add any)", got)
 	}

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -7,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -290,7 +291,7 @@ func (c *converter) addCSSTableCell(tbl *layout.Table, row *layout.Row, cell *ht
 
 // cellHasBorderDeclaration reports whether style declares any border a
 // table cell needs to pass to buildCellBorders — hasBorder()'s width>0
-// check plus border-style: hidden, which folio always zeros the computed
+// check plus border-style: hidden, which quarto always zeros the computed
 // width for (see parseBorderFull) but which must still reach the
 // border-collapse conflict resolver as a distinct, always-winning value.
 func cellHasBorderDeclaration(style computedStyle) bool {
@@ -389,7 +390,7 @@ func (c *converter) convertTableRowKind(n *html.Node, tbl *layout.Table, parentS
 		// For <th>, default to bold when the cascaded weight is at
 		// or below normal (400). This matches the historical browser
 		// rendering of <th> (User-Agent stylesheet sets font-weight:
-		// bold) and the pre-fix Folio behaviour. Limitation: a weight
+		// bold) and the pre-fix Quarto behaviour. Limitation: a weight
 		// of 0 (unset) and an explicit `font-weight: 100` are both
 		// treated as "needs bolding"; distinguishing "author chose
 		// light" from "default normal" would require a FontWeightSet

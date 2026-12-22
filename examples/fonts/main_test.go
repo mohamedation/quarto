@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -9,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	folioFont "github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/reader"
+	quartoFont "github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // examplePDFBytes runs the example's discovery + HTML + convert
@@ -59,11 +60,11 @@ func TestFontsExampleParsesAsValidPDF(t *testing.T) {
 		t.Errorf("PageCount = %d, want >= 1", got)
 	}
 	title, author, _, _, _ := r.Info()
-	if title != "Folio Font Showcase" {
-		t.Errorf("/Info Title = %q, want %q", title, "Folio Font Showcase")
+	if title != "Quarto Font Showcase" {
+		t.Errorf("/Info Title = %q, want %q", title, "Quarto Font Showcase")
 	}
-	if author != "Folio" {
-		t.Errorf("/Info Author = %q, want %q", author, "Folio")
+	if author != "Quarto" {
+		t.Errorf("/Info Author = %q, want %q", author, "Quarto")
 	}
 }
 
@@ -97,7 +98,7 @@ func TestFontsExampleCustomFontsEmbedded(t *testing.T) {
 
 	pdf := examplePDFBytes()
 	for _, f := range fonts {
-		face, err := folioFont.LoadFont(f.path)
+		face, err := quartoFont.LoadFont(f.path)
 		if err != nil {
 			t.Fatalf("font.LoadFont(%q): %v", f.path, err)
 		}

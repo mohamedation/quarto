@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,15 +14,15 @@ import (
 	"regexp"
 	"unsafe"
 
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/reader"
 )
 
-// folio_redact_text redacts all occurrences of each target string from a PDF.
+// quarto_redact_text redacts all occurrences of each target string from a PDF.
 // targets is an array of C strings, count is the number of targets.
 // Returns a modifier handle on success, 0 on failure.
 //
-//export folio_redact_text
-func folio_redact_text(rH C.uint64_t, targets **C.char, count C.int32_t, optsH C.uint64_t) C.uint64_t {
+//export quarto_redact_text
+func quarto_redact_text(rH C.uint64_t, targets **C.char, count C.int32_t, optsH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -48,11 +49,11 @@ func folio_redact_text(rH C.uint64_t, targets **C.char, count C.int32_t, optsH C
 	return C.uint64_t(ht.store(m))
 }
 
-// folio_redact_pattern redacts all matches of a regex pattern from a PDF.
+// quarto_redact_pattern redacts all matches of a regex pattern from a PDF.
 // Returns a modifier handle on success, 0 on failure.
 //
-//export folio_redact_pattern
-func folio_redact_pattern(rH C.uint64_t, pattern *C.char, optsH C.uint64_t) C.uint64_t {
+//export quarto_redact_pattern
+func quarto_redact_pattern(rH C.uint64_t, pattern *C.char, optsH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -71,12 +72,12 @@ func folio_redact_pattern(rH C.uint64_t, pattern *C.char, optsH C.uint64_t) C.ui
 	return C.uint64_t(ht.store(m))
 }
 
-// folio_redact_regions redacts specified rectangular areas from a PDF.
+// quarto_redact_regions redacts specified rectangular areas from a PDF.
 // pages, x1s, y1s, x2s, y2s are parallel arrays defining the marks.
 // Returns a modifier handle on success, 0 on failure.
 //
-//export folio_redact_regions
-func folio_redact_regions(rH C.uint64_t, pages *C.int32_t, x1s, y1s, x2s, y2s *C.double, count C.int32_t, optsH C.uint64_t) C.uint64_t {
+//export quarto_redact_regions
+func quarto_redact_regions(rH C.uint64_t, pages *C.int32_t, x1s, y1s, x2s, y2s *C.double, count C.int32_t, optsH C.uint64_t) C.uint64_t {
 	r, errCode := loadReader(rH)
 	if errCode != errOK {
 		return 0
@@ -118,25 +119,25 @@ func folio_redact_regions(rH C.uint64_t, pages *C.int32_t, x1s, y1s, x2s, y2s *C
 	return C.uint64_t(ht.store(m))
 }
 
-// folio_redact_opts_new creates a new RedactOptions handle with defaults.
+// quarto_redact_opts_new creates a new RedactOptions handle with defaults.
 //
-//export folio_redact_opts_new
-func folio_redact_opts_new() C.uint64_t {
+//export quarto_redact_opts_new
+func quarto_redact_opts_new() C.uint64_t {
 	opts := &reader.RedactOptions{}
 	return C.uint64_t(ht.store(opts))
 }
 
-// folio_redact_opts_free releases a RedactOptions handle.
+// quarto_redact_opts_free releases a RedactOptions handle.
 //
-//export folio_redact_opts_free
-func folio_redact_opts_free(h C.uint64_t) {
+//export quarto_redact_opts_free
+func quarto_redact_opts_free(h C.uint64_t) {
 	ht.delete(uint64(h))
 }
 
-// folio_redact_opts_set_fill_color sets the redaction box fill color (RGB 0-1).
+// quarto_redact_opts_set_fill_color sets the redaction box fill color (RGB 0-1).
 //
-//export folio_redact_opts_set_fill_color
-func folio_redact_opts_set_fill_color(h C.uint64_t, r, g, b C.double) C.int32_t {
+//export quarto_redact_opts_set_fill_color
+func quarto_redact_opts_set_fill_color(h C.uint64_t, r, g, b C.double) C.int32_t {
 	opts, errCode := loadRedactOptsRequired(h)
 	if errCode != errOK {
 		return errCode
@@ -145,10 +146,10 @@ func folio_redact_opts_set_fill_color(h C.uint64_t, r, g, b C.double) C.int32_t 
 	return errOK
 }
 
-// folio_redact_opts_set_overlay sets overlay text, font size, and color.
+// quarto_redact_opts_set_overlay sets overlay text, font size, and color.
 //
-//export folio_redact_opts_set_overlay
-func folio_redact_opts_set_overlay(h C.uint64_t, text *C.char, fontSize C.double, r, g, b C.double) C.int32_t {
+//export quarto_redact_opts_set_overlay
+func quarto_redact_opts_set_overlay(h C.uint64_t, text *C.char, fontSize C.double, r, g, b C.double) C.int32_t {
 	opts, errCode := loadRedactOptsRequired(h)
 	if errCode != errOK {
 		return errCode
@@ -159,10 +160,10 @@ func folio_redact_opts_set_overlay(h C.uint64_t, text *C.char, fontSize C.double
 	return errOK
 }
 
-// folio_redact_opts_set_strip_metadata enables or disables metadata stripping.
+// quarto_redact_opts_set_strip_metadata enables or disables metadata stripping.
 //
-//export folio_redact_opts_set_strip_metadata
-func folio_redact_opts_set_strip_metadata(h C.uint64_t, strip C.int32_t) C.int32_t {
+//export quarto_redact_opts_set_strip_metadata
+func quarto_redact_opts_set_strip_metadata(h C.uint64_t, strip C.int32_t) C.int32_t {
 	opts, errCode := loadRedactOptsRequired(h)
 	if errCode != errOK {
 		return errCode

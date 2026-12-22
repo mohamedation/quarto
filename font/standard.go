@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package font handles font loading, parsing, subsetting, and PDF embedding.
@@ -14,7 +15,7 @@
 // methods.
 package font
 
-import "github.com/carlos7ags/folio/core"
+import "github.com/mohamedation/quarto/core"
 
 // Standard represents one of the 14 standard PDF fonts that every
 // conforming viewer must support (ISO 32000 §9.6.2.2).

@@ -1,11 +1,11 @@
 ---
-name: using-folio
-description: How to generate PDFs with the folio Go library (HTML to PDF). Use when writing Go code that calls github.com/carlos7ags/folio to render HTML/CSS into a PDF, configure pages/fonts/PDF-A, or when a generated PDF is missing content (page numbers, headers/footers, fixed/absolute elements). Teaches the canonical AddHTML path and how to verify output.
+name: using-quarto
+description: How to generate PDFs with the quarto Go library (HTML to PDF). Use when writing Go code that calls github.com/mohamedation/quarto to render HTML/CSS into a PDF, configure pages/fonts/PDF-A, or when a generated PDF is missing content (page numbers, headers/footers, fixed/absolute elements). Teaches the canonical AddHTML path and how to verify output.
 ---
 
-# Using folio
+# Using quarto
 
-folio is a pure-Go HTML-to-PDF library. This skill captures the stable usage
+quarto is a pure-Go HTML-to-PDF library. This skill captures the stable usage
 patterns that are easy to get wrong. It deliberately avoids enumerating which
 CSS properties are supported (that list changes release to release) — for the
 current feature surface, read `examples/` in the repo and the package docs.
@@ -23,7 +23,7 @@ produces into the document:
 - document metadata from `<title>` and `<meta>`
 
 ```go
-import "github.com/carlos7ags/folio/document"
+import "github.com/mohamedation/quarto/document"
 
 doc := document.NewDocument(document.PageSizeA4)
 if err := doc.AddHTML(htmlString, nil); err != nil {
@@ -45,7 +45,7 @@ into a document by hand, it is very easy to forward only `result.Elements` and
 silently drop `result.Absolutes`, `result.PageConfig`, and the margin-box maps.
 The symptom is a PDF that renders fine but is missing page numbers,
 headers/footers, or every `position: fixed`/`absolute` element — with no error.
-This is the single most common folio mistake.
+This is the single most common quarto mistake.
 
 **Only reach for `ConvertFull` when you genuinely need the raw result** (e.g.
 to inspect or adjust elements before they reach the document). When you do, add
@@ -98,7 +98,7 @@ be inlined as data: URIs".
 
 ## PDF/A (archival)
 
-Set a config before saving; folio adds the XMP metadata, output intent, and
+Set a config before saving; quarto adds the XMP metadata, output intent, and
 `/ID`, and validates conformance at write time:
 
 ```go
@@ -113,7 +113,7 @@ attachment + XMP schema), see `examples/zugferd`.
 
 ## Verifying output
 
-A folio PDF that "renders" can still be wrong (dropped content, square corners
+A quarto PDF that "renders" can still be wrong (dropped content, square corners
 where rounding was intended, restarted list numbering, missing page numbers).
 Verify with Poppler tools rather than trusting that no error means correct:
 

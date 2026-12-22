@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 //go:build cgo && !js && !wasm
@@ -13,14 +14,14 @@ import (
 	"bytes"
 	"fmt"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/layout"
 )
 
-// folio_document_new creates a new document with a custom page size in points.
+// quarto_document_new creates a new document with a custom page size in points.
 //
-//export folio_document_new
-func folio_document_new(width, height C.double) C.uint64_t {
+//export quarto_document_new
+func quarto_document_new(width, height C.double) C.uint64_t {
 	doc := document.NewDocument(document.PageSize{
 		Width:  float64(width),
 		Height: float64(height),
@@ -28,26 +29,26 @@ func folio_document_new(width, height C.double) C.uint64_t {
 	return C.uint64_t(ht.store(doc))
 }
 
-// folio_document_new_letter creates a new document with US Letter page size.
+// quarto_document_new_letter creates a new document with US Letter page size.
 //
-//export folio_document_new_letter
-func folio_document_new_letter() C.uint64_t {
+//export quarto_document_new_letter
+func quarto_document_new_letter() C.uint64_t {
 	doc := document.NewDocument(document.PageSizeLetter)
 	return C.uint64_t(ht.store(doc))
 }
 
-// folio_document_new_a4 creates a new document with A4 page size.
+// quarto_document_new_a4 creates a new document with A4 page size.
 //
-//export folio_document_new_a4
-func folio_document_new_a4() C.uint64_t {
+//export quarto_document_new_a4
+func quarto_document_new_a4() C.uint64_t {
 	doc := document.NewDocument(document.PageSizeA4)
 	return C.uint64_t(ht.store(doc))
 }
 
-// folio_document_set_title sets the PDF document title metadata.
+// quarto_document_set_title sets the PDF document title metadata.
 //
-//export folio_document_set_title
-func folio_document_set_title(docH C.uint64_t, title *C.char) C.int32_t {
+//export quarto_document_set_title
+func quarto_document_set_title(docH C.uint64_t, title *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -56,10 +57,10 @@ func folio_document_set_title(docH C.uint64_t, title *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_document_set_author sets the PDF document author metadata.
+// quarto_document_set_author sets the PDF document author metadata.
 //
-//export folio_document_set_author
-func folio_document_set_author(docH C.uint64_t, author *C.char) C.int32_t {
+//export quarto_document_set_author
+func quarto_document_set_author(docH C.uint64_t, author *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -68,13 +69,13 @@ func folio_document_set_author(docH C.uint64_t, author *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_document_set_language sets the document's default natural
+// quarto_document_set_language sets the document's default natural
 // language as a BCP 47 / RFC 3066 tag (e.g. "en-US"). When non-empty
 // it is written to the catalog /Lang entry (ISO 32000-2 §14.9.2) and
 // is required for PDF/A Level A conformance (ISO 19005-2 §6.7.2).
 //
-//export folio_document_set_language
-func folio_document_set_language(docH C.uint64_t, lang *C.char) C.int32_t {
+//export quarto_document_set_language
+func quarto_document_set_language(docH C.uint64_t, lang *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -83,10 +84,10 @@ func folio_document_set_language(docH C.uint64_t, lang *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_document_set_margins sets the page margins in points (top, right, bottom, left).
+// quarto_document_set_margins sets the page margins in points (top, right, bottom, left).
 //
-//export folio_document_set_margins
-func folio_document_set_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
+//export quarto_document_set_margins
+func quarto_document_set_margins(docH C.uint64_t, top, right, bottom, left C.double) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -100,10 +101,10 @@ func folio_document_set_margins(docH C.uint64_t, top, right, bottom, left C.doub
 	return errOK
 }
 
-// folio_document_add_page adds a new low-level page to the document and returns its handle.
+// quarto_document_add_page adds a new low-level page to the document and returns its handle.
 //
-//export folio_document_add_page
-func folio_document_add_page(docH C.uint64_t) C.uint64_t {
+//export quarto_document_add_page
+func quarto_document_add_page(docH C.uint64_t) C.uint64_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return 0
@@ -112,10 +113,10 @@ func folio_document_add_page(docH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(page))
 }
 
-// folio_document_page_count returns the number of pages in the document.
+// quarto_document_page_count returns the number of pages in the document.
 //
-//export folio_document_page_count
-func folio_document_page_count(docH C.uint64_t) C.int32_t {
+//export quarto_document_page_count
+func quarto_document_page_count(docH C.uint64_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return 0
@@ -123,10 +124,10 @@ func folio_document_page_count(docH C.uint64_t) C.int32_t {
 	return C.int32_t(doc.PageCount())
 }
 
-// folio_document_add appends a layout element to the document for automatic pagination.
+// quarto_document_add appends a layout element to the document for automatic pagination.
 //
-//export folio_document_add
-func folio_document_add(docH C.uint64_t, elemH C.uint64_t) C.int32_t {
+//export quarto_document_add
+func quarto_document_add(docH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -145,10 +146,10 @@ func folio_document_add(docH C.uint64_t, elemH C.uint64_t) C.int32_t {
 	return errOK
 }
 
-// folio_document_save writes the document to a PDF file at the given path.
+// quarto_document_save writes the document to a PDF file at the given path.
 //
-//export folio_document_save
-func folio_document_save(docH C.uint64_t, path *C.char) C.int32_t {
+//export quarto_document_save
+func quarto_document_save(docH C.uint64_t, path *C.char) C.int32_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return errCode
@@ -159,10 +160,10 @@ func folio_document_save(docH C.uint64_t, path *C.char) C.int32_t {
 	return errOK
 }
 
-// folio_document_write_to_buffer renders the document to an in-memory buffer and returns its handle.
+// quarto_document_write_to_buffer renders the document to an in-memory buffer and returns its handle.
 //
-//export folio_document_write_to_buffer
-func folio_document_write_to_buffer(docH C.uint64_t) C.uint64_t {
+//export quarto_document_write_to_buffer
+func quarto_document_write_to_buffer(docH C.uint64_t) C.uint64_t {
 	doc, errCode := loadDoc(docH)
 	if errCode != errOK {
 		return 0
@@ -175,10 +176,10 @@ func folio_document_write_to_buffer(docH C.uint64_t) C.uint64_t {
 	return C.uint64_t(ht.store(newCBuffer(buf.Bytes())))
 }
 
-// folio_document_free removes a document handle from the handle table.
+// quarto_document_free removes a document handle from the handle table.
 //
-//export folio_document_free
-func folio_document_free(docH C.uint64_t) {
+//export quarto_document_free
+func quarto_document_free(docH C.uint64_t) {
 	ht.delete(uint64(docH))
 }
 

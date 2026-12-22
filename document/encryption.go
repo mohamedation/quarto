@@ -1,9 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
 
-import "github.com/carlos7ags/folio/core"
+import "github.com/mohamedation/quarto/core"
 
 // EncryptionAlgorithm selects the encryption scheme.
 type EncryptionAlgorithm int

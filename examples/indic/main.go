@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Indic demonstrates OpenType shaping for Brahmic scripts. Devanagari
@@ -30,9 +31,9 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func main() {
@@ -51,13 +52,13 @@ func main() {
 func buildDocument() *document.Document {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Indic Text Shaping"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewHeading("Indic Text Shaping", layout.H1))
 	doc.Add(layout.NewParagraph(
 		"Brahmic scripts need per-script shaping engines that reorder "+
 			"codepoints, form conjuncts, and apply position-dependent "+
-			"glyph substitutions. Folio runs the OpenType Indic shaping "+
+			"glyph substitutions. Quarto runs the OpenType Indic shaping "+
 			"pipeline on each word so the calling code does not.",
 		font.Helvetica, 11,
 	))

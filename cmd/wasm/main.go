@@ -1,6 +1,7 @@
 //go:build js && wasm
 
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package main
@@ -10,10 +11,10 @@ import (
 	"encoding/base64"
 	"syscall/js"
 
-	"github.com/carlos7ags/folio/cmd/wasm/settings"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/cmd/wasm/settings"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func renderHTML(_ js.Value, args []js.Value) any {
@@ -234,6 +235,6 @@ func renderHTML(_ js.Value, args []js.Value) any {
 }
 
 func main() {
-	js.Global().Set("folioRender", js.FuncOf(renderHTML))
+	js.Global().Set("quartoRender", js.FuncOf(renderHTML))
 	select {}
 }

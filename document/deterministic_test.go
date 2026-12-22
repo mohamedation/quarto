@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -22,12 +23,12 @@ func writeOpts(t *testing.T, build func() *Document, opts WriteOptions) []byte {
 }
 
 // newPdfADoc builds a minimal PDF/A-2B document. PDF/A is the path that
-// carries both nondeterminism sources folio had: a random trailer /ID and
+// carries both nondeterminism sources quarto had: a random trailer /ID and
 // wall-clock XMP timestamps.
 func newPdfADoc() *Document {
 	doc := NewDocument(PageSizeLetter)
 	doc.Info.Title = "Deterministic Test"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 	doc.SetPdfA(PdfAConfig{Level: PdfA2B})
 	return doc
 }

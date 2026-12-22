@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -10,18 +11,18 @@ import (
 	"math"
 	"testing"
 
-	folioimage "github.com/carlos7ags/folio/image"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // makeTestImage creates a test JPEG with given dimensions.
-func makeTestImage(t *testing.T, w, h int) *folioimage.Image {
+func makeTestImage(t *testing.T, w, h int) *quartoimage.Image {
 	t.Helper()
 	img := goimage.NewRGBA(goimage.Rect(0, 0, w, h))
 	var buf bytes.Buffer
 	if err := jpeg.Encode(&buf, img, nil); err != nil {
 		t.Fatalf("encode JPEG: %v", err)
 	}
-	fimg, err := folioimage.NewJPEG(buf.Bytes())
+	fimg, err := quartoimage.NewJPEG(buf.Bytes())
 	if err != nil {
 		t.Fatalf("create Image: %v", err)
 	}

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -65,7 +66,7 @@ func ParseKern(data []byte) map[[2]uint16]int16 {
 //	low byte bit 3: override     (replace any accumulated kern value)
 //
 // Only format 0, horizontal, non-minimum, non-cross-stream subtables
-// contribute pairs. The override bit (0x0008) is not inspected: folio
+// contribute pairs. The override bit (0x0008) is not inspected: quarto
 // keeps a single value per pair in the cache, and the in-order "first
 // subtable wins" policy in parseKernFormat0 naturally absorbs whatever
 // override semantics a well-formed font intends for shipped system
@@ -176,7 +177,7 @@ func parseKernFormat0(body []byte, out map[[2]uint16]int16) {
 		key := [2]uint16{left, right}
 		// First subtable wins for a given pair — later subtables may carry
 		// supplementary adjustments that v0 semantics would cumulatively
-		// add, but folio's Kern contract returns a single value per pair
+		// add, but quarto's Kern contract returns a single value per pair
 		// and no current test font exercises that edge case.
 		if _, exists := out[key]; !exists {
 			out[key] = value

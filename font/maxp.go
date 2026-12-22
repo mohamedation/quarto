@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -9,7 +10,7 @@ import (
 )
 
 // maxp is the parsed contents of the TrueType / OpenType `maxp` table,
-// limited to the field Folio's metric path consults: numGlyphs.
+// limited to the field Quarto's metric path consults: numGlyphs.
 //
 // Spec: ISO/IEC 14496-22 §5.2.6 — Maximum Profile table layout.
 type maxp struct {

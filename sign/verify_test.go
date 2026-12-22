@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package sign
@@ -16,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // appendDecoyObject signs pdf, then appends an unreferenced object (via an
@@ -358,7 +359,7 @@ func TestVerify_CorruptedSignatureBytes(t *testing.T) {
 	loc := locs[0]
 
 	// loc.der is hex-decoded /Contents, including the trailing zero
-	// padding folio pads the placeholder with. Isolate the real DER
+	// padding quarto pads the placeholder with. Isolate the real DER
 	// envelope length so the flipped byte lands inside the signature
 	// itself, not the padding (which a CMS parser ignores).
 	var envelope asn1.RawValue
@@ -520,7 +521,7 @@ func TestLocateSignatures_TolerantHex(t *testing.T) {
 	key, cert := generateTestRSACert(t)
 	signed := signMinimalPDF(t, key, cert, Options{Level: LevelBB})
 
-	// Baseline: locateSignatures must find the folio-produced signature.
+	// Baseline: locateSignatures must find the quarto-produced signature.
 	locs, err := locateSignatures(signed)
 	if err != nil || len(locs) != 1 {
 		t.Fatalf("locateSignatures baseline: err=%v n=%d, want 1", err, len(locs))
@@ -577,7 +578,7 @@ func TestVerify_DecoySigInStreamIgnored(t *testing.T) {
 	}
 }
 
-func TestLocateSignaturesGraph_FindsFolioSignature(t *testing.T) {
+func TestLocateSignaturesGraph_FindsQuartoSignature(t *testing.T) {
 	key, cert := generateTestRSACert(t)
 	signed := signMinimalPDF(t, key, cert, Options{Level: LevelBB, SigningTime: time.Now()})
 
@@ -725,10 +726,10 @@ func TestParseCMS_RequiresContentType(t *testing.T) {
 		t.Fatalf("buildCMS: %v", err)
 	}
 
-	// Regression guard: folio's own signed attributes always include
+	// Regression guard: quarto's own signed attributes always include
 	// contentType, so parseCMS must still succeed.
 	if _, err := parseCMS(cms); err != nil {
-		t.Fatalf("parseCMS on folio-built CMS: %v", err)
+		t.Fatalf("parseCMS on quarto-built CMS: %v", err)
 	}
 }
 

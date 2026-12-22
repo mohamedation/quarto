@@ -1,8 +1,10 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
-// ZUGFeRD demonstrates creating a PDF/A-3B compliant invoice with an
-// embedded Factur-X/ZUGFeRD XML file attachment via the zugferd package.
+// ZUGFeRD demonstrates creating a PDF/A-3B compliant EN 16931 invoice
+// with an embedded Factur-X/ZUGFeRD XML file attachment via the zugferd
+// package.
 //
 // PDF/A-3B is the only PDF/A level that permits file attachments
 // (ISO 19005-3 §6.4). This makes it the standard for hybrid e-invoice
@@ -12,7 +14,7 @@
 // The example generates a minimal invoice PDF with:
 //   - PDF/A-3B compliance with sRGB output intent
 //   - An embedded Factur-X CII XML attachment, built and attached by
-//     [github.com/carlos7ags/folio/zugferd.Invoice.Attach]
+//     [github.com/mohamedation/quarto/zugferd.Invoice.Attach]
 //   - Invoice content rendered via the HTML converter (auto-embeds fonts)
 //
 // Usage:
@@ -26,10 +28,10 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/html"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/zugferd"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/html"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/zugferd"
 )
 
 func main() {
@@ -124,25 +126,27 @@ hr { margin: 8px 0; border: none; border-top: 1px solid #ccc; }
 		Number:    "2024-001",
 		IssueDate: time.Date(2024, 1, 15, 0, 0, 0, 0, time.UTC),
 		Currency:  "EUR",
-		Seller:    zugferd.Party{Name: "ACME Corp", VATID: "DE123456789"},
-		Buyer:     zugferd.Party{Name: "Example GmbH", VATID: "DE987654321"},
+		Seller: zugferd.Party{
+			Name: "ACME Corp", Street: "123 Main Street", PostCode: "10115",
+			City: "Berlin", CountryCode: "DE", VATID: "DE123456789",
+		},
+		Buyer: zugferd.Party{
+			Name: "Example GmbH", Street: "456 Business Ave", PostCode: "80331",
+			City: "Munich", CountryCode: "DE", VATID: "DE987654321",
+		},
 		Lines: []zugferd.LineItem{
-			{Description: "Widget A - Standard", Quantity: "10", UnitPrice: zugferd.NewAmount(5, 0), LineTotal: zugferd.NewAmount(50, 0), TaxRatePercent: "19.00"},
-			{Description: "Widget B - Premium", Quantity: "3", UnitPrice: zugferd.NewAmount(12, 50), LineTotal: zugferd.NewAmount(37, 50), TaxRatePercent: "19.00"},
-			{Description: "Consulting Service", Quantity: "1", UnitPrice: zugferd.NewAmount(250, 0), LineTotal: zugferd.NewAmount(250, 0), TaxRatePercent: "19.00"},
+			{Name: "Widget A - Standard", Quantity: zugferd.MustDecimal("10"), UnitCode: "C62", UnitPrice: zugferd.MustDecimal("5.00"), VATCategory: zugferd.VATStandard, VATRate: zugferd.MustDecimal("19")},
+			{Name: "Widget B - Premium", Quantity: zugferd.MustDecimal("3"), UnitCode: "C62", UnitPrice: zugferd.MustDecimal("12.50"), VATCategory: zugferd.VATStandard, VATRate: zugferd.MustDecimal("19")},
+			{Name: "Consulting Service", Quantity: zugferd.MustDecimal("1"), UnitCode: "C62", UnitPrice: zugferd.MustDecimal("250.00"), VATCategory: zugferd.VATStandard, VATRate: zugferd.MustDecimal("19")},
 		},
-		TaxTotals: []zugferd.TaxBreakdown{
-			{RatePercent: "19.00", TaxableAmount: zugferd.NewAmount(337, 50), TaxAmount: zugferd.NewAmount(64, 13)},
+		Payment: zugferd.Payment{
+			IBAN:        "DE89370400440532013000",
+			AccountName: "ACME Corp",
+			Terms:       "30 days net",
+			DueDate:     time.Date(2024, 2, 15, 0, 0, 0, 0, time.UTC),
 		},
-		Totals: zugferd.MonetarySummation{
-			LineTotal:     zugferd.NewAmount(337, 50),
-			TaxBasisTotal: zugferd.NewAmount(337, 50),
-			TaxTotal:      zugferd.NewAmount(64, 13),
-			GrandTotal:    zugferd.NewAmount(401, 63),
-		},
-		PaymentTerms: "30 days net",
 	}
-	if err := invoice.Attach(doc, zugferd.ProfileBasic); err != nil {
+	if err := invoice.Attach(doc, zugferd.ProfileEN16931); err != nil {
 		return nil, fmt.Errorf("zugferd: %w", err)
 	}
 

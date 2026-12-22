@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -10,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // PdfALevel specifies the PDF/A conformance level.
 type PdfALevel int
 
 // New PdfALevel constants must be appended to this block. The numeric
-// values are part of the C ABI surface (see export/folio.h FOLIO_PDFA_*).
+// values are part of the C ABI surface (see export/quarto.h QUARTO_PDFA_*).
 const (
 	// PdfA2B is PDF/A-2b (ISO 19005-2:2011, Level B).
 	// Based on PDF 1.7. Allows transparency. Requires font embedding,
@@ -277,7 +278,7 @@ func (d *Document) validatePdfA(allPages []*Page) error {
 
 	// Level A (accessibility-conformance) requires a declared natural
 	// language for all text (ISO 19005-2 §6.7.2 / 19005-3 §6.7.2).
-	// Folio satisfies this via the catalog /Lang entry, populated from
+	// Quarto satisfies this via the catalog /Lang entry, populated from
 	// Info.Language. Per-structure Lang is not yet exposed.
 	if isLevelA(d.pdfA.Level) && d.Info.Language == "" {
 		return fmt.Errorf("document: pdfa: Info.Language is required for Level A (accessibility-conformance) variants; set Info.Language to a BCP 47 / RFC 3066 tag (e.g. \"en-US\")")
@@ -307,11 +308,11 @@ func buildXMPMetadata(info Info, level PdfALevel, xmpSchemas []XMPSchema, xmpPro
 	language := xmlEscape(info.Language)
 	creator := xmlEscape(info.Creator)
 	if creator == "" {
-		creator = "Folio"
+		creator = "Quarto"
 	}
 	producer := xmlEscape(info.Producer)
 	if producer == "" {
-		producer = "Folio (github.com/carlos7ags/folio)"
+		producer = "Quarto (github.com/mohamedation/quarto)"
 	}
 
 	var b strings.Builder

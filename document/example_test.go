@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document_test
@@ -7,19 +8,19 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func ExampleDocument_simple() {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Hello World"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
-	doc.Add(layout.NewHeading("Hello, Folio!", layout.H1))
+	doc.Add(layout.NewHeading("Hello, Quarto!", layout.H1))
 	doc.Add(layout.NewParagraph(
-		"This is a paragraph of text created with the Folio PDF library.",
+		"This is a paragraph of text created with the Quarto PDF library.",
 		font.Helvetica, 12,
 	))
 
@@ -61,7 +62,7 @@ func ExampleDocument_table() {
 func ExampleDocument_taggedPdfA() {
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Accessible Report"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.SetTagged(true)
 	doc.SetPdfA(document.PdfAConfig{Level: document.PdfA2B})

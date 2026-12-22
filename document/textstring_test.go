@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document_test
@@ -12,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/reader"
 )
 
 // textStringTitles covers an ASCII control, Latin-1 accents, and
@@ -49,7 +50,7 @@ func TestTextStringsRoundTrip(t *testing.T) {
 		Subject:  "Pontuação",
 		Keywords: "consulta, información",
 		Creator:  "Créateur",
-		Producer: "folio ✓",
+		Producer: "quarto ✓",
 		Language: "es",
 	}
 	doc.Info = info

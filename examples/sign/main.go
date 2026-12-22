@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Sign demonstrates digitally signing a PDF with a PAdES B-B signature.
@@ -7,7 +8,7 @@
 // demonstration only — production use requires a real certificate from
 // a trusted CA), creates a PDF, and signs it.
 //
-// PAdES conformance levels supported by Folio:
+// PAdES conformance levels supported by Quarto:
 //   - B-B:   basic signature (this example)
 //   - B-T:   adds an RFC 3161 timestamp (requires a TSA server)
 //   - B-LT:  embeds revocation data in a Document Security Store
@@ -30,11 +31,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/layout"
-	"github.com/carlos7ags/folio/reader"
-	"github.com/carlos7ags/folio/sign"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/layout"
+	"github.com/mohamedation/quarto/reader"
+	"github.com/mohamedation/quarto/sign"
 )
 
 func main() {
@@ -95,7 +96,7 @@ func buildSignedPDF() ([]byte, error) {
 	fmt.Println("\nCreating PDF...")
 	doc := document.NewDocument(document.PageSizeLetter)
 	doc.Info.Title = "Signed Document"
-	doc.Info.Author = "Folio"
+	doc.Info.Author = "Quarto"
 
 	doc.Add(layout.NewParagraph("Signed Document", font.HelveticaBold, 20))
 	doc.Add(layout.NewLineSeparator().
@@ -162,8 +163,8 @@ func generateCert() (*rsa.PrivateKey, *x509.Certificate, error) {
 	template := &x509.Certificate{
 		SerialNumber: big.NewInt(1),
 		Subject: pkix.Name{
-			CommonName:   "Folio Example Signer",
-			Organization: []string{"Folio PDF Library"},
+			CommonName:   "Quarto Example Signer",
+			Organization: []string{"Quarto PDF Library"},
 			Country:      []string{"US"},
 		},
 		NotBefore:             time.Now().Add(-time.Hour),

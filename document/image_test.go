@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -12,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/layout"
 )
 
 func createTestJPEG(t *testing.T, w, h int) []byte {
@@ -49,7 +50,7 @@ func createTestPNG(t *testing.T, w, h int) []byte {
 
 func TestPageAddImageJPEG(t *testing.T) {
 	jpegData := createTestJPEG(t, 100, 50)
-	img, err := folioimage.NewJPEG(jpegData)
+	img, err := quartoimage.NewJPEG(jpegData)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}
@@ -82,7 +83,7 @@ func TestPageAddImageJPEG(t *testing.T) {
 
 func TestPageAddImagePNG(t *testing.T) {
 	pngData := createTestPNG(t, 80, 60)
-	img, err := folioimage.NewPNG(pngData)
+	img, err := quartoimage.NewPNG(pngData)
 	if err != nil {
 		t.Fatalf("NewPNG: %v", err)
 	}
@@ -108,7 +109,7 @@ func TestPageAddImagePNG(t *testing.T) {
 
 func TestPageAddImageAutoSize(t *testing.T) {
 	jpegData := createTestJPEG(t, 200, 100)
-	img, err := folioimage.NewJPEG(jpegData)
+	img, err := quartoimage.NewJPEG(jpegData)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}
@@ -131,7 +132,7 @@ func TestPageAddImageAutoSize(t *testing.T) {
 
 func TestImageWithTextQpdfCheck(t *testing.T) {
 	jpegData := createTestJPEG(t, 100, 50)
-	img, err := folioimage.NewJPEG(jpegData)
+	img, err := quartoimage.NewJPEG(jpegData)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}
@@ -150,7 +151,7 @@ func TestImageWithTextQpdfCheck(t *testing.T) {
 
 func TestPNGImageQpdfCheck(t *testing.T) {
 	pngData := createTestPNG(t, 80, 60)
-	img, err := folioimage.NewPNG(pngData)
+	img, err := quartoimage.NewPNG(pngData)
 	if err != nil {
 		t.Fatalf("NewPNG: %v", err)
 	}
@@ -168,7 +169,7 @@ func TestPNGImageQpdfCheck(t *testing.T) {
 
 func TestImageLayoutElementQpdfCheck(t *testing.T) {
 	jpegData := createTestJPEG(t, 200, 100)
-	img, err := folioimage.NewJPEG(jpegData)
+	img, err := quartoimage.NewJPEG(jpegData)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}
@@ -196,7 +197,7 @@ func TestImageXObjectReusedAcrossPages(t *testing.T) {
 			src.Set(x, y, color.RGBA{R: 0, G: 128, B: 255, A: a})
 		}
 	}
-	img := folioimage.NewFromGoImage(src)
+	img := quartoimage.NewFromGoImage(src)
 
 	doc := NewDocument(PageSizeLetter)
 	for range 3 {
@@ -224,8 +225,8 @@ func TestImageXObjectDistinctImagesNotShared(t *testing.T) {
 			src2.Set(x, y, color.RGBA{R: 0, G: 255, B: 0, A: 255})
 		}
 	}
-	img1 := folioimage.NewFromGoImage(src1)
-	img2 := folioimage.NewFromGoImage(src2)
+	img1 := quartoimage.NewFromGoImage(src1)
+	img2 := quartoimage.NewFromGoImage(src2)
 
 	doc := NewDocument(PageSizeLetter)
 	p := doc.AddPage()
@@ -245,13 +246,13 @@ func TestImageXObjectDistinctImagesNotShared(t *testing.T) {
 
 func TestMixedContentQpdfCheck(t *testing.T) {
 	jpegData := createTestJPEG(t, 150, 100)
-	jpegImg, err := folioimage.NewJPEG(jpegData)
+	jpegImg, err := quartoimage.NewJPEG(jpegData)
 	if err != nil {
 		t.Fatalf("NewJPEG: %v", err)
 	}
 
 	pngData := createTestPNG(t, 80, 80)
-	pngImg, err := folioimage.NewPNG(pngData)
+	pngImg, err := quartoimage.NewPNG(pngData)
 	if err != nil {
 		t.Fatalf("NewPNG: %v", err)
 	}

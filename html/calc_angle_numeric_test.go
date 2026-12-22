@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -7,7 +8,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/carlos7ags/folio/layout"
+	"github.com/mohamedation/quarto/layout"
 )
 
 // TestParseAngleWithCalc closes #274 for parseAngle. Pre-fix the
@@ -251,19 +252,19 @@ func TestParseLineHeight(t *testing.T) {
 
 		// Length-form calc — at least one leaf carries a length unit.
 		// The result is in points; the multiplier is points / fontSize.
-		// Using pt explicitly avoids coupling the assertion to folio's
+		// Using pt explicitly avoids coupling the assertion to quarto's
 		// px→pt conversion factor (1px = 0.75pt at 96dpi).
 		{"length-form calc with em", "calc(1.5em)", 12, 1.5, false},
 		{"length-form calc with pt", "calc(18pt)", 12, 1.5, false},
 
 		// Documenting test: min/max args route through parseLength,
-		// which tags bare numbers as "px" (folio's default-unit
+		// which tags bare numbers as "px" (quarto's default-unit
 		// convention). So min(1.2, 1.8) is a length min, not a
 		// dimensionless min. Result: 1.2px = 0.9pt → 0.9/12 = 0.075.
 		// CSS spec rejects bare numbers in min/max anyway; pinning
-		// the lenient folio behavior keeps a future "treat bare
+		// the lenient quarto behavior keeps a future "treat bare
 		// numbers as num inside min/max" refactor visible.
-		{"min() of bare numbers — folio treats as px", "min(1.2, 1.8)", 12, 0.075, false},
+		{"min() of bare numbers — quarto treats as px", "min(1.2, 1.8)", 12, 0.075, false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

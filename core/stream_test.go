@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package core
@@ -17,7 +18,7 @@ import (
 // /ObjStm if that object serves as the /Length value of any stream:
 // the parser needs /Length before it can decompress the surrounding
 // stream and cannot resolve a compressed object until it has finished
-// parsing the xref. Folio satisfies this rule implicitly by always
+// parsing the xref. Quarto satisfies this rule implicitly by always
 // writing /Length as a direct integer.
 //
 // If a future refactor switches /Length to an indirect reference (for

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package font
@@ -386,7 +387,7 @@ func TestParseCmapFormat12SingleFullRangeAccepted(t *testing.T) {
 // in scoreSubtable. Wingdings, Symbol, and dingbat fonts ship a
 // (platformID=3, encodingID=0) format-4 subtable mapping PUA
 // codepoints (0xF020..0xF0FF) instead of a Unicode subtable. Without
-// the score-20 entry for (3, 0), Folio rejects these fonts entirely
+// the score-20 entry for (3, 0), Quarto rejects these fonts entirely
 // with "no supported Unicode subtable". HarfBuzz, go-text, and pdf.js
 // all accept this fallback; this test pins parity.
 func TestParseCmapAcceptsMicrosoftSymbol(t *testing.T) {
@@ -409,7 +410,7 @@ func TestParseCmapAcceptsMicrosoftSymbol(t *testing.T) {
 	})
 	got, err := parseCmapTable(cmap)
 	if err != nil {
-		t.Fatalf("parseCmapTable on symbol-only font: %v (regression — Folio used to reject these)", err)
+		t.Fatalf("parseCmapTable on symbol-only font: %v (regression — Quarto used to reject these)", err)
 	}
 	// PUA codepoints — the canonical Symbol-font addressing.
 	for r, want := range map[rune]uint16{0xF041: 100, 0xF042: 101, 0xF043: 102} {

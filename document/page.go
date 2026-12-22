@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package document
@@ -7,10 +8,10 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/carlos7ags/folio/content"
-	"github.com/carlos7ags/folio/core"
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
+	"github.com/mohamedation/quarto/content"
+	"github.com/mohamedation/quarto/core"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
 )
 
 // PageSize defines the dimensions of a page in PDF points (1 point = 1/72 inch).
@@ -57,7 +58,7 @@ type fontResource struct {
 // imageResource is an image registered on a page.
 type imageResource struct {
 	name  string // resource name (e.g. "Im1")
-	image *folioimage.Image
+	image *quartoimage.Image
 }
 
 // MarkupType identifies the kind of text markup annotation.
@@ -370,7 +371,7 @@ func (p *Page) AddRectFilled(x, y, w, h float64, color [3]float64) {
 // preserving the aspect ratio. If both are 0, the image is placed at
 // its natural size (1 pixel = 1 point).
 // Panics if img is nil or width/height is negative.
-func (p *Page) AddImage(img *folioimage.Image, x, y, width, height float64) {
+func (p *Page) AddImage(img *quartoimage.Image, x, y, width, height float64) {
 	if img == nil {
 		panic("document.AddImage: nil image")
 	}
@@ -396,7 +397,7 @@ func (p *Page) AddImage(img *folioimage.Image, x, y, width, height float64) {
 
 // imageResource returns the resource name for an image,
 // registering it if not already present.
-func (p *Page) imageResource(img *folioimage.Image) string {
+func (p *Page) imageResource(img *quartoimage.Image) string {
 	for _, entry := range p.images {
 		if entry.image == img {
 			return entry.name

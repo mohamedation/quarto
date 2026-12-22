@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package reader_test
@@ -7,9 +8,9 @@ import (
 	"bytes"
 	"fmt"
 
-	"github.com/carlos7ags/folio/document"
-	"github.com/carlos7ags/folio/font"
-	"github.com/carlos7ags/folio/reader"
+	"github.com/mohamedation/quarto/document"
+	"github.com/mohamedation/quarto/font"
+	"github.com/mohamedation/quarto/reader"
 )
 
 func ExampleParse() {
@@ -54,7 +55,7 @@ func ExampleMerge() {
 	r2, _ := reader.Parse(makePDF("Doc B"))
 
 	m, _ := reader.Merge(r1, r2)
-	m.SetInfo("Combined", "Folio")
+	m.SetInfo("Combined", "Quarto")
 
 	var out bytes.Buffer
 	_, _ = m.WriteTo(&out)

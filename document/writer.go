@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 // Package document provides the top-level API for creating and
@@ -11,7 +12,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/carlos7ags/folio/core"
+	"github.com/mohamedation/quarto/core"
 )
 
 // IndirectObject pairs a PdfObject with its object/generation numbers

@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package html
@@ -104,10 +105,10 @@ func TestLimitErrorDistinctFromOtherKinds(t *testing.T) {
 
 // TestLimitErrorMessages pins the rendered messages and kind labels.
 func TestLimitErrorMessages(t *testing.T) {
-	if got := (&LimitError{Kind: LimitElements, Limit: 100}).Error(); got != "folio/html: element count exceeded limit of 100" {
+	if got := (&LimitError{Kind: LimitElements, Limit: 100}).Error(); got != "quarto/html: element count exceeded limit of 100" {
 		t.Errorf("elements message: %q", got)
 	}
-	if got := (&LimitError{Kind: LimitDepth, Limit: 7}).Error(); got != "folio/html: nesting depth exceeded limit of 7" {
+	if got := (&LimitError{Kind: LimitDepth, Limit: 7}).Error(); got != "quarto/html: nesting depth exceeded limit of 7" {
 		t.Errorf("depth message: %q", got)
 	}
 	if LimitElements.String() != "elements" || LimitDepth.String() != "depth" {

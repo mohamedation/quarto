@@ -6,8 +6,8 @@
 *.dylib
 
 # Go build output
-/folio
-libfolio.h
+/quarto
+libquarto.h
 
 # C ABI test binary
 export/testdata/test_cabi
@@ -18,7 +18,7 @@ export/testdata/test_cabi
 /cmd/example/example
 /cmd/showcase/showcase
 /cmd/samples/samples
-/cmd/folio/folio
+/cmd/quarto/quarto
 
 # Test binary, built with `go test -c`
 *.test

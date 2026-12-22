@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package core
@@ -188,7 +189,7 @@ func EncodeTextStringUTF16BE(s string) string {
 // starting with the UTF-8 BOM EF BB BF (allowed by ISO 32000-2) has the
 // BOM stripped. Anything else is PDFDocEncoding and is mapped through
 // Annex D.2, except that a value which is valid UTF-8 and contains a
-// non-ASCII byte is returned unchanged: older folio releases wrote text
+// non-ASCII byte is returned unchanged: older quarto releases wrote text
 // strings as raw UTF-8, and those files stay readable.
 func DecodeTextString(raw string) string {
 	switch {

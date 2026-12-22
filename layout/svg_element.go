@@ -1,4 +1,5 @@
 // Copyright 2026 Carlos Munoz and the Folio Authors
+// Copyright 2026 mohamedation
 // SPDX-License-Identifier: Apache-2.0
 
 package layout
@@ -7,9 +8,9 @@ import (
 	"encoding/base64"
 	"strings"
 
-	"github.com/carlos7ags/folio/font"
-	folioimage "github.com/carlos7ags/folio/image"
-	"github.com/carlos7ags/folio/svg"
+	"github.com/mohamedation/quarto/font"
+	quartoimage "github.com/mohamedation/quarto/image"
+	"github.com/mohamedation/quarto/svg"
 )
 
 // SVGElement is a layout element that renders an SVG graphic in the document flow.
@@ -190,13 +191,13 @@ func (se *SVGElement) MaxWidth() float64 {
 	return 1
 }
 
-// decodeSVGImageHref decodes an SVG <image> href into a registered folio
+// decodeSVGImageHref decodes an SVG <image> href into a registered quarto
 // image. Only data: URIs are supported here — HTTP URLs and relative file
 // paths are intentionally left to higher-level code that has the necessary
 // context (base path, fetch policy). Returns nil on any failure so the
 // caller can silently skip the element, matching how other SVG paint paths
 // fail-soft on malformed input.
-func decodeSVGImageHref(href string) *folioimage.Image {
+func decodeSVGImageHref(href string) *quartoimage.Image {
 	if !strings.HasPrefix(href, "data:") {
 		return nil
 	}
@@ -229,30 +230,30 @@ func decodeSVGImageHref(href string) *folioimage.Image {
 	// Dispatch by media type with content-sniff fallback.
 	switch {
 	case strings.Contains(meta, "image/jpeg"), strings.Contains(meta, "image/jpg"):
-		if img, err := folioimage.NewJPEG(data); err == nil {
+		if img, err := quartoimage.NewJPEG(data); err == nil {
 			return img
 		}
 	case strings.Contains(meta, "image/png"):
-		if img, err := folioimage.NewPNG(data); err == nil {
+		if img, err := quartoimage.NewPNG(data); err == nil {
 			return img
 		}
 	case strings.Contains(meta, "image/webp"):
-		if img, err := folioimage.NewWebP(data); err == nil {
+		if img, err := quartoimage.NewWebP(data); err == nil {
 			return img
 		}
 	case strings.Contains(meta, "image/gif"):
-		if img, err := folioimage.NewGIF(data); err == nil {
+		if img, err := quartoimage.NewGIF(data); err == nil {
 			return img
 		}
 	default:
 		// Sniff by magic bytes.
 		if len(data) >= 4 && string(data[:4]) == "\x89PNG" {
-			if img, err := folioimage.NewPNG(data); err == nil {
+			if img, err := quartoimage.NewPNG(data); err == nil {
 				return img
 			}
 		}
 		if len(data) >= 2 && data[0] == 0xFF && data[1] == 0xD8 {
-			if img, err := folioimage.NewJPEG(data); err == nil {
+			if img, err := quartoimage.NewJPEG(data); err == nil {
 				return img
 			}
 		}
