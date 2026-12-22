@@ -114,6 +114,12 @@ type Invoice struct {
 
 	// PrepaidAmount is BT-113, an amount already paid.
 	PrepaidAmount Decimal
+
+	// RoundingAmount is BT-114, the amount added to the invoice total to
+	// reach the amount the customer actually paid (for example a Shopware
+	// checkout total that differs from EN 16931 VAT rounding by a few cents).
+	// Due payable (BT-115) is GrandTotal − PrepaidAmount + RoundingAmount.
+	RoundingAmount Decimal
 }
 
 // Party describes the seller (BG-4) or the buyer (BG-7).
@@ -196,13 +202,14 @@ type VATBreakdown struct {
 
 // Totals are the document totals (BG-22).
 type Totals struct {
-	LineTotal    Decimal // BT-106
-	TaxBasis     Decimal // BT-109
-	TaxTotal     Decimal // BT-110
-	GrandTotal   Decimal // BT-112
-	Prepaid      Decimal // BT-113
-	DuePayable   Decimal // BT-115
-	VATBreakdown []VATBreakdown
+	LineTotal      Decimal // BT-106
+	TaxBasis       Decimal // BT-109
+	TaxTotal       Decimal // BT-110
+	GrandTotal     Decimal // BT-112
+	Prepaid        Decimal // BT-113
+	RoundingAmount Decimal // BT-114
+	DuePayable     Decimal // BT-115
+	VATBreakdown   []VATBreakdown
 }
 
 func (inv Invoice) withDefaults() Invoice {
@@ -272,7 +279,8 @@ func (inv *Invoice) CalculateTotals() Totals {
 	t.LineTotal = t.LineTotal.Round(2)
 	t.GrandTotal = t.TaxBasis.Add(t.TaxTotal)
 	t.Prepaid = in.PrepaidAmount.Round(2)
-	t.DuePayable = t.GrandTotal.Sub(t.Prepaid)
+	t.RoundingAmount = in.RoundingAmount.Round(2)
+	t.DuePayable = t.GrandTotal.Sub(t.Prepaid).Add(t.RoundingAmount)
 	return t
 }
 

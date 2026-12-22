@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- **`Invoice.RoundingAmount` (BT-114)** — document-level rounding so the payable amount can match a checkout total when EN 16931 VAT rounding differs by a few cents. XML emits `RoundingAmount` when it is non-zero; due payable is grand total − prepaid + rounding.
+
 ### Changed
 
 - **`zugferd` now generates EN 16931 and XRechnung 3.0 invoices** — MINIMUM and BASIC are removed. The invoice model carries postal addresses, payment means, VAT categories, and 4-decimal quantities/unit prices via `Decimal`. Totals and the VAT breakdown are calculated from the lines. `Invoice.Attach` still writes the PDF/A-3B Factur-X attachment. The cents-only `Amount` type is removed.

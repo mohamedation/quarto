@@ -54,6 +54,21 @@ func TestTotals(t *testing.T) {
 	}
 }
 
+func TestRoundingAmountAdjustsDuePayable(t *testing.T) {
+	inv := sampleInvoice()
+	inv.RoundingAmount = MustDecimal("-0.01")
+	tot := inv.CalculateTotals()
+	if tot.GrandTotal.Fixed(2) != "401.63" {
+		t.Errorf("grand = %s, want 401.63 (rounding must not change BT-112)", tot.GrandTotal.Fixed(2))
+	}
+	if tot.RoundingAmount.Fixed(2) != "-0.01" {
+		t.Errorf("rounding = %s, want -0.01", tot.RoundingAmount.Fixed(2))
+	}
+	if tot.DuePayable.Fixed(2) != "401.62" {
+		t.Errorf("due = %s, want 401.62", tot.DuePayable.Fixed(2))
+	}
+}
+
 func TestTotalsMixedRates(t *testing.T) {
 	inv := sampleInvoice()
 	inv.Lines = []LineItem{

@@ -199,6 +199,9 @@ func (inv *Invoice) XML(p Profile) ([]byte, error) {
 	w.text("ram:LineTotalAmount", tot.LineTotal.Fixed(2))
 	w.text("ram:TaxBasisTotalAmount", tot.TaxBasis.Fixed(2))
 	w.text("ram:TaxTotalAmount", tot.TaxTotal.Fixed(2), "currencyID", in.Currency)
+	if !tot.RoundingAmount.IsZero() {
+		w.text("ram:RoundingAmount", tot.RoundingAmount.Fixed(2))
+	}
 	w.text("ram:GrandTotalAmount", tot.GrandTotal.Fixed(2))
 	if !tot.Prepaid.IsZero() {
 		w.text("ram:TotalPrepaidAmount", tot.Prepaid.Fixed(2))

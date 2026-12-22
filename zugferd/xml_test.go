@@ -190,6 +190,30 @@ func TestXMLElementOrderMatchesSchema(t *testing.T) {
 	}
 }
 
+func TestXMLRoundingAmount(t *testing.T) {
+	inv := sampleInvoice()
+	inv.RoundingAmount = MustDecimal("0.02")
+	out, err := inv.XML(ProfileEN16931)
+	if err != nil {
+		t.Fatalf("XML: %v", err)
+	}
+	s := string(out)
+	if !strings.Contains(s, "<ram:RoundingAmount>0.02<") {
+		t.Errorf("expected RoundingAmount in XML, got:\n%s", s)
+	}
+	if !strings.Contains(s, "<ram:DuePayableAmount>401.65<") {
+		t.Errorf("expected due payable 401.65, got:\n%s", s)
+	}
+	summation := parseXNode(t, out).at(t, "SupplyChainTradeTransaction.ApplicableHeaderTradeSettlement.SpecifiedTradeSettlementHeaderMonetarySummation")
+	assertOrder(t, summation,
+		"LineTotalAmount",
+		"TaxBasisTotalAmount",
+		"TaxTotalAmount",
+		"RoundingAmount",
+		"GrandTotalAmount",
+		"DuePayableAmount")
+}
+
 func TestXMLFourDecimalUnitPrice(t *testing.T) {
 	inv := sampleInvoice()
 	inv.Lines = []LineItem{{
