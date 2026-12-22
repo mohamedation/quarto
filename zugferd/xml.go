@@ -133,13 +133,30 @@ func (inv *Invoice) XML(p Profile) ([]byte, error) {
 	w.close()
 
 	// --- Delivery
-	if in.DeliveryDate.IsZero() {
+	deliverTo := in.DeliverTo
+	deliverTo.CountryCode = strings.ToUpper(strings.TrimSpace(deliverTo.CountryCode))
+	hasShipTo := deliverTo.CountryCode != ""
+	if in.DeliveryDate.IsZero() && !hasShipTo {
 		w.empty("ram:ApplicableHeaderTradeDelivery")
 	} else {
 		w.open("ram:ApplicableHeaderTradeDelivery")
-		w.open("ram:ActualDeliverySupplyChainEvent")
-		w.dateTime("ram:OccurrenceDateTime", in.DeliveryDate)
-		w.close()
+		if hasShipTo {
+			if strings.TrimSpace(deliverTo.Name) == "" {
+				deliverTo.Name = in.Buyer.Name
+			}
+			if strings.TrimSpace(deliverTo.City) == "" {
+				deliverTo.City = strings.TrimSpace(in.Buyer.City)
+			}
+			if deliverTo.City == "" {
+				deliverTo.City = "-"
+			}
+			writeParty(w, "ram:ShipToTradeParty", deliverTo, false)
+		}
+		if !in.DeliveryDate.IsZero() {
+			w.open("ram:ActualDeliverySupplyChainEvent")
+			w.dateTime("ram:OccurrenceDateTime", in.DeliveryDate)
+			w.close()
+		}
 		w.close()
 	}
 

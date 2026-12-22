@@ -108,7 +108,10 @@ type Invoice struct {
 
 	Seller Party
 	Buyer  Party
-	Lines  []LineItem
+	// DeliverTo is BG-15, the delivery address. CountryCode is BT-80 and
+	// is required when any VAT breakdown uses intra-community supply (K).
+	DeliverTo Party
+	Lines     []LineItem
 
 	Payment Payment
 
@@ -367,6 +370,16 @@ func (inv *Invoice) Validate(p Profile) error {
 	}
 	if needBuyerID && in.Buyer.VATID == "" && in.Buyer.LegalID == "" {
 		add("buyer: VAT ID or legal registration ID required for reverse charge / intra-community supply")
+	}
+	intraCommunity := false
+	for _, l := range in.Lines {
+		if l.VATCategory == VATIntraCommunity {
+			intraCommunity = true
+			break
+		}
+	}
+	if intraCommunity && !isUpperAlpha(strings.ToUpper(strings.TrimSpace(in.DeliverTo.CountryCode)), 2) {
+		add("BR-IC-12: deliver-to country code (BT-80) is required for intra-community supply")
 	}
 
 	if len(in.Lines) > 0 {

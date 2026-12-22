@@ -131,6 +131,25 @@ func TestValidateXRechnungRules(t *testing.T) {
 	}
 }
 
+func TestValidateIntraCommunityNeedsDeliverToCountry(t *testing.T) {
+	inv := sampleInvoice()
+	inv.Buyer.CountryCode = "AT"
+	inv.Buyer.VATID = "ATU12345678"
+	inv.Lines[0].VATCategory, inv.Lines[0].VATRate = VATIntraCommunity, Decimal{}
+	inv.Lines[0].VATExemptionReason = "Intra-community supply"
+	inv.Lines[1].VATCategory, inv.Lines[1].VATRate = VATIntraCommunity, Decimal{}
+	inv.Lines[1].VATExemptionReason = "Intra-community supply"
+	inv.Lines[2].VATCategory, inv.Lines[2].VATRate = VATIntraCommunity, Decimal{}
+	inv.Lines[2].VATExemptionReason = "Intra-community supply"
+	if err := inv.Validate(ProfileEN16931); err == nil || !strings.Contains(err.Error(), "BR-IC-12") {
+		t.Fatalf("intra-community invoice without deliver-to country must fail: %v", err)
+	}
+	inv.DeliverTo = Party{Name: "Example GmbH", Street: "Zustellweg 1", PostCode: "1010", City: "Wien", CountryCode: "AT"}
+	if err := inv.Validate(ProfileEN16931); err != nil {
+		t.Fatalf("intra-community invoice with BT-80 must pass: %v", err)
+	}
+}
+
 func TestValidateReverseChargeNeedsReason(t *testing.T) {
 	inv := sampleInvoice()
 	inv.Lines[0].VATCategory, inv.Lines[0].VATRate = VATReverseCharge, Decimal{}

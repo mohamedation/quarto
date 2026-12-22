@@ -190,6 +190,25 @@ func TestXMLElementOrderMatchesSchema(t *testing.T) {
 	}
 }
 
+func TestXMLShipToCountry(t *testing.T) {
+	inv := sampleInvoice()
+	inv.DeliveryDate = inv.IssueDate
+	inv.DeliverTo = Party{Name: "Example GmbH", Street: "Zustellweg 1", PostCode: "1010", City: "Wien", CountryCode: "AT"}
+	out, err := inv.XML(ProfileEN16931)
+	if err != nil {
+		t.Fatalf("XML: %v", err)
+	}
+	s := string(out)
+	if !strings.Contains(s, "<ram:ShipToTradeParty>") {
+		t.Fatalf("missing ShipToTradeParty:\n%s", s)
+	}
+	if !strings.Contains(s, "<ram:CountryID>AT</ram:CountryID>") {
+		t.Fatalf("missing deliver-to country AT:\n%s", s)
+	}
+	delivery := parseXNode(t, out).at(t, "SupplyChainTradeTransaction.ApplicableHeaderTradeDelivery")
+	assertOrder(t, delivery, "ShipToTradeParty", "ActualDeliverySupplyChainEvent")
+}
+
 func TestXMLRoundingAmount(t *testing.T) {
 	inv := sampleInvoice()
 	inv.RoundingAmount = MustDecimal("0.02")
